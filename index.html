@@ -587,6 +587,11 @@
   #expPill #lvText{color:#3a2400;background:linear-gradient(180deg,#ffe98a,#ffd23f);border-radius:999px;
     padding:0 7px;font-size:12.5px;line-height:1.55;box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(0,0,0,.4)}
   #expPill .meterTrack{border-color:#c98a1a;width:62px;height:11px;background:rgba(20,12,2,.85)}
+  #flyPill{display:inline-flex;align-items:center;gap:6px;background:rgba(58,16,42,.9);border-color:#ff7ebc}
+  #flyPill .meterTrack{border-color:#c2187a;width:56px}
+  @media (max-width:720px){#flyPill{padding:2px 7px;gap:4px}#flyPill .meterTrack{width:34px}#flyText{display:none}.hud{max-width:100%}.hud .title{min-width:0;overflow:hidden;text-overflow:ellipsis}}
+  #flyBar{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff7ebc,#ffb3d9);border-radius:999px}
+  #flyBar.low{background:linear-gradient(90deg,#e63946,#ff8fa8)}
   #expBar{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9f1a,#ffd23f,#fff3b0);
     transition:width .45s ease;box-shadow:0 0 8px rgba(255,210,63,.8)}
   #expPill #expText{color:#ffe9a8;font-size:11px;font-variant-numeric:tabular-nums}
@@ -732,10 +737,17 @@
     .hud #statusBtn{min-width:74px;min-height:46px;font-size:14.5px;padding:3px 7px;border-width:2.5px;gap:4px}
     .hud #statusBtn .faceIco{width:25px;height:25px}
     .hud .iconbtn{min-width:32px;min-height:40px}
-    #hpPill .meterTrack{width:22px}
-    #energyPill .meterTrack{width:12px}
+    #hpPill .meterTrack{width:16px}
+    #energyPill .meterTrack{width:10px}
     #energyPill b{display:none}
-    #expPill .meterTrack{width:18px}
+    #expPill .meterTrack{width:12px}
+    /* ⚖️ v41 光翼條加入後手機 HUD 再收窄，暫停鈕不被擠出畫面 */
+    .hud{right:6px;gap:2px}
+    .hud>*{flex:0 1 auto;min-width:0}
+    .hud .pill{font-size:10px;padding:1px 4px;overflow:hidden}
+    #flyPill .meterTrack{width:20px}
+    .hud #statusBtn{min-width:60px;padding:3px 5px;font-size:13px}
+    .hud #statusBtn .faceIco{width:22px;height:22px}
   }
   @media (orientation:landscape) and (max-height:620px){
     #statusBtnStart{min-height:52px;font-size:18px}
@@ -753,7 +765,7 @@
       <div class="logoBadge" aria-hidden="true">🫧 👑 ⚔️</div>
       <h1>宮古島汽水<br>英雄大冒險</h1>
       <p class="sub">甜蜜村的汽水泡泡，正在一個個消失……</p>
-      <div class="featureChips" aria-label="遊戲特色"><span>🏰 30 關</span><span>👑 30 魔王</span><span>⚔️ 60 武器</span><span>🤝 姐弟並肩作戰</span><span>⭐ Lv.40</span><span>🗺️ 自由選關全開</span><span>🎒 前關武器全可用</span><span>👧👦 姐弟現身 v40</span></div>
+      <div class="featureChips" aria-label="遊戲特色"><span>🏰 30 關</span><span>👑 30 魔王</span><span>⚔️ 60 武器</span><span>🤝 姐弟並肩作戰</span><span>⭐ Lv.40</span><span>🗺️ 自由選關全開</span><span>🎒 前關武器全可用</span><span>⚖️ 平衡大改版 v41</span></div>
       <p class="heroLevel" id="startLevel"><span class="lvBadge">⭐ Lv.1</span> 姐弟共享等級</p>
       <div class="startBtns">
         <button class="bigbtn" id="startBtn">▶ 第一關・海灘</button>
@@ -822,9 +834,10 @@
     <span class="pill" id="scorePill">分數 <b id="score">0</b></span>
     <span class="pill" id="collectPill" style="display:none"><span id="collectIcon">🍫</span> <b id="bubbles">0</b></span>
     <span class="pill" id="meterPill"><span id="meterLabel">🍫 巧克力</span> <span class="meterTrack"><span id="meterBar"></span></span> <b id="meterText">0%</b></span>
-    <span class="pill" id="hpPill" aria-label="血量"><span aria-hidden="true">❤️</span> <span class="meterTrack"><span id="hpBar"></span></span> <b id="hpText">120/120</b></span>
-    <span class="pill" id="energyPill" aria-label="合體能量"><span aria-hidden="true">⚡</span> <span class="meterTrack"><span id="energyBar"></span></span> <b id="energyText">40%</b></span>
-    <span class="pill" id="expPill" aria-label="姐弟共享等級與經驗值" title="姐弟共享等級：打倒敵人與魔王獲得經驗值"><b id="lvText">⭐ Lv.1</b> <span class="meterTrack"><span id="expBar"></span></span> <b id="expText">0/140</b></span>
+    <span class="pill" id="hpPill" aria-label="血量"><span aria-hidden="true">❤️</span> <span class="meterTrack"><span id="hpBar"></span></span> <b id="hpText">100/100</b></span>
+    <span class="pill" id="flyPill" style="display:none" aria-label="光翼體力"><span aria-hidden="true">🪽</span> <span class="meterTrack"><span id="flyBar"></span></span> <b id="flyText">100%</b></span>
+    <span class="pill" id="energyPill" aria-label="合體能量"><span aria-hidden="true">⚡</span> <span class="meterTrack"><span id="energyBar"></span></span> <b id="energyText">20%</b></span>
+    <span class="pill" id="expPill" aria-label="姐弟共享等級與經驗值" title="姐弟共享等級：打倒敵人與魔王獲得經驗值"><b id="lvText">⭐ Lv.1</b> <span class="meterTrack"><span id="expBar"></span></span> <b id="expText">0/175</b></span>
     <span class="pill" id="weaponPill" aria-label="目前武器">🫧 <b id="weaponPillText">雪塩集氣炮</b></span>
     <span class="pill" id="buffPill" aria-label="強化狀態"></span>
     <button class="iconbtn" id="musicBtn" aria-label="音樂開關">🎵</button>
@@ -946,7 +959,7 @@
       🧭 ⬆️ 跳（姊姊空中再按＝飛行）・⚔️ 攻擊（按住集氣）・🛡️ 姊姊護罩・💨 弟弟衝刺・🔄 換人・⭐ 合體・📋 狀態欄<br>
       🎮 Q 換武器・C 換人・V 合體・T 狀態欄・P 暫停<br>
       🗺️ 自由選關：30 關全開！選第 N 關，自動備好前面 N-1 關的全部武器（姐弟各一把）＋等級補到建議等級，並自動裝備上一關武器打魔王弱點。<br>
-      👑 魔王已強化：血量、攻擊、出招與追擊速度提升，非弱點攻擊會被裝甲減傷——記得用上一關武器打弱點！
+      ⚖️ v41 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短；姊姊光翼飛行有體力條（落地回復），護罩時間縮短、冷卻變長。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點！
     </div>
     <p style="text-align:left;margin-top:12px">💾 <b>存檔碼</b></p>
     <textarea class="saveCode" id="saveCodeText" aria-label="存檔碼" placeholder="按「產生存檔碼」取得，或貼上之前的存檔碼再按「讀取存檔碼」"></textarea>
@@ -3746,7 +3759,7 @@ var state='ready'; /* ready|story|playing|paused|win|over */
 var currentLevel=1,phase='beach',selectedChar='sister',pendingLevel=2;
 var score=0,bubCount=0,hp=120,maxHp=120,satiety=0;
 var player=null,partner=null,trapped=null;
-var partnerActive=false,comboEnergy=40,comboT=0,comboFired=false,comboSeq=null,switchCd=0;
+var partnerActive=false,comboEnergy=20,comboT=0,comboFired=false,comboSeq=null,switchCd=0;
 var platforms=[],items=[],enemies=[],walls=[],springs=[],stickyPools=[];
 var spikes=[],checkpoints=[],enemyShots=[],switches=[];
 var respawnX=2.2,respawnY=0.02;
@@ -3757,7 +3770,7 @@ var floodX=-999,floodSpeed=0,floodDelay=0,coolT=0,meteorTimer=0,windT=0,windDir=
 var floodSurgeT=0,floodSurgeCd=0,floodSurgeWarned=false,floodStarted=false,floodFxT=0,floodCurSpeed=0;
 var keys={left:false,right:false,up:false,down:false};
 var jumpBuffer=0,jumpHeld=false,hitStop=0,goalToastCd=0,floodWarnCd=0;
-var flyMeter=100,flyHeld=false,flyHoldT=0,flySfxT=0,dashShockT=0,sisterFlyLatch=false,flyStunT=0; /* 飛行無消耗：flyMeter 僅保留相容，恆為 100 */
+var flyMeter=100,flyHeld=false,flyHoldT=0,flySfxT=0,dashShockT=0,sisterFlyLatch=false,flyStunT=0; /* ⚖️ v41 光翼體力：飛行消耗、落地回復，不能整關飛過去 */
 var comboFxState='';
 var comboCamZoom=1,comboCamZoomT=1,comboCamTx=null,comboCamTy=null; /* 合體演出鏡頭：特寫推近→爆發拉遠（等比例 dolly，不拉伸角色） */
 /* ===== 商業版進度與設定（存檔碼匯出/匯入保存） ===== */
@@ -3869,13 +3882,13 @@ var BOSS_WEAPONS={
       brother:W('🌟','宮古星核劍','三道星核刃匯聚爆裂，終結段星核新星回能量',0x35e0ff,{element:'starcore',form:'starcoreSlash',finisher:'burst',tech:'spin',status:'shock',chain:true,burst:3.0,energy:10,dmg:2,range:1.2,cd:0.88})}
 };
 /* ===== ⚔️ v39 武器進化：越後面的魔王武器越強，不是只換顏色/屬性 =====
-   tier＝武器來自第幾關（0＝初始武器）。威力倍率 1+tier*0.04（第30關武器 ×2.2），
+   tier＝武器來自第幾關（0＝初始武器）。威力倍率 1+tier*0.035（第30關武器 ×2.05，v41 下修），
    刀波/彈體尺寸、射程、狀態持續、爆裂範圍同步成長，畫面光環也越盛；
    tier>=12 弟弟單發刀波多一道殘影刃、tier>=22 多兩道；姐姐集氣 tier>=18 附贈覺醒新星。 */
 DEFAULT_WEAPONS.sister.tier=0; DEFAULT_WEAPONS.brother.tier=0;
 for(var _tlv=1;_tlv<=30;_tlv++){ if(BOSS_WEAPONS[_tlv]){ BOSS_WEAPONS[_tlv].sister.tier=_tlv; BOSS_WEAPONS[_tlv].brother.tier=_tlv; } }
 function weaponTier(wpn){ return (wpn&&wpn.tier)||0; }
-function weaponPower(wpn){ return 1+weaponTier(wpn)*0.04; }
+function weaponPower(wpn){ return 1+weaponTier(wpn)*0.035; } /* ⚖️ v41 武器威力成長下修（第30關 ×2.05） */
 function weaponPowerLabel(wpn){ return '威力×'+weaponPower(wpn).toFixed(2).replace(/0+$/,'').replace(/\.$/,''); }
 /* ===== 武器附加狀態：燃燒/冰凍/減速/麻痺（敵人與魔王都生效） ===== */
 function statusForWeapon(wpn,step){
@@ -3918,8 +3931,8 @@ function equippedLevel(kind){
 }
 function currentWeapon(kind){ kind=kind||selectedChar; return weaponDef(kind,equippedLevel(kind)); }
 function ownedWeaponLevels(){ var a=[0]; for(var lv=1;lv<=30;lv++) if(weaponOwned(lv)) a.push(lv); return a; }
-function atkMul(){ var eq=equippedLevel(selectedChar); return (1+weaponCount()*0.02)*(eq===30?1.15:eq===10?1.1:1)*levelAtkMul(); }
-function maxHpBonus(){ return (weaponOwned(5)?25:0)+(weaponOwned(11)?25:0)+(weaponOwned(26)?25:0); }
+function atkMul(){ var eq=equippedLevel(selectedChar); return (1+weaponCount()*0.015)*(eq===30?1.15:eq===10?1.1:1)*levelAtkMul(); }
+function maxHpBonus(){ return (weaponOwned(5)?15:0)+(weaponOwned(11)?15:0)+(weaponOwned(26)?15:0); } /* ⚖️ v41 */
 /* ================= ⭐ 經驗值／等級（姐弟共享，最高 Lv.40） =================
    設計：姐弟共用一個等級（換人不用重練、小孩好懂）。
    曲線 expNeed(Lv)=140+62(Lv-1)+1.9(Lv-1)^2，總需求約 43,890 EXP；
@@ -3937,17 +3950,17 @@ function expNeed(lv){
   lv=clamp(parseInt(lv,10)||1,1,MAX_HERO_LEVEL);
   if(lv>=MAX_HERO_LEVEL) return 0;
   var d=lv-1;
-  return Math.round(140+62*d+1.9*d*d);
+  return Math.round(175+78*d+2.4*d*d); /* ⚖️ v41 升級變慢約 25% */
 }
 function expProgress(){
   var lv=heroLevel(),need=expNeed(lv);
   return {level:lv,exp:need?Math.min(heroExp(),need):0,need:need,
     pct:need?clamp(heroExp()/need*100,0,100):100,max:lv>=MAX_HERO_LEVEL};
 }
-function levelAtkMul(){ return 1+(heroLevel()-1)*0.022; }
-function levelHpBonus(){ return (heroLevel()-1)*6; }
-function levelEnergyMul(){ return 1+(heroLevel()-1)*0.015; }
-function totalMaxHp(){ return 120+maxHpBonus()+levelHpBonus(); }
+function levelAtkMul(){ return 1+(heroLevel()-1)*0.018; } /* ⚖️ v41 */
+function levelHpBonus(){ return (heroLevel()-1)*4; } /* ⚖️ v41 */
+function levelEnergyMul(){ return 1+(heroLevel()-1)*0.01; } /* ⚖️ v41 */
+function totalMaxHp(){ return 100+maxHpBonus()+levelHpBonus(); } /* ⚖️ v41 基礎 HP 120→100 */
 /* ===== 📋 角色數值（狀態欄顯示＝實際生效）=====
    攻擊力：隨等級與武器收藏成長（傷害倍率 atkMul 同源）；
    防禦力：實際減少受傷（減傷 = 防禦/(防禦+140)）；
@@ -3956,7 +3969,7 @@ function totalMaxHp(){ return 120+maxHpBonus()+levelHpBonus(); }
 /* 🔮⚔️ 永久強化計數：吃魔法水晶→姐姐魔力永久↑；吃寶劍→弟弟攻擊永久↑ */
 function sisMagicUp(){ return clamp(parseInt(PROGRESS.sisMagicUp,10)||0,0,999); }
 function broAtkUp(){ return clamp(parseInt(PROGRESS.broAtkUp,10)||0,0,999); }
-function broAtkMul(){ return 1.35+Math.min(1.2,broAtkUp()*0.02); } /* ⚔️弟弟近戰爆發定位：基礎傷害×1.35（與姐姐遠程多發魔法DPS平衡，貼身更痛但要冒險）；每把寶劍再+2% */
+function broAtkMul(){ return 1.25+Math.min(1.0,broAtkUp()*0.015); } /* ⚖️ v41 */ /* ⚔️弟弟近戰爆發定位：基礎傷害×1.35（與姐姐遠程多發魔法DPS平衡，貼身更痛但要冒險）；每把寶劍再+2% */
 function comboUpMul(){ return 1+Math.min(0.8,(sisMagicUp()+broAtkUp())*0.009); }
 function heroStats(kind){
   var lv=heroLevel(),d=lv-1,wc=weaponCount();
@@ -3976,11 +3989,11 @@ function heroStats(kind){
 }
 function defenseMitigation(kind){
   var def=heroStats(kind||selectedChar).def;
-  return def/(def+140);
+  return def/(def+220); /* ⚖️ v41 防禦減傷下修 */
 }
 function magicMul(){
   /* 每顆魔法水晶 +3 魔力 → 魔法傷害約 +1.8%，永久累積 */
-  return 1+Math.max(0,heroStats('sister').mag-30)*0.006;
+  return 1+Math.max(0,heroStats('sister').mag-30)*0.005; /* ⚖️ v41 */
 }
 function heroStatsText(){
   return '⚔️ 攻擊 +'+Math.round((levelAtkMul()-1)*100)+'%　❤️ HP 上限 '+totalMaxHp()+
@@ -4047,9 +4060,9 @@ function gainExp(amount,x,y,quiet){
     var oldMax=maxHp;
     maxHp=totalMaxHp();
     /* 升級獎勵：回復一半 HP（＋新增上限）＋合體能量 +30＋短暫無敵看演出 */
-    hp=Math.min(maxHp,hp+Math.round(maxHp*0.5)+(maxHp-oldMax));
-    comboEnergy=clamp(comboEnergy+30,0,100);
-    if(player) player.inv=Math.max(player.inv||0,1.2);
+    hp=Math.min(maxHp,hp+Math.round(maxHp*0.25)+(maxHp-oldMax)); /* ⚖️ v41 升級只回 1/4 血 */
+    comboEnergy=clamp(comboEnergy+20,0,100);
+    if(player) player.inv=Math.max(player.inv||0,0.9);
     if(!quiet){
       SFX.levelUp();
       showLevelUpFx(lv,gained);
@@ -4311,7 +4324,7 @@ function fadeFlash(){
   setTimeout(function(){ veil.classList.remove('on'); },190);
 }
 /* 新手教學：只在第一關開頭一次說明完（約 6 秒自動消失），之後不再跳說明方塊 */
-var TUTORIAL_TEXT='🎮 左十字鍵移動・右邊跳/攻擊/武器/換人！姐弟並肩作戰。⚡按住攻擊集氣：綠閃＝集滿大招，繼續按住到粉紅狂閃＝超集氣（傷害×1.65）！⚠️血條常駐的是特別強的敵人，不能一擊必殺，要認真打。合體滿按V放大招・⚔️寶劍/🔮水晶永久強化';
+var TUTORIAL_TEXT='🎮 左十字鍵移動・右邊跳/攻擊/武器/換人！姐弟並肩作戰。⚡按住攻擊集氣：綠閃＝集滿大招，繼續按住到粉紅狂閃＝超集氣（傷害×1.5）！⚠️血條常駐的是特別強的敵人，不能一擊必殺，要認真打。合體滿按V放大招・⚔️寶劍/🔮水晶永久強化';
 var tutorialTimer=0;
 function startTutorial(){
   /* 公開發表版：遊戲畫面不跳教學說明，操作說明只放在設定選單 */
@@ -4439,7 +4452,7 @@ function breakCandlesAt(x,y,r){
       burst(cd.x,cd.y+1.3,0.45,0xffd23f,14,3.8,0.7,5,1.2);
       burst(cd.x,cd.y+1.0,0.45,0xfff3d6,8,3,0.6,6,1.0);
       var type=CANDLE_DROPS[candleDropIdx%CANDLE_DROPS.length]; candleDropIdx++;
-      if(hp<maxHp*0.45) type='heart';
+      if(hp<maxHp*0.3) type='heart'; /* ⚖️ v41 燭台低血才必掉愛心 */
       else if(hp>maxHp*0.85&&type==='heart') type=(candleDropIdx%2)?'power':'crystal';
       var m=makeItem(type);
       m.position.set(cd.x,cd.y+1.7,0.15); worldG.add(m);
@@ -4941,8 +4954,8 @@ function bossPowerScale(lv){
   /* 👑 v38 魔王強化：血量約 +22%~28%、攻擊約 +12%~18%（越後面加越多），
      出招間隔縮短約 10%~14%、追擊加快 15%、非弱點攻擊裝甲減傷 10%。
      弱點攻擊（皇冠閃光／上一關武器）不受裝甲減傷，選關補給已自動裝好弱點武器。 */
-  var hpMul=(1+(lv-1)*0.04)*(1+weaponCount()*0.012)*(1.22+lv*0.002);
-  var dmgMul=(1+(lv-1)*0.02)*(1.12+lv*0.002);
+  var hpMul=(1+(lv-1)*0.04)*(1+weaponCount()*0.012)*(1.40+lv*0.003); /* ⚖️ v41 魔王血量再 +約15% */
+  var dmgMul=(1+(lv-1)*0.02)*(1.30+lv*0.003); /* ⚖️ v41 魔王攻擊再 +約15% */
   if(over>0){
     hpMul*=1+Math.min(0.6,over*0.03);
     dmgMul*=1+Math.min(0.3,over*0.015);
@@ -4950,7 +4963,7 @@ function bossPowerScale(lv){
     hpMul*=Math.max(0.85,1+over*0.02);
   }
   return {hpMul:hpMul,dmgMul:dmgMul,over:over,
-    tempoMul:0.90-lv*0.0013,chaseMul:1.15,armor:0.90};
+    tempoMul:0.82-lv*0.0013,chaseMul:1.28,armor:0.82}; /* ⚖️ v41 出招更快、追擊更快、裝甲更硬 */
 }
 function createBossForLevel(cfg){
   var def=bossDefFor(cfg.bossPhase||cfg.phase);
@@ -5046,8 +5059,8 @@ function triggerBoss(){
   boss.x=boss.homeX;
   /* 魔王戰前檢查點＋回復：倒下或掉落都從競技場入口重生 */
   respawnX=boss.arenaLeft+1.3; respawnY=0.02; lastSafeX=respawnX; lastSafeY=0.02;
-  if(hp<maxHp) healPlayer(maxHp,player.x,player.y+2.8,'🏳️ 魔王戰前回復'); /* 公平：滿血迎戰強魔王 */
-  comboEnergy=clamp(comboEnergy+25,0,100);
+  var bossHealTo=Math.round(maxHp*0.7); if(hp<bossHealTo) healPlayer(bossHealTo-hp,player.x,player.y+2.8,'🏳️ 魔王戰前回復'); /* ⚖️ v41 只補到七成血，不再滿血迎戰 */
+  comboEnergy=clamp(comboEnergy+15,0,100);
   /* 清掉競技場裡的小怪，專心打魔王 */
   enemies.forEach(function(e){
     if(e.alive&&e.x>boss.arenaLeft-1){
@@ -5729,9 +5742,9 @@ function spawnEnemy(kind,x,behavior,elite){
      血量依種類分級（輕型 2 下、一般 3 下、重型 4~5 下、巨型 6~8 下普攻），
      並隨關卡跟著姐弟的傷害成長一起變厚；精英 ×2.3、特別強的敵人（champion）×4.2
      ＋單擊傷害上限，集氣大招也不能秒殺，必須認真打一套。 */
-  var KIND_HP={bat:5,ghost:6,spider:6,zombiehand:7,vampirebat:7,skeleton:9,robot:10,
-    skelwarrior:13,gargoyle:16,darkknight:18,reaper:18};
-  var growth=1+(lv-1)*0.085; /* 第20關 ×2.6、第30關 ×3.5，跟上武器/等級傷害 */
+  var KIND_HP={bat:7,ghost:8,spider:8,zombiehand:10,vampirebat:10,skeleton:12,robot:14,
+    skelwarrior:17,gargoyle:21,darkknight:24,reaper:24}; /* ⚖️ v41 小怪血量 +約30% */
+  var growth=1+(lv-1)*0.10; /* ⚖️ v41 隨關卡變厚更快 */ /* 第20關 ×2.6、第30關 ×3.5，跟上武器/等級傷害 */
   var hp=Math.round((KIND_HP[kind]||8)*growth);
   if(behavior==='shield'||behavior==='summoner'||behavior==='bomber') hp=Math.round(hp*1.3);
   if(champion) hp=Math.round(hp*4.2);
@@ -5740,13 +5753,13 @@ function spawnEnemy(kind,x,behavior,elite){
     min:seg?Math.max(seg.x+0.7,x-3.4):x-2.1,
     max:seg?Math.min(seg.x+seg.w-0.7,x+3.4):x+2.1,
     dir:seeded(x*3.7)>0.5?1:-1,
-    speed:(1.18+lv*0.085)*rand(0.9,1.15)*(champion?0.82:elite?0.88:1)*
+    speed:(1.32+lv*0.095)*rand(0.92,1.18) /* ⚖️ v41 小怪更快 */*(champion?0.82:elite?0.88:1)*
       (kind==='ghost'?0.85:kind==='darkknight'?0.82:kind==='reaper'?0.75:
        kind==='gargoyle'?0.88:kind==='spider'?1.18:kind==='zombiehand'?0:kind==='robot'?1.08:1),
     alive:true,mesh:m,squash:0,ph:rand(0,6.28),hp:hp,maxHp:hp,
     vy:0,stateT:rand(0.4,1.4),coolT:rand(1.2,2.4),flash:0,baseScale:baseScale,
     homeX:x,dashDir:1,telegraph:0,skillT:rand(2.2,3.6),burstLeft:0,burstT:0,
-    shieldHp:behavior==='shield'?(elite?5:3):0,summons:0,slam:false,
+    shieldHp:behavior==='shield'?(elite?6:4):0,summons:0,slam:false,
     awake:false,riseAmt:0.25,shootPending:false};
   if(behavior==='flyer'||behavior==='vampbat'){ e.baseY=ey+1.9; e.y=e.baseY; e.min=x-3.8; e.max=x+3.8; }
   if(behavior==='ghost'){ e.baseY=ey+1.35; e.y=e.baseY; e.min=x-5.5; e.max=x+5.5; }
@@ -6238,7 +6251,7 @@ function buildScene(cfg){
   });
   if(!cfg.arena&&cfg.phase!=='tower'){
     var extraIdx=(cfg.enemies||[]).length;
-    for(var exx=12;exx<goalX-5;exx+=8.6){
+    for(var exx=12;exx<goalX-5;exx+=7.4){ /* ⚖️ v41 巡邏密度提升 */
       var jx=exx+seeded(exx*1.31+cfg.level)*3.2;
       if(!groundSegmentAt(jx)) continue;
       if(Math.abs(jx-goalX)<5) continue;
@@ -6251,7 +6264,7 @@ function buildScene(cfg){
         spawnEnemy(hk2[0],jx,hk2[1],false);
       }
       else spawnEnemy(cfg.enemyKind,jx,behaviorFor(extraIdx,cfg.level,cfg.enemyKind),
-        extraIdx%4===3&&cfg.level>=4);
+        extraIdx%4===3&&cfg.level>=3);
       extraIdx++;
     }
   }
@@ -6443,6 +6456,17 @@ function updateHud(){
     setWidth('meterBar',satiety);
     setText('meterText',satiety+'%');
   }
+  var fp=$('flyPill');
+  if(fp){
+    var showFly=selectedChar==='sister';
+    if((fp.style.display!=='none')!==showFly) fp.style.display=showFly?'':'none';
+    if(showFly){
+      setWidth('flyBar',clamp(flyMeter,0,100));
+      setText('flyText',Math.ceil(flyMeter)+'%');
+      var flyLow=flyMeter<=25;
+      if($('flyBar').classList.contains('low')!==flyLow) $('flyBar').classList.toggle('low',flyLow);
+    }
+  }
   var ab=$('attackBtn');
   if(player){
     var cd=selectedChar==='brother'?player.swordCd:player.magicCd;
@@ -6561,7 +6585,7 @@ function updateJumpBtn(){
 function freshStats(){
   maxHp=totalMaxHp();
   levelExpGained=0;
-  score=0; bubCount=0; hp=maxHp; satiety=0; comboEnergy=40; comboT=0; switchCd=0;
+  score=0; bubCount=0; hp=maxHp; satiety=0; comboEnergy=20; /* ⚖️ v41 開局合體能量 20% */ comboT=0; switchCd=0;
   secretThisLevel=false; lastWeaponGained=0; fxBatch=false;
   levelTimeSec=0; levelItemTotal=0;
   hitStop=0; shake=0; jumpBuffer=0; windT=0;
@@ -6741,7 +6765,7 @@ function winLevel(){
 function continueFromCheckpoint(){
   if(state!=='over'||!player) return;
   hideOverlays();
-  hp=Math.round(maxHp*0.6);
+  hp=Math.round(maxHp*0.5); /* ⚖️ v41 檢查點復活只剩半血 */
   player.x=respawnX; player.y=respawnY+0.05; player.vx=0; player.vy=0;
   lastSafeX=respawnX; lastSafeY=respawnY;
   player.inv=2.2; player.flying=false; sisterFlyLatch=false;
@@ -6825,20 +6849,20 @@ function hurtPlayer(fromX,falling,dmg,kind){
   /* 🛡️ 魔法防護罩：擋下傷害與擊退（掉坑/巨浪只免傷，仍回安全地面） */
   if((player.shieldT||0)>0&&selectedChar==='sister'){
     if(!recover){
-      player.inv=Math.max(player.inv,0.45);
+      player.inv=Math.max(player.inv,0.3);
       addPopup(player.x,player.y+2.9,'🛡️ 擋下！','#ff9fd0',24);
       burst(player.x,player.y+1.25,0.55,0xff9fd0,12,3.0,0.45,1,1.1);
       SFX.hit(1);
       return;
     }
     recoverToSafeGround(kind);
-    player.inv=Math.max(player.inv,1.6);
+    player.inv=Math.max(player.inv,1.2);
     addPopup(player.x,player.y+2.9,'🛡️ 護罩免傷！','#ff9fd0',23);
     updateHud();
     return;
   }
   player.charging=false; player.chargeKind=null; player.chargeT=0;
-  var amount=dmg||(kind==='flood'?22:kind==='pit'?12:20);
+  var amount=dmg||(kind==='flood'?28:kind==='pit'?16:24); /* ⚖️ v41 */
   /* 🛡️ 防禦力實際減傷（掉落傷害只減一半） */
   amount=Math.max(1,Math.round(amount*(1-defenseMitigation(selectedChar)*(recover?0.5:1))));
   hp-=amount;
@@ -6874,7 +6898,7 @@ function hurtPlayer(fromX,falling,dmg,kind){
     player.vx=(player.x<fromX?-1:1)*5.2;
     player.vy=5.9;
   }
-  player.inv=(recover||kind==='hazard')?2.4:(selectedChar==='brother'?2.2:1.7);
+  player.inv=(recover||kind==='hazard')?1.5:(selectedChar==='brother'?1.15:1.0); /* ⚖️ v41 受擊無敵大幅縮短，連續失誤會真的扣血 */
 }
 /* ================= 物理 ================= */
 function moveActor(a,dt,isPlayerActor){
@@ -6980,7 +7004,13 @@ function releaseJump(){
 }
 function startSisterFlight(){
   if(selectedChar!=='sister'||!player||player.onGround) return false;
-  if(flyStunT>0) return false; /* 受傷光翼散掉：短暫墜落後才能再飛（飛行本身無消耗） */
+  if(flyStunT>0) return false; /* 受傷光翼散掉：短暫墜落後才能再飛 */
+  if(flyMeter<15){ /* ⚖️ v41 光翼沒體力：落地回復再飛 */
+    burst(player.x,player.y+1.1,0.4,0x9aa5b1,8,1.8,0.4,2,0.85);
+    SFX.ui();
+    jumpBuffer=0;
+    return false;
+  }
   var wasFlying=!!player.flying;
   sisterFlyLatch=true;
   player.flying=true;
@@ -6988,7 +7018,7 @@ function startSisterFlight(){
   player.squash=-0.45;
   if(!wasFlying){
     SFX.flyStart();
-    addPopup(player.x,player.y+3.1,'🪽 無限飛行！','#ff7ebc');
+    addPopup(player.x,player.y+3.1,'🪽 光翼飛行！','#ff7ebc');
     burst(player.x,player.y+1.2,0.45,0xffb3d9,22,3.2,0.65,1.5,1.05);
     burst(player.x,player.y+1.2,0.45,0xffffff,14,2.6,0.6,1.5,0.95);
     burst(player.x,player.y+0.55,0.4,0xffe27a,12,2.4,0.6,1.5,0.9);
@@ -7066,7 +7096,7 @@ function spawnShockwave(x,y,dir,face){
 }
 /* 🛡️ 姐姐魔法防護罩：按行動鈕展開，3.5 秒內擋下所有傷害（掉落只免傷），
    冷卻 8 秒（從展開起算）。飛行改由跳躍鈕空中再按觸發，不再跟行動鈕重複。 */
-var SHIELD_TIME=3.5,SHIELD_CD=8;
+var SHIELD_TIME=2.2,SHIELD_CD=12; /* ⚖️ v41 護罩 2.2 秒、冷卻 12 秒，不再近半時間無敵 */
 function activateShield(a){
   if(!a||a.kind!=='sister'||(a.shieldCd||0)>0||(a.shieldT||0)>0) return false;
   a.shieldT=SHIELD_TIME;
@@ -7092,9 +7122,9 @@ function doAction(){
     player.charging=false; player.chargeKind=null; player.chargeT=0;
     var upDash=!!keys.up;
     player.dashUp=upDash;
-    player.dashTime=upDash?0.44:0.4; player.dashCd=0.5;
+    player.dashTime=upDash?0.44:0.4; player.dashCd=0.65; /* ⚖️ v41 */
     if(!player.onGround) player.airDashUsed=true;
-    player.inv=Math.max(player.inv,0.45); /* 衝刺中短暫無敵，方便躲招 */
+    player.inv=Math.max(player.inv,0.32); /* ⚖️ v41 衝刺無敵縮短 */
     player.swordCd=0; player.comboWindow=Math.max(player.comboWindow||0,0.6); /* 朝天衝刺後可直接接空中斬連段 */
     if(upDash){
       var steer=(keys.right?1:0)-(keys.left?1:0);
@@ -7120,7 +7150,7 @@ function doAction(){
     /* 姐姐行動鈕＝🛡️魔法防護罩（飛行改跳躍鈕空中再按，不再重複）；
        ▼＋行動鈕保留滑鏟（滑行中可射擊） */
     if(player.onGround&&keys.down){
-      player.slideT=0.42; player.inv=Math.max(player.inv,0.4);
+      player.slideT=0.42; player.inv=Math.max(player.inv,0.3); /* ⚖️ v41 */
       player.vx=player.face*11.8; player.squash=0.55;
       SFX.dash();
       addPopup(player.x,player.y+2.6,'💨 滑鏟！','#ffb3d9',21);
@@ -7176,7 +7206,7 @@ function attackUp(){
   if(!player||!player.charging) return;
   var kind=player.chargeKind,held=player.chargeT;
   var tier=chargeTierOf(player);
-  pendingChargeMul=tier>=3?1.65:1;
+  pendingChargeMul=tier>=3?1.5:1; /* ⚖️ v41 超集氣 ×1.5 */
   if(tier>=3){
     addPopup(player.x,player.y+3.4,'⚡⚡ 超集氣！','#ff4fd8',30);
     burst(player.x+player.face*0.58,player.y+1.42,0.55,0xff4fd8,26,5.2,0.6,1,1.3);
@@ -8020,13 +8050,13 @@ function spawnComboWaves(form,q){
   var kills=0;
   comboFrontEnemies(bx,face,22.5,0.6).forEach(function(e){
     if(Math.abs(e.y+0.55-by)<form.band+0.9){
-      damageEnemy(e,Math.max(1,Math.round(40*form.dmgMul*comboPowerMul())),true);
+      damageEnemy(e,Math.max(1,Math.round(32*form.dmgMul*comboPowerMul())),true); /* ⚖️ v41 */
       if(e.alive) comboApplyStatus(e,form);
       if(!e.alive) kills++;
     }
   });
   if(kills>0) addPopup(bx+face*4.5,by+2.4,'×'+kills,'#ffd23f',34);
-  comboBossHit(bx,face,(form.same?72:62)*form.dmgMul,form.A.status,form);
+  comboBossHit(bx,face,(form.same?58:50)*form.dmgMul,form.A.status,form); /* ⚖️ v41 */
 }
 function comboAttack(){
   if(state!=='playing'||!player||!partner||comboT>0||tunnelState==='opening'||tunnelState==='pending') return;
@@ -8096,7 +8126,7 @@ function comboApplyStatus(e,form){
    幻＝分身齊射、虹＝火冰雷三段輪爆、泡＝包覆定身後爆破、星＝星光雨回復。 */
 function comboQueue(q,delay,fn){ q.fxQueue.push({at:q.t+delay,fn:fn,done:false}); }
 /* 合體傷害隨關卡成長：後期魔王血量大增，大招仍要一發打掉一大截才有魄力 */
-function comboPowerMul(){ return (1+(currentLevel-1)*0.085)*comboUpMul(); }
+function comboPowerMul(){ return (1+(currentLevel-1)*0.06)*comboUpMul(); } /* ⚖️ v41 */
 function comboFrontEnemies(bx,face,range,back){
   return enemies.filter(function(e){
     if(!e.alive) return false;
@@ -8152,7 +8182,7 @@ function comboFamilyBurst(famKey,form,q,scale,delay,bossMul,side){
   var bro=player.kind==='brother'?player:partner;
   bossMul=bossMul==null?1:bossMul;
   spawnComboUltimateVisual(famKey,form,q,scale,delay,side);
-  scale=scale*comboPowerMul()*1.18; /* 視覺已生成，之後 scale 只放大傷害（隨關卡成長） */
+  scale=scale*comboPowerMul()*0.95; /* ⚖️ v41 合體家族追加傷害下修 */ /* 視覺已生成，之後 scale 只放大傷害（隨關卡成長） */
   var i;
   if(famKey==='fire'||famKey==='fireking'){
     var fscale=scale*(famKey==='fireking'?1.18:1);
@@ -9257,7 +9287,7 @@ function killEnemy(e,byAttack){
   if(!e.alive) return;
   e.alive=false; e.mesh.visible=false;
   /* 掉落：精英怪輪流掉⚔️寶劍／🔮魔法水晶（永久強化）、一般怪小機率掉❤️ */
-  if(e.elite||Math.random()<0.12){ /* 合體批次清屏也照掉寶，不吞精英掉落 */
+  if(e.elite||Math.random()<0.06){ /* ⚖️ v41 愛心掉落率減半 */ /* 合體批次清屏也照掉寶，不吞精英掉落 */
     var dropType=e.elite?((sisMagicUp()<=broAtkUp())?'crystal':'power'):'heart';
     var hm2=makeItem(dropType);
     hm2.position.set(e.x,e.y+1.1,0.15); worldG.add(hm2);
@@ -9280,7 +9310,7 @@ function killEnemy(e,byAttack){
       shake=Math.max(shake,reducedMotion?0.03:(e.elite?0.26:0.16));
       SFX.killHit();
     }
-    gainEnergy(16);
+    gainEnergy(10); /* ⚖️ v41 擊殺回能量減少 */
     updateHud();
   }
 }
@@ -9301,7 +9331,7 @@ function damageBoss(dmg,x,y,opts){
   }
   boss.hp-=final;
   boss.flash=0.16;
-  gainEnergy(4);
+  gainEnergy(3);
   if(!fxBatch){
     hitStop=Math.max(hitStop,reducedMotion?0.02:(weak||weaponWeak?0.09:0.05));
     shake=Math.max(shake,reducedMotion?0.03:(weak||weaponWeak?0.3:0.18));
@@ -9330,14 +9360,13 @@ function damageBoss(dmg,x,y,opts){
     }
     syncMusicTheme(); /* 魔王倒下：切勝利/關卡音樂 */
     updateMeta();
-  }else if(!boss.phase3&&boss.hp<=boss.maxHp*0.42){ /* 👑 v38 最終階段提早 */
+  }else if(!boss.phase3&&boss.hp<=boss.maxHp*0.45){ /* ⚖️ v41 最終階段再提早 */
     boss.phase3=true; boss.enraged=true;
     boss.shieldT=3.2; boss.crownGlow=3.6; boss.crownTimer=3.4;
     boss.atkTimer=Math.min(boss.atkTimer,0.7);
-    showBossMove('⚠️ '+bossAI().rageLine);
-    dropBossHeart();
+    showBossMove('⚠️ '+bossAI().rageLine); /* ⚖️ v41 最終階段不再送愛心 */
     SFX.warning(); SFX.bossRoar(); shake=Math.max(shake,reducedMotion?0.05:0.5);
-  }else if(!boss.enraged&&boss.hp<=boss.maxHp*0.70){ /* 👑 v38 狂暴提早 */
+  }else if(!boss.enraged&&boss.hp<=boss.maxHp*0.75){ /* ⚖️ v41 狂暴再提早 */
     boss.enraged=true;
     boss.shieldT=3.2; boss.crownGlow=3.6; boss.crownTimer=3.4;
     boss.atkTimer=Math.min(boss.atkTimer,0.8);
@@ -9426,14 +9455,27 @@ function updatePlayer(dt){
   /* ===== 姐姐飛行：空中再按一下跳就直接飛，不用先二段跳 ===== */
   if(flyHeld) flyHoldT+=dt;
   flyStunT=Math.max(0,flyStunT-dt);
-  flyMeter=100; /* 無限飛行：沒有消耗 */
+  /* ⚖️ v41 光翼體力：飛行每秒耗 19（約飛 5 秒）、站地面每秒回 45、弟弟主控時慢慢回 */
+  if(selectedChar==='sister'&&player.flying){
+    flyMeter=Math.max(0,flyMeter-19*dt);
+    if(flyMeter<=0){
+      sisterFlyLatch=false; player.flying=false; flyHeld=false; flyStunT=Math.max(flyStunT,0.8);
+      burst(player.x,player.y+1.2,0.45,0xffb3d9,18,2.8,0.6,3,0.95);
+      burst(player.x,player.y+0.7,0.4,0x9aa5b1,10,2.0,0.5,3,0.85);
+      SFX.dash();
+    }
+  }else if(selectedChar==='sister'&&player.onGround){
+    flyMeter=Math.min(100,flyMeter+45*dt);
+  }else if(selectedChar!=='sister'){
+    flyMeter=Math.min(100,flyMeter+30*dt);
+  }
   var wasFlying=!!player.flying;
-  player.flying=!!(selectedChar==='sister'&&comboT<=0&&!player.onGround&&flyStunT<=0&&
-    (sisterFlyLatch||flyHeld));
+  player.flying=!!(selectedChar==='sister'&&comboT<=0&&!player.onGround&&flyStunT<=0&&flyMeter>0&&
+    (sisterFlyLatch||flyHeld)); /* ⚖️ v41 沒體力就飛不起來 */
   if(player.flying&&!wasFlying&&!sisterFlyLatch){
     sisterFlyLatch=true;
     SFX.flyStart();
-    addPopup(player.x,player.y+3.1,'🪽 無限飛行！','#ff7ebc');
+    addPopup(player.x,player.y+3.1,'🪽 光翼飛行！','#ff7ebc');
     burst(player.x,player.y+1.2,0.45,0xffb3d9,18,3.0,0.6,1.5,1.0);
     burst(player.x,player.y+1.2,0.45,0xffffff,12,2.4,0.55,1.5,0.9);
   }
@@ -9547,7 +9589,7 @@ function updatePlayer(dt){
         burst(it.x,it.y,0.45,0xbfefff,16,3.8,0.7,4,1.2);
       }else if(it.type==='heart'){
         seenItemTip('heart'); gainEnergy(6);
-        healPlayer(Math.round(35*(equippedLevel(selectedChar)===11?1.5:1)),it.x,it.y+0.7,'❤️ 回復');
+        healPlayer(Math.round(22*(equippedLevel(selectedChar)===11?1.5:1)),it.x,it.y+0.7,'❤️ 回復'); /* ⚖️ v41 愛心只回 22 */
         SFX.star();
         burst(it.x,it.y,0.45,0xff8fa8,14,3.6,0.7,4,1.2);
       }else if(it.type==='choco'){
@@ -9578,7 +9620,7 @@ function updatePlayer(dt){
   /* 尖刺陷阱：只扣血彈開，不回起點 */
   spikes.forEach(function(sp){
     if(Math.abs(player.x-sp.x)<sp.w/2&&player.y<0.55&&player.inv<=0){
-      hurtPlayer(sp.x,false,16,'hazard');
+      hurtPlayer(sp.x,false,22,'hazard'); /* ⚖️ v41 */
     }
   });
   /* 檢查點旗幟 */
@@ -9588,7 +9630,7 @@ function updatePlayer(dt){
       if(cp.x>=respawnX-0.5){ respawnX=cp.x; respawnY=(cp.y||0)+0.02; } /* 重生點只往前，不倒退 */
       lastSafeX=cp.x; lastSafeY=(cp.y||0)+0.02;
       cp.flagMat.color.setHex(0xff7ebc);
-      if(hp<maxHp) healPlayer(35,cp.x,(cp.y||0)+2.9,'🏳️ 存檔回復房');
+      if(hp<maxHp) healPlayer(20,cp.x,(cp.y||0)+2.9,'🏳️ 存檔回復房'); /* ⚖️ v41 */
       else addPopup(cp.x,(cp.y||0)+2.9,'🏳️ 存檔回復房！','#ffd23f');
       SFX.star();
       burst(cp.x,(cp.y||0)+1.6,0.45,0xffd23f,24,3.8,0.75,4,1.05);
@@ -9632,13 +9674,13 @@ function updatePlayer(dt){
       }else if(player.dashTime>0){
         damageEnemy(e,Math.max(3,Math.round(4*atkMul())),true);
       }else{
-        hurtPlayer(e.x,false,e.champion?42:e.elite?34:((e.kind==='darkknight'||e.kind==='reaper'||e.kind==='robot')?30:(e.kind==='gargoyle'||e.kind==='skelwarrior')?26:(e.behavior==='bomber'||e.behavior==='dasher')?28:24));
+        hurtPlayer(e.x,false,e.champion?50:e.elite?40:((e.kind==='darkknight'||e.kind==='reaper'||e.kind==='robot')?35:(e.kind==='gargoyle'||e.kind==='skelwarrior')?31:(e.behavior==='bomber'||e.behavior==='dasher')?33:27)); /* ⚖️ v41 接觸傷害提升 */
       }
     }
   });
   /* 掉落 */
   if(player.y<-3.6){
-    hurtPlayer(player.x,true,12,'pit'); /* 掉坑扣血減輕：挑戰來自小怪，不是懸崖 */
+    hurtPlayer(player.x,true,16,'pit'); /* ⚖️ v41 掉坑扣血加重（懸崖已減少） */
     SFX.splash();
   }
   /* 漩渦地道：動畫開啟後跳進入口，掉進地下隧道（同一地圖，不切場景） */
@@ -9727,7 +9769,7 @@ function updatePlayer(dt){
       if(floodWarnCd<=0){ floodWarnCd=3.4; addPopup(player.x,player.y+3.1,cfg.dark?'🌋 熔岩來了！快跑！':'🌊 快跑！','#ffb36b'); }
     }
     if(player.x<floodX+1.55&&player.y<5.6){ /* 姐姐飛高過浪頭可躲，地面/平台站著會被捲走 */
-      hurtPlayer(floodX-2,true,22,'flood');
+      hurtPlayer(floodX-2,true,28,'flood'); /* ⚖️ v41 */
     }
     if(floodMesh){
       floodMesh.position.x=floodX;
@@ -9764,7 +9806,7 @@ function updatePlayer(dt){
       f.col.scale.z=1+Math.cos(elapsed*15+f.off)*0.08;
       if(Math.random()<(f.big?0.55:0.3)) burst(f.x+rand(-0.8,0.8),0.4,0.3,LEVELS[phase].fallColor||0x8a5a2b,f.big?4:2,2.6,0.55,7,1.05);
       if(Math.abs(player.x-f.x)<(f.r||0.78)&&player.y<(f.big?6.8:3.2)&&player.inv<=0){
-        hurtPlayer(f.x,false,18,'hazard');
+        hurtPlayer(f.x,false,24,'hazard'); /* ⚖️ v41 */
       }
     }
   });
@@ -9849,7 +9891,7 @@ function spawnEnemyShot(e,opts){
   var flight=Math.max(0.4,Math.abs(tx-sx)/(opts.speed||6.4));
   enemyShots.push({x:sx,y:sy,vx:(tx-sx)/flight,
     vy:(ty-sy)/flight+(opts.level?0:(opts.flat?0.5*2.2*flight:0.5*9*flight)),
-    grav:opts.level?0:(opts.flat?2.2:9),dmg:opts.dmg||18,mesh:g,alive:true,
+    grav:opts.level?0:(opts.flat?2.2:9),dmg:opts.dmg||22, /* ⚖️ v41 */mesh:g,alive:true,
     life:opts.scythe?3.4:2.8,spin:(opts.bone||opts.scythe)?15:0,
     boomerang:!!opts.scythe,home:e,shotT:0,returned:false});
   SFX.magic(false);
@@ -9880,7 +9922,7 @@ function updateEnemyShots(dt){
       burst(sh.x,sh.y,0.45,0xff6b6b,14,3.2,0.55,6,0.95);
       if(player.swordTime>0||player.dashTime>0){
         score+=30; addPopup(sh.x,sh.y+0.6,'打回去 +30','#ffd23f'); gainEnergy(6); updateHud();
-      }else hurtPlayer(sh.x,false,sh.dmg||15);
+      }else hurtPlayer(sh.x,false,sh.dmg||19);
     }else if((sh.y<0.22&&!sh.boomerang)||sh.life<=0){
       sh.alive=false; sh.mesh.visible=false;
       burst(sh.x,Math.max(0.3,sh.y),0.4,0xff9f68,10,2.6,0.45,6,0.85);
@@ -9970,7 +10012,7 @@ function updateEnemies(dt){
           e.telegraph-=dt;
           if(Math.random()<0.85) burst(e.x+e.dir*0.6,e.y+1.35,0.4,0xf2ead8,2,1.1,0.3,0,0.9);
           if(e.telegraph<=0){
-            spawnEnemyShot(e,{bone:true,speed:8.2,dmg:19});
+            spawnEnemyShot(e,{bone:true,speed:8.2,dmg:24});
             e.coolT=rand(2.0,2.7);
           }
         }else if(e.coolT<=0){
@@ -10052,7 +10094,7 @@ function updateEnemies(dt){
           if(Math.random()<0.9) burst(e.x+e.dir*0.75,e.y+1.15,0.4,0xb388ff,3,1.4,0.32,0,0.95);
           if(e.telegraph<=0){
             if(e.shootPending){
-              spawnEnemyShot(e,{speed:11,flat:true,big:true,color:0xb388ff,dmg:22});
+              spawnEnemyShot(e,{speed:11,flat:true,big:true,color:0xb388ff,dmg:27});
               e.shootPending=false; e.coolT=rand(2.2,2.9);
             }else{
               e.stateT=0.38; e.dashDir=e.dir; e.coolT=2.3; SFX.dash();
@@ -10086,7 +10128,7 @@ function updateEnemies(dt){
           burst(e.x,e.y+0.1,0.35,0x8a7a9e,6,1.7,0.35,4,0.75);
           if(player&&adx>3&&adx<6.5&&e.coolT<=0&&Math.abs(dy)<2.6){
             e.dir=dx>0?1:-1;
-            spawnEnemyShot(e,{speed:9.2,flat:true,color:0xffffff,dmg:15});
+            spawnEnemyShot(e,{speed:9.2,flat:true,color:0xffffff,dmg:19});
             addPopup(e.x,e.y+1.5,'🕸️','#ffffff');
             e.coolT=rand(2.4,3.2);
           }
@@ -10116,7 +10158,7 @@ function updateEnemies(dt){
           e.telegraph-=dt;
           if(Math.random()<0.9) burst(e.x+e.dir*0.8,e.y+1.55,0.4,0x7fffd4,3,1.5,0.34,0,0.95);
           if(e.telegraph<=0){
-            spawnEnemyShot(e,{scythe:true,level:true,speed:9.4,color:0x7fffd4,dmg:22});
+            spawnEnemyShot(e,{scythe:true,level:true,speed:9.4,color:0x7fffd4,dmg:27});
             e.coolT=rand(2.7,3.4);
             SFX.dash();
           }
@@ -10324,11 +10366,11 @@ function updateEnemies(dt){
     if(e.elite&&player&&adx<8.5&&Math.abs(dy)<3.4){
       e.skillT-=dt;
       if(e.skillT<=0){
-        e.skillT=e.champion?rand(1.9,2.5):rand(2.8,3.6);
+        e.skillT=e.champion?rand(1.6,2.1):rand(2.3,3.0); /* ⚖️ v41 精英技能更頻繁 */
         e.dir=dx>0?1:-1;
         addPopup(e.x,e.y+2.0,e.champion?'👑 強敵技能！':'👑 精英技能！',e.champion?'#ff4fd8':'#ffd23f');
         (e.champion?[-1.3,-0.65,0,0.65,1.3]:[-0.85,0,0.85]).forEach(function(sp2){
-          spawnEnemyShot(e,{speed:8.2,spreadY:sp2,color:e.champion?0xff4fd8:0xffc61a,big:true,dmg:e.champion?26:22});
+          spawnEnemyShot(e,{speed:8.2,spreadY:sp2,color:e.champion?0xff4fd8:0xffc61a,big:true,dmg:e.champion?32:27});
         });
         SFX.magic(false);
       }
@@ -10707,19 +10749,19 @@ function updatePartner(dt){
       if(Math.abs(threat.x-partner.x)<11){
         partner.face=threat.x>partner.x?1:-1;
         castMagic(partner,Math.random()<0.3);
-        partner.atkCd=rand(1.15,1.7);
+        partner.atkCd=rand(1.6,2.3); /* ⚖️ v41 夥伴助戰變慢 */
       }
     }else{
       var tdx=Math.abs(threat.x-partner.x);
       if(tdx<2.1){
         partner.face=threat.x>partner.x?1:-1;
         swordAttack(partner,'melee');
-        partner.atkCd=rand(0.9,1.3);
+        partner.atkCd=rand(1.3,1.8);
       }else if(tdx<6.5&&!partner.charging){
         partner.face=threat.x>partner.x?1:-1;
         partner.charging=true; partner.chargeT=0; partner.chargeKind='sword';
         partner.pendingSlash=0.45;
-        partner.atkCd=rand(2.2,2.9);
+        partner.atkCd=rand(3.0,3.8);
       }
     }
   }
@@ -11241,8 +11283,8 @@ function updateBoss(dt){
   /* 皇冠弱點時機：週期閃光，打中傷害加倍（護盾期間也能穿透） */
   boss.crownTimer-=dt;
   if(boss.crownTimer<=0){
-    boss.crownGlow=boss.crownGlow>0?0:2.9; /* 👑 v38 弱點窗口縮短 */
-    boss.crownTimer=boss.crownGlow>0?2.9:rand(4.2,5.6);
+    boss.crownGlow=boss.crownGlow>0?0:2.4; /* ⚖️ v41 弱點窗口再縮短 */
+    boss.crownTimer=boss.crownGlow>0?2.4:rand(5.0,6.4);
   }
   if(boss.crownGlow>0) boss.crownGlow-=dt;
   ud.crownGlowOn=boss.crownGlow>0;
@@ -11379,9 +11421,9 @@ function updateBoss(dt){
   /* 掉落補給：收集物定期掉、愛心低血時掉 */
   boss.dropT-=dt;
   if(boss.dropT<=0){
-    boss.dropT=rand(4.5,7);
+    boss.dropT=rand(9,13); /* ⚖️ v41 魔王戰補給變稀有 */
     var dropX=clamp(player.x+rand(-5,5),boss.arenaLeft+1,boss.arenaRight-0.6);
-    var dropCycle=['power','heart'];
+    var dropCycle=['power','crystal']; /* ⚖️ v41 魔王戰不再定期掉愛心 */
     boss.dropIdx=((boss.dropIdx||0)+1)%dropCycle.length;
     var dropType=dropCycle[boss.dropIdx];
     var m=makeItem(dropType);
@@ -11391,8 +11433,8 @@ function updateBoss(dt){
   }
   boss.heartT-=dt;
   if(boss.heartT<=0){
-    boss.heartT=12;
-    if(hp<=maxHp*0.68) dropBossHeart();
+    boss.heartT=20; /* ⚖️ v41 低血愛心更晚、門檻更低 */
+    if(hp<=maxHp*0.35) dropBossHeart();
   }
 }
 function spawnBossShockwave(x,dir){
@@ -12323,7 +12365,7 @@ function loop(now){
 }
 /* 測試/除錯介面：供自動化驗證關卡、刀波傷害與音樂狀態 */
 window.SodaHeroGame={
-  version:'weapon-evolution-v39',
+  version:'balance-v41',
   getState:function(){
     return {
       state:state,phase:phase,currentLevel:currentLevel,selectedChar:selectedChar,
