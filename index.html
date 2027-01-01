@@ -414,6 +414,11 @@
   #energyPill.full{box-shadow:0 0 0 4px rgba(255,210,63,.65);animation:doublePulse .5s ease-in-out infinite alternate}
   #buffPill{display:none;align-items:center;gap:6px;background:rgba(58,32,8,.92);border-color:#ffb703;color:#ffe2a0}
   #buffPill.show{display:inline-flex}
+  #objectivePill{display:inline-flex;align-items:center;gap:5px;background:rgba(10,52,44,.92);border-color:#2ec4a6;color:#c9f7ec}
+  #objectivePill.done{background:rgba(58,44,4,.94);border-color:#ffd23f;color:#ffe98a}
+  #comboChainPill{display:none;align-items:center;gap:5px;background:rgba(66,20,6,.94);border-color:#ff8c42;color:#ffd9b3}
+  #comboChainPill.show{display:inline-flex}
+  #comboChainPill.hot{border-color:#ffd23f;color:#ffe98a;box-shadow:0 0 0 3px rgba(255,210,63,.45)}
   .cbtn.weaponbtn{display:flex;align-items:center;justify-content:center;gap:5px;width:248px;height:46px;
     border-radius:999px;font-size:15.5px;padding:0 12px;white-space:nowrap;overflow:hidden;
     background:linear-gradient(180deg,#3a2a6e,#241a4e);border-color:#ffd23f;color:#ffe2a0;box-shadow:0 5px 0 #6e5216}
@@ -512,9 +517,12 @@
     #hpPill .meterTrack{width:44px}
     #energyPill .meterTrack{width:28px}
     #collectPill,#meterPill,#buffPill{display:none!important}
+    .hud{flex-wrap:wrap}
+    #objectivePill{position:absolute;top:calc(100% + 36px);left:0;font-size:10.5px;z-index:15}
+    #comboChainPill{position:absolute;top:calc(100% + 64px);left:0;font-size:10.5px;z-index:15}
     .hud .pill{font-size:10.5px;padding:1px 5px}
     .hud .iconbtn{min-width:28px;min-height:28px;font-size:13px}
-    #bossBar{top:46px}
+    #bossBar{top:118px}
   }
 
   /* ===== 洛克人×惡魔城美術升級：哥德金框＋彩繪玻璃＋精緻像素感UI ===== */
@@ -749,6 +757,55 @@
     #statusBtnStart .faceIco{width:36px;height:36px}
     .hud #statusBtn{min-height:44px}
   }
+  /* ===== 🎬 v46 全破大動畫：甜蜜村大冒險，小孩回家了 =====
+     全螢幕電影式結局：黑邊＋字幕＋六幕場景（星核破曉→甜蜜村亮燈→
+     飛越宮古島→回家的路→乾杯→全破字幕），點畫面/下一幕可跳幕，
+     右上可暫停/跳過，最後一幕出現再看一次/結算/回選單。 */
+  .ghostbtn[hidden]{display:none}
+  #endingScreen{position:fixed;inset:0;z-index:60;background:#05030f;overflow:hidden}
+  #endingScreen[hidden]{display:none}
+  #endingCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+  .endingBar{position:absolute;left:0;right:0;height:clamp(30px,7dvh,64px);z-index:3;pointer-events:none;
+    background:linear-gradient(180deg,#000 55%,rgba(0,0,0,0))}
+  .endingBar.top{top:0}
+  .endingBar.bot{bottom:0;background:linear-gradient(0deg,#000 55%,rgba(0,0,0,0))}
+  #endingCaption{position:absolute;left:50%;transform:translateX(-50%);
+    bottom:calc(clamp(30px,7dvh,64px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);
+    z-index:4;width:max-content;max-width:min(92vw,820px);text-align:center;pointer-events:none;
+    font-weight:1000;font-size:clamp(16px,3.4vw,27px);line-height:1.45;color:#fff;
+    background:rgba(8,5,28,.72);border:2.5px solid rgba(255,210,63,.85);border-radius:18px;
+    padding:8px 20px;text-shadow:0 2px 0 rgba(0,0,0,.7);box-shadow:0 6px 24px rgba(0,0,0,.5);
+    opacity:0;transition:opacity .35s ease}
+  #endingCaption.show{opacity:1}
+  #endingDots{position:absolute;top:calc(clamp(30px,7dvh,64px) * .42);left:50%;transform:translate(-50%,-50%);
+    z-index:4;display:flex;gap:8px;pointer-events:none}
+  #endingDots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.35);
+    border:2px solid rgba(255,255,255,.55);transition:all .3s ease}
+  #endingDots i.on{background:#ffd23f;border-color:#fff3b0;transform:scale(1.35);
+    box-shadow:0 0 12px rgba(255,210,63,.95)}
+  #endingDots i.done{background:#7ed957;border-color:#d8ffb0}
+  .endingCtl{position:absolute;top:calc(clamp(30px,7dvh,64px) * .5);right:10px;transform:translateY(-50%);
+    z-index:5;display:flex;gap:7px}
+  .endingCtl button{font-family:inherit;cursor:pointer;font-weight:900;font-size:14.5px;color:#ffe2a0;
+    background:rgba(20,14,46,.82);border:2px solid rgba(201,162,77,.9);border-radius:999px;
+    padding:8px 15px;min-height:42px;box-shadow:0 3px 0 rgba(0,0,0,.45)}
+  .endingCtl button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+  #endingEnd{position:absolute;left:50%;transform:translateX(-50%);
+    bottom:calc(clamp(30px,7dvh,64px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px);
+    z-index:5;display:flex;flex-wrap:wrap;gap:9px;justify-content:center;width:min(94vw,720px);
+    animation:endingEndIn .6s cubic-bezier(.2,1.6,.4,1) both}
+  #endingEnd[hidden]{display:none}
+  #endingEnd .bigbtn,#endingEnd .ghostbtn{margin:0}
+  @keyframes endingEndIn{from{transform:translate(-50%,36px) scale(.85);opacity:0}
+    to{transform:translate(-50%,0) scale(1);opacity:1}}
+  @media (max-width:720px){
+    .endingCtl button{font-size:12.5px;padding:7px 11px;min-height:38px}
+    #endingDots{left:14px;transform:translate(0,-50%)}
+    #endingCaption{padding:7px 14px;border-radius:14px}
+    #endingEnd .bigbtn{font-size:17px;padding:11px 22px;min-height:50px}
+    #endingEnd .ghostbtn{font-size:14.5px;padding:9px 16px;min-height:46px}
+  }
+  @media (prefers-reduced-motion:reduce){#endingEnd{animation:none}#endingCaption{transition:none}}
 </style>
 </head>
 <body>
@@ -760,41 +817,22 @@
       <div class="logoBadge" aria-hidden="true">🫧 👑 ⚔️</div>
       <h1>宮古島汽水<br>英雄大冒險</h1>
       <p class="sub">甜蜜村的汽水泡泡，正在一個個消失……</p>
-      <div class="featureChips" aria-label="遊戲特色"><span>🏰 30 關</span><span>👑 30 魔王</span><span>⚔️ 60 武器</span><span>🤝 姐弟並肩作戰</span><span>⭐ Lv.40</span><span>🗺️ 自由選關全開</span><span>🎒 前關武器全可用</span><span>🪽 光翼無限飛</span><span>🔊 瀏覽器有聲</span><span>❤️ 愛心加血上限 v44</span></div>
+      <div class="featureChips" aria-label="遊戲特色"><span>🏰 精彩 10 關</span><span>👑 10 魔王</span><span>⚔️ 精選 10 組武器</span><span>🎯 每關任務</span><span>🔥 連擊系統</span><span>✨ 黃金敵人</span><span>🌀 中途伏擊</span><span>💥 魔王破防</span><span>🤝 姐弟並肩作戰</span><span>🪽 光翼無限飛</span><span>❤️ 愛心加血上限</span><span>🎬 全破大動畫・小孩回家 v46</span></div>
       <p class="heroLevel" id="startLevel"><span class="lvBadge">⭐ Lv.1</span> 姐弟共享等級</p>
       <div class="startBtns">
-        <button class="bigbtn" id="startBtn">▶ 第一關・海灘</button>
+        <button class="bigbtn" id="startBtn">▶ 第一關・海灘市集大冒險</button>
         <button class="ghostbtn" id="soundStartBtn" aria-label="聲音開關：點我開聲音並試聽">🔊 點我開聲音</button>
-        <button class="ghostbtn" id="level2Btn">🍬 第二關・甜蜜村與巧克力塔</button>
-        <button class="ghostbtn" id="level3Btn">🍫 第三關・熱巧克力瀑布</button>
-        <button class="ghostbtn" id="level4Btn">🚀 第四關・宇宙金平糖</button>
-        <button class="ghostbtn" id="level5Btn">⚔️ 第五關・黑暗騎士</button>
-        <button class="ghostbtn" id="level6Btn">🍡 第六關・糖葫蘆</button>
-        <button class="ghostbtn" id="level7Btn">☁️ 第七關・棉花糖</button>
-        <button class="ghostbtn" id="level8Btn">🧁 第八關・杯子蛋糕</button>
-        <button class="ghostbtn" id="level9Btn">🌈 第九關・馬卡龍彩虹橋</button>
-        <button class="ghostbtn" id="level10Btn">👑 第十關・吸血鬼之王</button>
-        <button class="ghostbtn xmas" id="level11Btn">🎄 第十一關・聖誕村</button>
-        <button class="ghostbtn" id="level12Btn">🍮 第十二關・布丁沼澤</button>
-        <button class="ghostbtn" id="level13Btn">🍇 第十三關・果凍洞窟</button>
-        <button class="ghostbtn" id="level14Btn">🍪 第十四關・餅乾要塞</button>
-        <button class="ghostbtn" id="level15Btn">🍨 第十五關・冰淇淋雪原</button>
-        <button class="ghostbtn" id="level16Btn">🏰 第十六關・巧克力城堡</button>
-        <button class="ghostbtn" id="level17Btn">🍩 第十七關・甜甜圈星環</button>
-        <button class="ghostbtn" id="level18Btn">🪦 第十八關・薑餅墓園</button>
-        <button class="ghostbtn" id="level19Btn">🍯 第十九關・蜂蜜蜂巢宮</button>
-        <button class="ghostbtn xmas" id="level20Btn">👑 第二十關・汽水星核王座</button>
-        <button class="ghostbtn" id="level21Btn">🪦 第二十一關・亡者墓園</button>
-        <button class="ghostbtn" id="level22Btn">🌲 第二十二關・幽靈森林</button>
-        <button class="ghostbtn" id="level23Btn">🚢 第二十三關・幽靈船</button>
-        <button class="ghostbtn" id="level24Btn">🧊 第二十四關・冰封洞窟</button>
-        <button class="ghostbtn" id="level25Btn">🌋 第二十五關・熔岩洞窟</button>
-        <button class="ghostbtn" id="level26Btn">🏰 第二十六關・崩壞古城塔</button>
-        <button class="ghostbtn" id="level27Btn">🕰️ 第二十七關・時鐘塔</button>
-        <button class="ghostbtn" id="level28Btn">🚪 第二十八關・魔界城門</button>
-        <button class="ghostbtn" id="level29Btn">🕯️ 第二十九關・暗黑宮殿</button>
-        <button class="ghostbtn xmas" id="level30Btn">👑 第三十關・魔王城最上層</button>
-        <button class="ghostbtn" id="mapBtn">🗺️ 自由選關（30關全開）</button>
+        <button class="ghostbtn" id="level2Btn">🍬 第二關・甜蜜村地底大探險</button>
+        <button class="ghostbtn" id="level3Btn">🌊 第三關・巧克力熔岩大逃亡</button>
+        <button class="ghostbtn" id="level4Btn">🚀 第四關・宇宙星環大跳躍</button>
+        <button class="ghostbtn" id="level5Btn">☁️ 第五關・棉花糖天空彈跳島</button>
+        <button class="ghostbtn" id="level6Btn">🍇 第六關・果凍要塞蜂巢洞</button>
+        <button class="ghostbtn xmas" id="level7Btn">🎄 第七關・聖誕冰封大雪原</button>
+        <button class="ghostbtn" id="level8Btn">🚢 第八關・幽靈船墓園森林</button>
+        <button class="ghostbtn" id="level9Btn">🕰️ 第九關・時鐘古城暗黑塔</button>
+        <button class="ghostbtn xmas" id="level10Btn">👑 第十關・魔王城星核決戰</button>
+        <button class="ghostbtn" id="mapBtn">🗺️ 自由選關（10關全開）</button>
+        <button class="ghostbtn" id="endingBtn">🎬 全破大動畫・小孩回家了</button>
         <button class="ghostbtn" id="settingsBtn">⚙️ 設定</button>
         <button class="ghostbtn" id="statusBtnStart" aria-label="狀態欄：看姐弟照片、等級、攻擊力、防禦力、魔力"><img class="faceIco" src="data:image/webp;base64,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" alt=""><span>📋 狀態欄<small>等級・攻擊・防禦・魔力・武器收藏</small></span><img class="faceIco" src="data:image/webp;base64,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" alt=""></button>
       </div>
@@ -834,6 +872,8 @@
     <span class="pill" id="energyPill" aria-label="合體能量"><span aria-hidden="true">⚡</span> <span class="meterTrack"><span id="energyBar"></span></span> <b id="energyText">20%</b></span>
     <span class="pill" id="expPill" aria-label="姐弟共享等級與經驗值" title="姐弟共享等級：打倒敵人與魔王獲得經驗值"><b id="lvText">⭐ Lv.1</b> <span class="meterTrack"><span id="expBar"></span></span> <b id="expText">0/175</b></span>
     <span class="pill" id="weaponPill" aria-label="目前武器">🫧 <b id="weaponPillText">雪塩集氣炮</b></span>
+    <span class="pill" id="objectivePill" aria-label="本關任務目標">🎯 任務</span>
+    <span class="pill" id="comboChainPill" aria-label="連擊數">🔥 連擊 ×0</span>
     <span class="pill" id="buffPill" aria-label="強化狀態"></span>
     <button class="iconbtn" id="musicBtn" aria-label="音樂開關">🎵</button>
     <button class="iconbtn" id="soundBtn" aria-label="音效開關">🔊</button>
@@ -895,6 +935,7 @@
     <p id="winStats"></p>
     <p id="winText"></p>
     <button class="bigbtn" id="winNextBtn">🍬 前往第二關</button>
+    <button class="ghostbtn" id="winEndingBtn" hidden>🎬 再看全破大動畫</button>
     <button class="ghostbtn" id="winReplayBtn">↻ 再玩一次</button>
     <button class="ghostbtn" id="winMenuBtn">🏠 選單</button>
   </div>
@@ -929,7 +970,7 @@
     <button class="ghostbtn" id="pauseRestartBtn">↻ 重新開始本關</button>
     <button class="ghostbtn" id="pauseSettingsBtn">⚙️ 設定</button>
     <button class="ghostbtn" id="pauseStatusBtn">📋 狀態欄（等級・攻擊・防禦・魔力）</button>
-    <button class="ghostbtn" id="pauseMapBtn">🗺️ 選關（30關全開・前關武器可用）</button>
+    <button class="ghostbtn" id="pauseMapBtn">🗺️ 選關（10關全開・前關武器可用）</button>
     <button class="ghostbtn" id="pauseMenuBtn">🏠 回到選單</button>
   </div>
 </div>
@@ -953,8 +994,9 @@
     <div class="helpBox">
       🧭 ⬆️ 跳（姊姊空中再按＝飛行）・⚔️ 攻擊（按住集氣）・🛡️ 姊姊護罩・💨 弟弟衝刺・🔄 換人・⭐ 合體・📋 狀態欄<br>
       🎮 Q 換武器・C 換人・V 合體・T 狀態欄・P 暫停<br>
-      🗺️ 自由選關：30 關全開！選第 N 關，自動備好前面 N-1 關的全部武器（姐弟各一把）＋等級補到建議等級，並自動裝備上一關武器打魔王弱點。<br>
-      ⚖️ 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短，護罩時間縮短、冷卻變長；🪽 姊姊光翼飛行不限時間，想飛多久就飛多久。🔊 v43 瀏覽器有聲：瀏覽器規定要先點一下畫面才准出聲，點主選單「點我開聲音」聽到叮咚就代表開好了，音樂音效音量也拉回正常大小。❤️ v44 愛心升級：吃愛心 HP 上限永久 +5（最多 +120）並回復血量，滿血吃也有效，存檔碼會保存；🤝 輔助角色攻擊放慢，不再一直搶著打。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點！
+      🗺️ 自由選關：精彩 10 關全開！每一關都融合了好幾種舊關卡的機關（巨浪、強風、彈跳台、黏黏池、瀑布柱、強敵…），選第 N 關，自動備好前面 N-1 關的精選武器（姐弟各一把）＋等級補到建議等級，並自動裝備上一關武器打魔王弱點。<br>
+      🎯 每關有一個任務目標（看上方任務牌），完成送分數＋合體能量＋愛心；🔥 連續打中敵人不受傷可以累積連擊，連擊越高獎勵越多，受傷連擊歸零；✨ 每關藏著一隻閃金光的黃金敵人，打倒掉寶物；🌀 走到一半小心伏擊波次；💥 一直用弱點打魔王可以把魔王打到破防暈眩，趁機猛攻！<br>
+      ⚖️ 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短，護罩時間縮短、冷卻變長；🪽 姊姊光翼飛行不限時間，想飛多久就飛多久。🔊 v43 瀏覽器有聲：瀏覽器規定要先點一下畫面才准出聲，點主選單「點我開聲音」聽到叮咚就代表開好了，音樂音效音量也拉回正常大小。❤️ 愛心升級：吃愛心 HP 上限永久 +5（最多 +120）並回復血量，滿血吃也有效，存檔碼會保存；🤝 輔助角色攻擊放慢，不再一直搶著打。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點，弱點打多了魔王會破防！🌟 v45 十關融合：30 關融合成精彩 10 關、60 把武器精選成最棒的 10 組，每一把打法都完全不同而且越後面越強。🎬 v46 全破大動畫：打倒第十關魔界皇帝後，自動播放六幕結局動畫——星核破曉、甜蜜村亮燈、飛越宮古島、回家的路、乾杯、全破字幕，小孩回家了！主選單「🎬 全破大動畫」隨時可以重看，點畫面跳下一幕，右上可暫停/跳過。
     </div>
     <p style="text-align:left;margin-top:12px">💾 <b>存檔碼</b></p>
     <textarea class="saveCode" id="saveCodeText" aria-label="存檔碼" placeholder="按「產生存檔碼」取得，或貼上之前的存檔碼再按「讀取存檔碼」"></textarea>
@@ -977,6 +1019,25 @@
     <div class="statusCollect" id="statusCollect"></div>
     <div class="statusFoot" id="statusFoot"></div>
     <div style="text-align:center"><button class="bigbtn" id="statusBackBtn">✔ 返回遊戲</button></div>
+  </div>
+</div>
+
+<!-- 🎬 v46 全破大動畫：甜蜜村大冒險，小孩回家了（六幕電影式結局） -->
+<div id="endingScreen" hidden role="dialog" aria-label="全破大動畫：甜蜜村大冒險，小孩回家了">
+  <canvas id="endingCanvas" aria-hidden="true"></canvas>
+  <div class="endingBar top" aria-hidden="true"></div>
+  <div class="endingBar bot" aria-hidden="true"></div>
+  <div id="endingDots" aria-hidden="true"></div>
+  <div class="endingCtl">
+    <button id="endingPauseBtn" aria-label="暫停或繼續結局動畫">⏸️ 暫停</button>
+    <button id="endingNextBtn" aria-label="跳到下一幕">下一幕 ▶</button>
+    <button id="endingSkipBtn" aria-label="跳過結局動畫">跳過 ⏭️</button>
+  </div>
+  <div id="endingCaption" aria-live="polite"></div>
+  <div id="endingEnd" hidden>
+    <button class="bigbtn" id="endingReplayBtn">↻ 再看一次</button>
+    <button class="ghostbtn" id="endingSettleBtn" hidden>🏆 看結算</button>
+    <button class="ghostbtn" id="endingMenuBtn">🏠 回選單</button>
   </div>
 </div>
 
@@ -2080,6 +2141,7 @@ function setMusicTheme(name,restart){
   musicTick();
 }
 function desiredMusicTheme(){
+  if(typeof ending!=='undefined'&&ending.on) return 'victory'; /* 🎬 結局動畫全程勝利主題 */
   if(typeof state==='undefined'||state==='paused') return musicTheme;
   if(state==='win') return 'victory';
   if(state==='ready'||state==='over') return 'menu';
@@ -3826,86 +3888,42 @@ var DEFAULT_WEAPONS={
   sister:W('🫧','雪塩集氣炮','洛克人式：輕按小追蹤泡泡彈、按住集氣放開金色大炮貫穿爆炸',0xff7ebc,{element:'soda',pattern:'homing',form:'chargeShot'}),
   brother:W('⚔️','宮古光劍','細銳汽水刀波：小而鋒利、貫穿整排並沖退敵人，連按地面連斬',0x35a7e8,{element:'soda',form:'sodaWave'})
 };
-/* ===== 八大魔王式特殊武器（洛克人X概念×惡魔城劍技，原創設計）=====
-   ★ 每把武器攻擊「型態」根本不同（form 決定軌跡/速度/範圍/附加效果），一眼分辨：
-   弟弟：龍捲漏斗捲敵／追蹤泡泡包覆／地面火焰柱推進／連鎖閃電跳躍／三顆岩石拋射落地爆／
-         櫻花殘影迴旋＋瞬移斬／貼地冰晶滑行凍結／幻影分身三路斬／虹光火冰雷輪替／
-         炎王爆裂波／星光八芒重炮。普通刀波小而精緻銳利，不遮畫面。
-   姐姐：龍捲炮／追蹤飛彈／貼地火焰浪／波浪電火花連鎖／繞身滾動盾／迴力鏢／冰凍新星／
-         變色龍隱身彈／五向散彈分裂稜鏡／八向新星／星光重炮＋星光雨。
-   弱點鏈：上一關武器裝備中打下一隻魔王＝弱點傷害。 */
+/* ===== 🌟 v45 精選融合武器：60 把融合成最棒的 10 組 =====
+   每一組打法根本不同（龍捲捲敵／追蹤飛彈／火焰浪／連鎖閃電／要塞盾＋岩塊／
+   迴力鏢＋櫻花瞬斬／冰凍新星／虹光散射分裂／蜂群＋幻影分身／星核終焉），
+   而且越後面越強：威力倍率 1+tier*0.09（第 10 組 ×1.90），
+   彈體/刀波尺寸、爆裂範圍、狀態持續同步成長，高階還多殘影刃與覺醒新星。
+   弱點鏈：上一關武器裝備中打下一隻魔王＝弱點傷害，打多了還會破防。 */
 var BOSS_WEAPONS={
-  1:{sister:W('🌪️','海風龍捲炮','慢速大龍捲貫穿前進，把敵人捲起吸向中心減速',0x2ec4a6,{element:'wind',pattern:'tornado',form:'tornado',pierce:9,size:1.35,speed:0.72,status:'slow',dmg:1}),
-     brother:W('🌪️','龍捲迴旋劍','漏斗龍捲柱緩慢推進，捲起吸住整排敵人',0x2ec4a6,{element:'wind',form:'cyclone',finisher:'cyclone',tech:'spin',range:1.15,cd:0.9,dmg:1,burst:2.2,status:'slow'})},
-  2:{sister:W('🚀','可樂追蹤飛彈','三枚飛彈分散鎖定、強追蹤、命中爆炸減速',0xb06a2a,{element:'missile',pattern:'missile',form:'missile',status:'slow',shots:3,size:0.85,homing:1.6,explode:true,splash:1.7,cd:1.1}),
-     brother:W('🫧','泡泡包覆劍','大泡泡轉彎追蹤，包覆敵人定身減速',0xb06a2a,{element:'bubble',form:'bubbleTrap',finisher:'wave',tech:'homingwave',wave:true,waveHoming:true,status:'slow',dmg:1})},
-  3:{sister:W('🔥','熔岩火焰波','貼地火焰浪前進、沿途噴火焰柱點燃，集氣火焰雨',0xff5a1a,{element:'fire',pattern:'flamewave',form:'flamewave',status:'burn',rain:true,explode:true,splash:2.5,size:1.25,dmg:1,pierce:4}),
-     brother:W('🔥','炎柱重斬劍','地面火焰柱一柱接一柱向前推進點燃敵人',0xff5a1a,{element:'fire',form:'flamePillar',finisher:'burst',tech:'heavy',status:'burn',dmg:2,burst:2.2,range:1.05,cd:1.05})},
-  4:{sister:W('⚡','星光電火花','上下波浪電彈，命中連鎖電擊跳到附近敵人',0xffd23f,{element:'lightning',pattern:'spark',form:'spark',status:'shock',chain:true,shots:2,size:0.9,speed:1.15,cd:0.8,homing:0}),
-     brother:W('⚡','雷光連鎖劍','極速鋸齒閃電，命中連鎖跳躍電擊三名敵人麻痺',0xffd23f,{element:'lightning',form:'chainBolt',finisher:'wave',tech:'rapid',status:'shock',chain:true,wave:true,dmg:1,cd:0.62})},
-  5:{sister:W('🛡️','巧克力滾動盾','按一次雙球繞身防護，再按一次射出貫穿；集氣召喚金色強化盾、集氣射出更痛',0x8a4b16,{element:'rock',pattern:'shield',form:'shield',size:1.1,dmg:1,energy:5,cd:1.2}),
-     brother:W('🪨','岩塊散射劍','三顆岩石拋射散開，落地爆炸震退敵人',0x8a4b16,{element:'rock',form:'rockScatter',finisher:'quake',tech:'dashquake',dmg:2,range:1.1,burst:2.0,cd:1.1})},
-  6:{sister:W('🪃','糖葫蘆迴力鏢','迴力鏢飛出再飛回，來回切割整排敵人',0xe63946,{element:'sakura',pattern:'boomerang',form:'boomerang',pierce:9,size:1.0,speed:1.1,cd:0.9,dmg:1,homing:0}),
-     brother:W('🌸','櫻花瞬斬劍','櫻花殘影刃飛出再迴旋返回，終結段瞬移到敵人身邊斬',0xe63946,{element:'sakura',form:'sakuraDash',finisher:'phantom',tech:'spin',wave:true,range:1.2,cd:0.78,dmg:1})},
-  7:{sister:W('❄️','棉花冰凍新星','冰晶新星八向爆散凍結一圈，集氣星光雨',0x7fd4f7,{element:'ice',pattern:'frost',form:'frost',status:'freeze',rain:true,splash:2.3,size:1.2,dmg:1}),
-     brother:W('❄️','冰晶滑行劍','貼地冰晶鋸齒滑行，沿途凍結地面與敵人',0x7fd4f7,{element:'ice',form:'iceSlide',finisher:'burst',tech:'heavy',status:'freeze',burst:2.6,dmg:1})},
-  8:{sister:W('🦎','櫻桃變色龍彈','三向變色彈＋短暫隱身無敵，敵人打不到你',0x7ed957,{element:'chameleon',pattern:'chameleon',form:'chameleon',shots:3,size:0.9,homing:1.2,cd:1.0,dmg:1}),
-     brother:W('🦎','幻影分身劍','三路幻影殘影刃同時斬出，終結段分身瞬移連斬',0x7ed957,{element:'phantom',form:'phantomClone',finisher:'phantom',tech:'phantom',status:'cycle',range:1.25,dmg:1,burst:2.2,cd:0.85})},
-  9:{sister:W('🌈','彩虹散彈炮','五向散射，命中分裂三顆追蹤稜鏡碎片',0xb388ff,{element:'prism',pattern:'spread',form:'spread',shots:5,size:0.95,split:3,dmg:1}),
-     brother:W('🌈','虹光三元素劍','每刀輪替火焰柱→冰晶滑行→連鎖閃電，三種型態輪流出',0xb388ff,{element:'rainbow',form:'rainbowCycle',finisher:'wave',tech:'spin',status:'cycle',wave:true,burst:2.0,dmg:1})},
-  10:{sister:W('👑','王冠新星炮','八向星光新星散射，集氣金色大爆炸球',0xffb703,{element:'crown',pattern:'nova',form:'nova',status:'burn',explode:true,splash:2.9,size:1.4,dmg:2,homing:1.3}),
-      brother:W('👑','炎王爆裂劍','金色炎王刃命中爆裂，火焰爆風吞沒一圈敵人',0xffb703,{element:'fireking',form:'firekingBurst',finisher:'wave',tech:'heavy',status:'burn',dmg:2,range:1.15,burst:2.4,wave:true})},
-  11:{sister:W('🎄','聖誕星光重炮','輕按星光重炮，集氣超巨大貫穿大炮＋星光雨，命中回能量',0x1e9e5a,{element:'star',pattern:'cannon',form:'cannon',rain:true,size:1.45,speed:0.88,dmg:2,energy:8,splash:1.8,pierce:3,homing:0.5}),
-      brother:W('🎄','聖誕星光劍','八芒星重炮刃貫穿爆炸，終結段星光雨回能量',0x1e9e5a,{element:'star',form:'starCannon',finisher:'burst',tech:'spin',status:'freeze',burst:2.6,energy:8,dmg:1})},
-  /* ===== 第12~20關想像力武器：每一把軌跡/型態/附加效果都根本不同 ===== */
-  12:{sister:W('🍮','焦糖引力鍋','慢速焦糖引力球把整排敵人吸進鍋裡黏住，集氣雙鍋夾擊',0xd98a3d,{element:'caramel',pattern:'gravity',form:'gravity',status:'slow',size:1.3,speed:0.62,pierce:9,dmg:1,cd:1.15}),
-      brother:W('🍮','布丁彈跳劍','布丁刀波在地面彈跳前進，越彈越高黏住敵人',0xf2c14e,{element:'caramel',form:'puddingBounce',finisher:'burst',tech:'spin',status:'slow',burst:2.4,dmg:1,cd:0.92})},
-  13:{sister:W('🍇','果凍分裂炮','果凍彈命中分裂成小果凍追蹤，集氣三連分裂',0x9b5de5,{element:'jelly',pattern:'jellysplit',form:'jellysplit',status:'slow',shots:2,split:3,size:1.05,homing:1.3,dmg:1,cd:1.0}),
-      brother:W('🍇','果凍折射劍','刀波左右折射蛇行前進，穿過整排敵人',0xb388ff,{element:'jelly',form:'jellyRefract',finisher:'wave',tech:'rapid',status:'slow',wave:true,dmg:1,cd:0.72})},
-  14:{sister:W('🍪','餅乾要塞盾','按一次三片餅乾盾繞身防護，再按一次三盾齊射貫穿；集氣強化盾更痛更久',0xc98a4b,{element:'cookie',pattern:'cookieshield',form:'cookieshield',size:1.05,dmg:1,energy:5,cd:1.15}),
-      brother:W('🍪','餅乾十字劍','每刀同時飛出橫刃與直刃十字切割，終結段大十字',0xe0a458,{element:'cookie',form:'cookieCross',finisher:'burst',tech:'heavy',burst:2.4,dmg:2,range:1.1,cd:1.0})},
-  15:{sister:W('🍨','雪糕流星炮','三球雪糕拋射上天再砸下凍結，集氣五球流星雨',0xff9fb8,{element:'sundae',pattern:'sundaerain',form:'sundaerain',status:'freeze',shots:3,size:1.1,splash:2.0,explode:true,dmg:1,cd:1.1}),
-      brother:W('🍨','三球旋風劍','草莓香草巧克力三球繞著刀波旋轉絞碎敵人',0x7fd4f7,{element:'sundae',form:'scoopOrbit',finisher:'cyclone',tech:'spin',status:'freeze',burst:2.5,dmg:1,cd:0.9})},
-  16:{sister:W('🍫','熔心巧克力炮','輕按熔心球貫穿燃燒，集氣超巨大熔心炮＋巧克力雨',0x6b3a1a,{element:'choco',pattern:'chococore',form:'chococore',status:'burn',rain:true,size:1.5,speed:0.7,pierce:9,splash:2.4,explode:true,dmg:2,cd:1.2}),
-      brother:W('🍫','黑巧克力大劍','沉重黑刃刀波命中爆出巧克力碎片散射',0x4a2a10,{element:'choco',form:'chocoShard',finisher:'quake',tech:'heavy',status:'burn',burst:2.6,dmg:2,range:1.12,cd:1.08})},
-  17:{sister:W('🍩','星環甜甜圈炮','甜甜圈星環在身邊擴散成一圈彈幕，集氣雙環',0xff6b9d,{element:'donut',pattern:'donutring',form:'donutring',status:'slow',size:1.0,dmg:1,cd:1.05}),
-      brother:W('🍩','星環迴旋劍','雙星環飛出再迴旋返回，來回切割兩次',0xff8fa8,{element:'donut',form:'ringReturn',finisher:'phantom',tech:'spin',wave:true,range:1.2,dmg:1,cd:0.85})},
-  18:{sister:W('🎃','薑餅南瓜燈炮','南瓜燈拋射落地爆炸分裂鬼火，集氣雙燈',0xff8c42,{element:'ginger',pattern:'pumpkin',form:'pumpkin',status:'burn',size:1.2,splash:2.6,explode:true,split:2,dmg:2,cd:1.15}),
-      brother:W('🪦','薑餅墓碑劍','刀波沿地面推進，墓碑一座接一座竄出頂飛敵人',0xa9713f,{element:'ginger',form:'tombWave',finisher:'quake',tech:'dashquake',burst:2.5,dmg:2,range:1.1,cd:1.05})},
-  19:{sister:W('🐝','蜂蜜蜂群炮','五隻小蜜蜂分散追蹤螫敵黏住，集氣蜂群加倍',0xffc61a,{element:'honey',pattern:'beeswarm',form:'beeswarm',status:'slow',shots:5,size:0.72,homing:1.9,speed:1.05,dmg:1,cd:1.0}),
-      brother:W('🍯','蜂蜜黏劍','蜂蜜刀波把敵人黏向中心定身，終結段蜂蜜爆發',0xf2a007,{element:'honey',form:'honeyTrap',finisher:'burst',tech:'homingwave',status:'slow',wave:true,waveHoming:true,burst:2.6,dmg:1,cd:0.95})},
-  /* ===== 第21~30關超魔界村篇武器：暗黑哥德，原創型態沿用既有彈道系統 ===== */
-  21:{sister:W('🪦','墓碑引力炮','慢速引力球把整排亡靈吸進墓碑陣黏住，集氣雙碑夾擊',0x8a7a9e,{element:'rock',pattern:'gravity',form:'gravity',status:'slow',size:1.35,speed:0.62,pierce:9,dmg:2,cd:1.1}),
-      brother:W('🦴','白骨迴旋劍','雙骨環飛出再迴旋返回，來回切割亡靈',0xe6dbc2,{element:'rock',form:'ringReturn',finisher:'phantom',tech:'spin',wave:true,range:1.2,dmg:2,cd:0.85})},
-  22:{sister:W('👻','幽靈追蹤彈','三枚幽靈彈分散鎖定、強追蹤、命中爆炸減速',0x9fd4ff,{element:'ice',pattern:'missile',form:'missile',status:'slow',shots:3,size:0.9,homing:1.7,explode:true,splash:1.9,cd:1.05,dmg:1}),
-      brother:W('🌑','影襲瞬斬劍','影刃飛出再迴旋返回，終結段瞬移到敵人身邊斬',0x6e1e8a,{element:'phantom',form:'sakuraDash',finisher:'phantom',tech:'spin',wave:true,range:1.25,cd:0.75,dmg:2})},
-  23:{sister:W('⚓','幽靈船重炮','輕按重炮，集氣超巨大貫穿炮＋星光雨，命中回能量',0x35a7e8,{element:'water',pattern:'cannon',form:'cannon',rain:true,size:1.5,speed:0.9,dmg:2,energy:8,splash:2.0,pierce:3,homing:0.5}),
-      brother:W('🗡️','船長十字劍','每刀同時飛出橫刃與直刃十字切割，終結段大十字',0xc9a24d,{element:'rock',form:'cookieCross',finisher:'burst',tech:'heavy',burst:2.5,dmg:2,range:1.12,cd:0.98})},
-  24:{sister:W('❄️','絕對零度新星','冰晶新星八向爆散凍結一圈，集氣星光雨',0xbfe9ff,{element:'ice',pattern:'frost',form:'frost',status:'freeze',rain:true,splash:2.5,size:1.25,dmg:2}),
-      brother:W('🧊','冰晶墓碑劍','刀波沿地面推進，冰墓碑一座接一座竄出凍結敵人',0x7fd4f7,{element:'ice',form:'tombWave',finisher:'quake',tech:'dashquake',status:'freeze',burst:2.6,dmg:2,range:1.12,cd:1.0})},
-  25:{sister:W('🌋','熔岩星核炮','輕按熔心球貫穿燃燒，集氣超巨大熔心炮＋熔岩雨',0xff5a1a,{element:'fire',pattern:'chococore',form:'chococore',status:'burn',rain:true,size:1.55,speed:0.72,pierce:9,splash:2.6,explode:true,dmg:2,cd:1.15}),
-      brother:W('🔥','獄炎大劍','沉重獄炎刃命中爆出熔岩碎片散射',0xff6b1a,{element:'fireking',form:'chocoShard',finisher:'quake',tech:'heavy',status:'burn',burst:2.7,dmg:2,range:1.14,cd:1.05})},
-  26:{sister:W('🗿','石像要塞盾','按一次三片石盾繞身防護，再按一次三盾齊射貫穿；集氣強化盾更痛更久',0x8a8aa5,{element:'rock',pattern:'cookieshield',form:'cookieshield',size:1.1,dmg:2,energy:6,cd:1.1}),
-      brother:W('🪨','古城岩塊劍','三顆岩石拋射散開，落地爆炸震退敵人',0x6e6e86,{element:'rock',form:'rockScatter',finisher:'quake',tech:'dashquake',dmg:2,range:1.12,burst:2.2,cd:1.05})},
-  27:{sister:W('⏰','時鐘迴力鏢','迴力鏢飛出再飛回，來回切割整排敵人，集氣雙鏢',0xc9a24d,{element:'lightning',pattern:'boomerang',form:'boomerang',pierce:9,size:1.05,speed:1.15,cd:0.85,dmg:2,homing:0}),
-      brother:W('⚡','時鐘雷光劍','極速鋸齒閃電，命中連鎖跳躍電擊三名敵人麻痺',0xffd23f,{element:'lightning',form:'chainBolt',finisher:'wave',tech:'rapid',status:'shock',chain:true,wave:true,dmg:2,cd:0.6})},
-  28:{sister:W('🩸','血月新星炮','八向血光新星散射，集氣金色大爆炸球',0xe63946,{element:'fireking',pattern:'nova',form:'nova',status:'burn',explode:true,splash:3.0,size:1.45,dmg:2,homing:1.3}),
-      brother:W('🩸','血月爆裂劍','血月刃命中爆裂，爆風吞沒一圈敵人',0xa30f2e,{element:'fireking',form:'firekingBurst',finisher:'wave',tech:'heavy',status:'burn',dmg:2,range:1.18,burst:2.5,wave:true})},
-  29:{sister:W('🦇','蝙蝠蜂群炮','五隻小蝙蝠分散追蹤螫敵黏住，集氣蜂群加倍',0x6e1e8a,{element:'phantom',pattern:'beeswarm',form:'beeswarm',status:'slow',shots:5,size:0.75,homing:2.0,speed:1.08,dmg:2,cd:0.95}),
-      brother:W('👑','血月王劍','三道王刃匯聚爆裂，終結段新星回能量',0xe63946,{element:'starcore',form:'starcoreSlash',finisher:'burst',tech:'spin',status:'shock',chain:true,burst:3.0,energy:10,dmg:2,range:1.22,cd:0.85})},
-  30:{sister:W('🌟','魔界星核炮','輕按星核炮＋八向新星，集氣超巨大星核炮＋新星＋星光雨，命中回能量',0xff4fd8,{element:'starcore',pattern:'starcore',form:'starcore',status:'shock',rain:true,size:1.6,speed:0.98,pierce:9,splash:3.0,explode:true,energy:12,dmg:3,cd:1.05}),
-      brother:W('⚔️','終焉星核劍','三道終焉刃匯聚爆裂，終結段星核新星回能量',0xff4fd8,{element:'starcore',form:'starcoreSlash',finisher:'burst',tech:'spin',status:'shock',chain:true,burst:3.2,energy:12,dmg:3,range:1.25,cd:0.85})},
-  20:{sister:W('🌟','宮古星核炮','輕按星核炮＋八向新星，集氣超巨大星核炮＋新星＋星光雨，命中回能量',0x35e0ff,{element:'starcore',pattern:'starcore',form:'starcore',status:'shock',rain:true,size:1.5,speed:0.95,pierce:9,splash:2.8,explode:true,energy:10,dmg:2,cd:1.1}),
-      brother:W('🌟','宮古星核劍','三道星核刃匯聚爆裂，終結段星核新星回能量',0x35e0ff,{element:'starcore',form:'starcoreSlash',finisher:'burst',tech:'spin',status:'shock',chain:true,burst:3.0,energy:10,dmg:2,range:1.2,cd:0.88})}
+  1:{sister:W('🌪️','海風龍捲炮','慢速大龍捲貫穿前進，把敵人捲起吸向中心減速',0x2ec4a6,{element:'wind',pattern:'tornado',form:'tornado',pierce:9,size:1.4,speed:0.74,status:'slow',dmg:1}),
+     brother:W('🌪️','龍捲迴旋劍','漏斗龍捲柱緩慢推進，捲起吸住整排敵人，衝刺也更痛',0x2ec4a6,{element:'wind',form:'cyclone',finisher:'cyclone',tech:'spin',range:1.18,cd:0.88,dmg:1,burst:2.3,status:'slow'})},
+  2:{sister:W('🚀','可樂追蹤飛彈','三枚飛彈分散鎖定、強追蹤、命中爆炸減速，合體能量漲更快',0xb06a2a,{element:'missile',pattern:'missile',form:'missile',status:'slow',shots:3,size:0.9,homing:1.7,explode:true,splash:1.9,cd:1.05,dmg:1}),
+     brother:W('🫧','泡泡包覆劍','大泡泡轉彎追蹤，包覆敵人定身減速',0xb06a2a,{element:'bubble',form:'bubbleTrap',finisher:'wave',tech:'homingwave',wave:true,waveHoming:true,status:'slow',dmg:1,range:1.1})},
+  3:{sister:W('🔥','熔岩火焰波','貼地火焰浪前進、沿途噴火焰柱點燃，集氣火焰雨，集氣也更快',0xff5a1a,{element:'fire',pattern:'flamewave',form:'flamewave',status:'burn',rain:true,explode:true,splash:2.7,size:1.3,dmg:1,pierce:5}),
+     brother:W('🔥','炎柱重斬劍','地面火焰柱一柱接一柱向前推進點燃敵人',0xff5a1a,{element:'fire',form:'flamePillar',finisher:'burst',tech:'heavy',status:'burn',dmg:2,burst:2.4,range:1.08,cd:1.0})},
+  4:{sister:W('⚡','星光電火花','上下波浪電彈，命中連鎖電擊跳到附近敵人，射速最快',0xffd23f,{element:'lightning',pattern:'spark',form:'spark',status:'shock',chain:true,shots:2,size:0.95,speed:1.2,cd:0.75,homing:0,dmg:1}),
+     brother:W('⚡','雷光連鎖劍','極速鋸齒閃電，命中連鎖跳躍電擊三名敵人麻痺，斬速最快',0xffd23f,{element:'lightning',form:'chainBolt',finisher:'wave',tech:'rapid',status:'shock',chain:true,wave:true,dmg:1,cd:0.58,range:1.1})},
+  5:{sister:W('🛡️','要塞滾動盾','按一次三片盾繞身防護，再按一次三盾齊射貫穿；集氣強化盾更痛，拿到 HP 上限+15',0xc98a4b,{element:'cookie',pattern:'cookieshield',form:'cookieshield',size:1.12,dmg:1,energy:6,cd:1.1}),
+     brother:W('🪨','岩塊散射劍','三顆岩石拋射散開，落地爆炸震退敵人，拿到 HP 上限+15',0x8a4b16,{element:'rock',form:'rockScatter',finisher:'quake',tech:'dashquake',dmg:2,range:1.14,burst:2.2,cd:1.05})},
+  6:{sister:W('🪃','櫻花迴力鏢','迴力鏢飛出再飛回，來回切割整排敵人，集氣雙鏢',0xe63946,{element:'sakura',pattern:'boomerang',form:'boomerang',pierce:9,size:1.08,speed:1.14,cd:0.85,dmg:1,homing:0}),
+     brother:W('🌸','櫻花瞬斬劍','櫻花殘影刃飛出再迴旋返回，終結段瞬移到敵人身邊斬',0xe63946,{element:'sakura',form:'sakuraDash',finisher:'phantom',tech:'spin',wave:true,range:1.24,cd:0.74,dmg:2})},
+  7:{sister:W('❄️','絕對零度新星','冰晶新星八向爆散凍結一圈，集氣星光雨，吃愛心回復更多',0x7fd4f7,{element:'ice',pattern:'frost',form:'frost',status:'freeze',rain:true,splash:2.6,size:1.28,dmg:2}),
+     brother:W('❄️','冰晶滑行劍','貼地冰晶鋸齒滑行，沿途凍結地面與敵人，二段跳更高',0x7fd4f7,{element:'ice',form:'iceSlide',finisher:'burst',tech:'heavy',status:'freeze',burst:2.7,dmg:2,range:1.1})},
+  8:{sister:W('🌈','彩虹散彈炮','五向散射，命中分裂三顆追蹤稜鏡碎片，清屏神器',0xb388ff,{element:'prism',pattern:'spread',form:'spread',shots:5,size:1.0,split:3,dmg:2,cd:0.95}),
+     brother:W('🌈','虹光三元素劍','每刀輪替火焰柱→冰晶滑行→連鎖閃電，三種型態輪流出',0xb388ff,{element:'rainbow',form:'rainbowCycle',finisher:'wave',tech:'spin',status:'cycle',wave:true,burst:2.3,dmg:2,range:1.16,cd:0.82})},
+  9:{sister:W('🐝','蜂蜜蜂群炮','五隻小蜜蜂分散追蹤螫敵黏住，集氣蜂群加倍，拿到 HP 上限+15',0xffc61a,{element:'honey',pattern:'beeswarm',form:'beeswarm',status:'slow',shots:5,size:0.76,homing:2.0,speed:1.08,dmg:2,cd:0.95}),
+     brother:W('🦎','幻影分身劍','三路幻影殘影刃同時斬出，終結段分身瞬移連斬，拿到 HP 上限+15',0x7ed957,{element:'phantom',form:'phantomClone',finisher:'phantom',tech:'phantom',status:'cycle',range:1.28,dmg:2,burst:2.5,cd:0.8})},
+  10:{sister:W('🌟','魔界星核炮','輕按星核炮＋八向新星，集氣超巨大星核炮＋新星＋星光雨，命中回能量，最強武器',0xff4fd8,{element:'starcore',pattern:'starcore',form:'starcore',status:'shock',rain:true,size:1.65,speed:1.0,pierce:9,splash:3.1,explode:true,energy:12,dmg:3,cd:1.0}),
+      brother:W('⚔️','終焉星核劍','三道終焉刃匯聚爆裂，終結段星核新星回能量，最強武器',0xff4fd8,{element:'starcore',form:'starcoreSlash',finisher:'burst',tech:'spin',status:'shock',chain:true,burst:3.3,energy:12,dmg:3,range:1.28,cd:0.82})}
 };
 /* ===== ⚔️ v39 武器進化：越後面的魔王武器越強，不是只換顏色/屬性 =====
    tier＝武器來自第幾關（0＝初始武器）。威力倍率 1+tier*0.035（第30關武器 ×2.05，v41 下修），
    刀波/彈體尺寸、射程、狀態持續、爆裂範圍同步成長，畫面光環也越盛；
    tier>=12 弟弟單發刀波多一道殘影刃、tier>=22 多兩道；姐姐集氣 tier>=18 附贈覺醒新星。 */
 DEFAULT_WEAPONS.sister.tier=0; DEFAULT_WEAPONS.brother.tier=0;
-for(var _tlv=1;_tlv<=30;_tlv++){ if(BOSS_WEAPONS[_tlv]){ BOSS_WEAPONS[_tlv].sister.tier=_tlv; BOSS_WEAPONS[_tlv].brother.tier=_tlv; } }
+for(var _tlv=1;_tlv<=10;_tlv++){ if(BOSS_WEAPONS[_tlv]){ BOSS_WEAPONS[_tlv].sister.tier=_tlv; BOSS_WEAPONS[_tlv].brother.tier=_tlv; } }
 function weaponTier(wpn){ return (wpn&&wpn.tier)||0; }
-function weaponPower(wpn){ return 1+weaponTier(wpn)*0.035; } /* ⚖️ v41 武器威力成長下修（第30關 ×2.05） */
+function weaponPower(wpn){ return 1+weaponTier(wpn)*0.09; } /* 🌟 v45 精選武器威力成長拉開（第10組 ×1.90，每換一把都有感） */
 function weaponPowerLabel(wpn){ return '威力×'+weaponPower(wpn).toFixed(2).replace(/0+$/,'').replace(/\.$/,''); }
 /* ===== 武器附加狀態：燃燒/冰凍/減速/麻痺（敵人與魔王都生效） ===== */
 function statusForWeapon(wpn,step){
@@ -3947,9 +3965,9 @@ function equippedLevel(kind){
   return weaponOwned(lv)?lv:0;
 }
 function currentWeapon(kind){ kind=kind||selectedChar; return weaponDef(kind,equippedLevel(kind)); }
-function ownedWeaponLevels(){ var a=[0]; for(var lv=1;lv<=30;lv++) if(weaponOwned(lv)) a.push(lv); return a; }
-function atkMul(){ var eq=equippedLevel(selectedChar); return (1+weaponCount()*0.015)*(eq===30?1.15:eq===10?1.1:1)*levelAtkMul(); }
-function maxHpBonus(){ return (weaponOwned(5)?15:0)+(weaponOwned(11)?15:0)+(weaponOwned(26)?15:0); } /* ⚖️ v41 */
+function ownedWeaponLevels(){ var a=[0]; for(var lv=1;lv<=10;lv++) if(weaponOwned(lv)) a.push(lv); return a; }
+function atkMul(){ var eq=equippedLevel(selectedChar); return (1+weaponCount()*0.03)*(eq===10?1.15:eq===8?1.08:1)*levelAtkMul(); }
+function maxHpBonus(){ return (weaponOwned(5)?15:0)+(weaponOwned(7)?15:0)+(weaponOwned(9)?15:0); } /* 🌟 v45 要塞盾/絕對零度/蜂群各 +15 HP 上限 */
 /* ================= ⭐ 經驗值／等級（姐弟共享，最高 Lv.40） =================
    設計：姐弟共用一個等級（換人不用重練、小孩好懂）。
    曲線 expNeed(Lv)=140+62(Lv-1)+1.9(Lv-1)^2，總需求約 43,890 EXP；
@@ -3999,7 +4017,7 @@ function heroStats(kind){
   var wpn=currentWeapon(kind);
   var base=kind==='sister'?{atk:22,def:12,mag:30}:{atk:38,def:20,mag:18};
   var grow=kind==='sister'?{atk:1.6,def:0.7,mag:1.8}:{atk:2.6,def:1.0,mag:1.0};
-  var shieldBonus=(weaponOwned(5)?4:0)+(weaponOwned(14)?4:0);
+  var shieldBonus=(weaponOwned(5)?8:0); /* 🌟 v45 要塞滾動盾防禦+8 */
   return {
     level:lv,
     hp:hp,maxHp:totalMaxHp(),
@@ -4022,7 +4040,7 @@ function heroStatsText(){
   return '⚔️ 攻擊 +'+Math.round((levelAtkMul()-1)*100)+'%　❤️ HP 上限 '+totalMaxHp()+
     '　⚡ 合體能量 +'+Math.round((levelEnergyMul()-1)*100)+'%';
 }
-function recommendedLevel(stage){ return clamp(stage<=20?Math.round(1+(stage-1)*1.45):Math.round(29+(stage-20)*1.1),1,MAX_HERO_LEVEL); }
+function recommendedLevel(stage){ return clamp(Math.round(1+(stage-1)*3.2),1,MAX_HERO_LEVEL); } /* 🌟 v45 十關：建議等級 1→30，每關跳一階 */
 /* 等級遠高於關卡建議等級 → 經驗遞減，避免在第一關刷滿級 */
 function expStageScale(stage){
   var over=heroLevel()-recommendedLevel(stage||currentLevel||1);
@@ -4037,7 +4055,7 @@ function enemyExpValue(e){
     skelwarrior:12,gargoyle:18,darkknight:24,reaper:30};
   var BEHAVIOR_EXP={shield:8,summoner:10,bomber:6,sniper:6,shooter:4,dasher:4,knight:6,reaper:8};
   var stage=currentLevel||1;
-  var base=14+stage*5+(KIND_EXP[e.kind]||4)+(BEHAVIOR_EXP[e.behavior]||0)+
+  var base=16+stage*9+(KIND_EXP[e.kind]||4)+(BEHAVIOR_EXP[e.behavior]||0)+
     Math.min(70,Math.max(0,(e.maxHp||1))*0.4);
   if(e.champion) base*=4; /* 特別強的敵人 4 倍經驗 */
   else if(e.elite) base*=2.5; /* 精英怪 2.5 倍經驗 */
@@ -4046,7 +4064,7 @@ function enemyExpValue(e){
 function bossExpValue(b){
   if(!b) return 0;
   var stage=b.level||currentLevel||1;
-  var base=240+stage*110; /* 魔王大量經驗：第1關 350 → 第20關 2440 */
+  var base=300+stage*260; /* 🌟 v45 魔王大量經驗：第1關 560 → 第10關 2900 */
   if(PROGRESS.cleared[stage]) base*=0.5; /* 重打已通關魔王減半 */
   return Math.max(1,Math.round(base*expStageScale(stage)));
 }
@@ -4198,7 +4216,7 @@ function grantBossWeapons(lv){
   lastWeaponGained=lv;
   equipWeapon('sister',lv,false);
   equipWeapon('brother',lv,false);
-  if(lv===5||lv===11||lv===26){ maxHp=totalMaxHp(); hp=Math.min(maxHp,hp+25); }
+  if(lv===5||lv===7||lv===9){ maxHp=totalMaxHp(); hp=Math.min(maxHp,hp+25); }
   var sw=BOSS_WEAPONS[lv].sister,bw=BOSS_WEAPONS[lv].brother;
   showBanner('新武器',sw.icon+' '+sw.name+'　'+bw.icon+' '+bw.name+'　⚔️'+weaponPowerLabel(bw));
   if(!PROGRESS.seenWeapons) PROGRESS.seenWeapons={};
@@ -4215,7 +4233,7 @@ function grantBossWeapons(lv){
    不標記通關、不給星星：通關紀錄仍要自己打出來。 */
 var lastLoadout=null;
 function applySelectLoadout(lv){
-  lv=clamp(parseInt(lv,10)||1,1,30);
+  lv=clamp(parseInt(lv,10)||1,1,10);
   var granted=[];
   if(!PROGRESS.weapons) PROGRESS.weapons={};
   if(!PROGRESS.seenWeapons) PROGRESS.seenWeapons={};
@@ -4240,7 +4258,7 @@ function applySelectLoadout(lv){
   return lastLoadout;
 }
 function loadoutPreviewText(lv){
-  lv=clamp(parseInt(lv,10)||1,1,30);
+  lv=clamp(parseInt(lv,10)||1,1,10);
   if(lv<=1) return '🎒 第一關：用初始武器出發，打倒魔王得新武器！';
   var rec=recommendedLevel(lv);
   return '🎒 選關補給：前面 '+(lv-1)+' 關武器全開（姐弟各 '+(lv-1)+' 把）'+
@@ -4251,17 +4269,17 @@ function levelCompletion(lv){
   return Math.round((PROGRESS.cleared[lv]?40:0)+(PROGRESS.stars[lv]||0)*15+(PROGRESS.secrets&&PROGRESS.secrets[lv]?15:0));
 }
 function totalCompletion(){
-  var n=0; for(var lv=1;lv<=30;lv++) n+=levelCompletion(lv);
-  return Math.round(n/30);
+  var n=0; for(var lv=1;lv<=10;lv++) n+=levelCompletion(lv);
+  return Math.round(n/10);
 }
 /* 🗺️ 自由選關（v38）：30 關全部開放，隨便選哪一關都能玩；
    選第 N 關時 applySelectLoadout 會把前面 N-1 關武器全部開通。 */
 function isLevelUnlocked(lv){
   lv=parseInt(lv,10)||0;
-  return lv>=1&&lv<=30;
+  return lv>=1&&lv<=10; /* 🌟 v45 精彩十關全開 */
 }
 function refreshLevelButtons(){
-  for(var lv=2;lv<=30;lv++){
+  for(var lv=2;lv<=10;lv++){
     var btn=$('level'+lv+'Btn');
     if(!btn) continue;
     btn.classList.remove('locked');
@@ -4274,8 +4292,8 @@ function refreshLevelButtons(){
   }
 }
 function nextLevelToPlay(){
-  for(var lv=1;lv<=30;lv++) if(!PROGRESS.cleared[lv]) return lv;
-  return 30;
+  for(var lv=1;lv<=10;lv++) if(!PROGRESS.cleared[lv]) return lv;
+  return 10;
 }
 function exportSaveCode(){
   var data={v:1,progress:PROGRESS,settings:SETTINGS};
@@ -4301,7 +4319,7 @@ function importSaveCode(code){
   if(data.progress.seenWeapons){
     for(var sk in data.progress.seenWeapons) if(data.progress.seenWeapons[sk]) clean.seenWeapons[sk]=true;
   }
-  for(var lv=1;lv<=30;lv++){
+  for(var lv=1;lv<=10;lv++){ /* 🌟 v45 舊存檔遷移：只保留前 10 關紀錄，等級/愛心/永久強化照留 */
     if(data.progress.cleared&&data.progress.cleared[lv]) clean.cleared[lv]=true;
     var st=parseInt(data.progress.stars&&data.progress.stars[lv],10);
     if(st>0) clean.stars[lv]=clamp(st,0,3);
@@ -4315,7 +4333,7 @@ function importSaveCode(code){
   if(data.progress.equipped){
     ['sister','brother'].forEach(function(kind){
       var elv=parseInt(data.progress.equipped[kind],10)||0;
-      if(elv>=1&&elv<=30&&clean.weapons[elv]) clean.equipped[kind]=elv;
+      if(elv>=1&&elv<=10&&clean.weapons[elv]) clean.equipped[kind]=elv;
     });
   }
   PROGRESS=clean; weaponUiSig='';
@@ -4421,7 +4439,7 @@ function applyPowerItem(it){
     /* ❤️ v44 吃愛心：HP 上限永久 +5（最多 +120）＋回復血量，滿血吃也有效 */
     seenItemTip('heart');
     gainEnergy(6);
-    var healAmt=Math.round(22*(equippedLevel(selectedChar)===11?1.5:1));
+    var healAmt=Math.round(22*(equippedLevel(selectedChar)===7?1.5:1)); /* ❄️ v45 絕對零度武器吃愛心回復 +50% */
     if(heartHpUp()<HEART_HP_MAX_UP){
       PROGRESS.heartHpUp=heartHpUp()+1;
       var oldMax=maxHp; maxHp=totalMaxHp();
@@ -4532,6 +4550,121 @@ function showBanner(title,sub,warn){
   $('bannerSub').textContent=sub||'';
   b.classList.toggle('warn',!!warn);
   b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
+}
+/* ================= 🌟 v45 新玩法：任務目標／連擊／黃金敵人／伏擊／魔王破防 =================
+   🎯 每關一個任務（擊倒敵人/收集/連擊/強敵/隱藏房間），完成送分數＋能量＋愛心。
+   🔥 連續打中敵人不受傷累積連擊，里程碑送分數＋能量，受傷歸零。
+   ✨ 每關一隻黃金敵人（閃金光、比較耐打），打倒掉寶物＋500 分。
+   🌀 走到關卡中段觸發伏擊波次，不再一路平平走到底。
+   💥 弱點攻擊累積 6 次把魔王打到破防暈眩 2.6 秒，趁機猛攻。 */
+var OBJ=null,objectiveDone=false;
+var comboChain=0,comboChainT=0,comboBest=0;
+var killsThisLevel=0,champKillsThisLevel=0,hurtsThisLevel=0,ambushDone=false;
+function initObjective(cfg){
+  OBJ=(cfg&&cfg.objective)?{type:cfg.objective.type,target:cfg.objective.target,
+    icon:cfg.objective.icon,label:cfg.objective.label}:null;
+  objectiveDone=false;
+  comboChain=0; comboChainT=0; comboBest=0;
+  killsThisLevel=0; champKillsThisLevel=0; hurtsThisLevel=0; ambushDone=false;
+  updateObjectiveUi();
+}
+function objectiveCount(){
+  if(!OBJ) return 0;
+  if(OBJ.type==='kills') return killsThisLevel;
+  if(OBJ.type==='champion') return champKillsThisLevel;
+  if(OBJ.type==='collect') return bubCount;
+  if(OBJ.type==='combo') return comboBest;
+  if(OBJ.type==='secret') return secretThisLevel?1:0;
+  return 0;
+}
+function updateObjectiveUi(){
+  var pill=$('objectivePill');
+  if(pill){
+    if(OBJ){
+      var c=Math.min(objectiveCount(),OBJ.target);
+      setText('objectivePill',objectiveDone?('🎯 任務完成 ✓ '+OBJ.label)
+        :('🎯 '+OBJ.icon+' '+OBJ.label+' '+c+'/'+OBJ.target));
+      if(pill.classList.contains('done')!==objectiveDone) pill.classList.toggle('done',objectiveDone);
+      pill.style.display='';
+    }else pill.style.display='none';
+  }
+  var cp=$('comboChainPill');
+  if(cp){
+    var show=comboChain>=3;
+    if(cp.classList.contains('show')!==show) cp.classList.toggle('show',show);
+    var hot=comboChain>=20;
+    if(cp.classList.contains('hot')!==hot) cp.classList.toggle('hot',hot);
+    if(show) setText('comboChainPill','🔥 連擊 ×'+comboChain);
+  }
+}
+function dropRewardItem(type,x,y){
+  var m=makeItem(type);
+  m.position.set(x,y,0.15); worldG.add(m);
+  items.push({type:type,x:x,y:y,baseY:y,mesh:m,taken:false,ph:rand(0,6.28),falling:true});
+}
+function checkObjective(){
+  if(!OBJ||objectiveDone||state!=='playing') return;
+  if(objectiveCount()<OBJ.target) return;
+  objectiveDone=true;
+  score+=800;
+  gainEnergy(40);
+  if(player) dropRewardItem('heart',player.x+1.2,player.y+2.2);
+  SFX.star();
+  if(boss&&boss.active&&!boss.dead){
+    if(player) addPopup(player.x,player.y+3.2,'+800','#ffd23f',28);
+  }else{
+    showBanner('🎯 任務完成！',OBJ.label+'　+800 分・合體能量 +40・愛心掉落');
+  }
+  if(player) burst(player.x,player.y+1.4,0.55,0x2ec4a6,26,4.6,0.85,3,1.3);
+  updateObjectiveUi(); updateHud();
+}
+function addComboChain(n){
+  if(state!=='playing') return;
+  comboChain+=(n||1); comboChainT=3.5;
+  if(comboChain>comboBest) comboBest=comboChain;
+  if(comboChain===10||comboChain===20||comboChain===30||comboChain===50||comboChain===80){
+    score+=comboChain*10;
+    gainEnergy(12);
+    if(player) addPopup(player.x,player.y+3.3,'🔥×'+comboChain,'#ff8c42',30);
+    SFX.star();
+  }
+  updateObjectiveUi();
+  checkObjective();
+}
+function breakComboChain(){
+  if(comboChain>=10&&player) addPopup(player.x,player.y+3.0,'×0','#ff6b6b',22);
+  comboChain=0; comboChainT=0;
+  updateObjectiveUi();
+}
+function updateFusionSystems(dt){
+  if(state!=='playing') return;
+  if(comboChainT>0){
+    comboChainT-=dt;
+    if(comboChainT<=0){ comboChain=0; updateObjectiveUi(); }
+  }
+  /* ✨ 黃金敵人閃金光，一眼認出來 */
+  enemies.forEach(function(e){
+    if(e.alive&&e.golden&&Math.random()<0.55)
+      burst(e.x+rand(-0.6,0.6),e.y+rand(0.3,1.5),0.5,0xffd23f,2,1.4,0.55,-2.5,1.05);
+  });
+  /* 🌀 中途伏擊波次：走到中段，敵人從前後包抄（巨浪關提早一點） */
+  var cfg=LEVELS[phase];
+  if(!ambushDone&&cfg&&!cfg.arena&&player&&goalX>20&&
+     player.x>goalX*(cfg.flood?0.34:0.45)&&!(boss&&boss.active)){
+    ambushDone=true;
+    var n=3+Math.floor((currentLevel-1)/3);
+    for(var i=0;i<n;i++){
+      var hk=horrorFor(i+currentLevel*3,currentLevel);
+      var ax=cfg.flood?(player.x+6+i*2.0):(i%2===0?(player.x+6+Math.floor(i/2)*2.0):(player.x-5-Math.floor(i/2)*2.0));
+      ax=clamp(ax,2,goalX-24);
+      var ae=spawnEnemy(hk[0],ax,hk[1],i===0&&currentLevel>=5);
+      if(ae) burst(ae.x,ae.y+1.0,0.5,0xe63946,16,3.8,0.6,5,1.15);
+    }
+    showBanner('⚠️ 伏擊！','敵人從四面八方衝過來了，姐弟並肩作戰！',true);
+    SFX.warning();
+    shake=Math.max(shake,reducedMotion?0.04:0.3);
+  }
+  checkObjective();
 }
 /* 分數彈字 */
 var popupPool=[];
@@ -4954,8 +5087,9 @@ function levelName(lv){
   return ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
     '二十一','二十二','二十三','二十四','二十五','二十六','二十七','二十八','二十九','三十'][lv]||lv;
 }
-var PHASE_ORDER=['beach','village','melt','space','boss','tanghulu','cotton','cupcake','macaron','finalboss','christmas','pudding','jelly','cookie','sundae','chococastle','donut','ginger','honey','starcore',
-  'grave','haunted','ghostship','icecave','lavacave','castletower','clocktower','demongate','darkpalace','demonking'];
+/* 🌟 v45 十關融合：30 關的精華融合成精彩 10 關，每關混入多種舊關卡機關，
+   玩法不再大同小異（融合設定在 BOSS_DEFS 後的 FUSED_LEVELS 套用）。 */
+var PHASE_ORDER=['beach','village','melt','space','cotton','jelly','christmas','ghostship','clocktower','darkpalace'];
 function levelPhase(lv){ return PHASE_ORDER[lv-1]; }
 
 /* ================= 每一關結尾的主題魔王 =================
@@ -4994,6 +5128,102 @@ var BOSS_DEFS={
   demonking:{kind:'sodagod',name:'魔界皇帝・終焉汽水龍',hp:2700,h:4.9,summon:'reaper',ball:0xff4fd8,fall:0xe63946,signature:'starcore'}
 };
 function bossDefFor(ph){ return BOSS_DEFS[ph]||null; }
+/* ================= 🌟 v45 十關融合設定 =================
+   30 關融合成精彩 10 關：每一關以一個最有特色的舊關卡為骨架，
+   再混入另外兩三關的機關（彈跳台／黏黏池／瀑布柱／噴泉／強風／強敵…），
+   所以每一關的玩法都真的不一樣，不再大同小異。
+   每關還有一個任務目標（cfg.objective），完成送獎勵。
+   注意：一般關卡座標是 buildScene 縮放前的值（×1.86），
+   第二關是手作連續大圖（不縮放），座標為絕對值。 */
+var FUSED_LEVELS=[
+ {phase:'beach',level:1,title:'🏝️ 第一關・海灘市集大冒險',banner:'第一關',
+  sub:'🏝️ 海灘＋糖葫蘆市集＋櫻桃彈跳台，盡頭有💀骸骨海魔！',
+  springs:[12.8,39.4],sticky:[[41.5,4.5]],geysers:[25.9],
+  objective:{type:'kills',target:8,icon:'⚔️',label:'擊倒 8 隻敵人'},
+  bossHp:360,
+  story:['🏝️ 第一關・海灘市集大冒險','宮古島的夏天，雪塩汽水的泡泡在陽光下閃閃發亮，可是海灘的泡泡一個接一個消失了。姐弟沿著海灘走進<b>糖葫蘆市集</b>，踩著櫻桃彈跳台、躲開黏黏的糖漿池——市集盡頭，骸骨海魔正守著消失的泡泡！<br>🎯 本關任務：擊倒 8 隻敵人。'],
+  winText:'海灘的泡泡回來了，市集的燈籠一盞盞亮起。可是甜蜜村的方向，巧克力噴泉塔正冒著不尋常的黑煙。'},
+ {phase:'village',level:2,title:'🍬 第二關・甜蜜村地底大探險',banner:'第二關',
+  sub:'🍫 村莊→噴泉塔→地道→可樂大海，一口氣探索到底！',
+  falls:[40,122],champions:[[58,'darkknight','knight']],
+  objective:{type:'kills',target:14,icon:'⚔️',label:'擊倒 14 隻敵人'},
+  bossPhase:'cola',bossHp:480,
+  story:['🍬 第二關・甜蜜村地底大探險','甜蜜村的街道安靜得不像話，糖果屋的窗戶全都暗了下來。村子盡頭的<b>巧克力噴泉塔</b>下藏著通往地底的路，還有暗影騎士在塔前巡邏。吃滿 5 個巧克力打開地道，穿過地底可樂大海吧！<br>🎯 本關任務：擊倒 14 隻敵人。'],
+  winText:'地底的可樂大海恢復了平靜，甜蜜村的燈一盞盞亮起。可是太陽忽然變得好熱好熱，巧克力噴泉塔的塔尖開始融化了——巨浪要來了！'},
+ {phase:'melt',level:3,title:'🌊 第三關・巧克力熔岩大逃亡',banner:'第三關',
+  sub:'🌊 巧克力巨浪＋熔岩柱＋布丁黏黏池，快逃！',
+  sticky:[[15.5,4.5],[41.5,4.5]],champions:[[44,'skelwarrior','bone']],
+  objective:{type:'combo',target:15,icon:'🔥',label:'連擊達到 15'},
+  bossHp:620,
+  story:['🌊 第三關・巧克力熔岩大逃亡','熱浪捲過甜蜜村，融化的巧克力像河一樣淹向街道，地面還冒出熔岩柱和黏黏的布丁池。村民們爬上屋頂揮手：「往冰淇淋山跑！」姐弟在巨浪前面奔跑，身後是轟隆隆的巧克力瀑布。<br>🎯 本關任務：連續打中敵人累積 15 連擊（受傷歸零）。'],
+  winText:'姐弟逃上了冰淇淋山頂，村子也安全了。就在這時，融化的噴泉沖天而起，巨大的汽水泡泡包住姐弟，把他們送上了星空。'},
+ {phase:'space',level:4,title:'🚀 第四關・宇宙星環大跳躍',banner:'第四關',
+  sub:'🚀 低重力＋甜甜圈星環＋彩虹橋強風，踩著小行星前進！',
+  wind:true,springs:[4,60],champions:[[34,'gargoyle','gargoyle']],
+  objective:{type:'collect',target:6,icon:'✨',label:'收集 6 顆金平糖'},
+  bossHp:780,
+  story:['🚀 第四關・宇宙星環大跳躍','星星之間漂浮著金平糖，宮古島在腳下變得好小好小。低重力讓姐弟跳得好高好遠，星環的強風卻一直把人吹偏。一台蒼藍裝甲的<b>宇宙機器人・蒼藍洛克</b>展開推進翼擋在前面：「目標鎖定。甜蜜，回收。姐弟，清除。」<br>🎯 本關任務：收集 6 顆金平糖。'],
+  winText:'蒼藍洛克的集氣炮熄火了，他收起光刃、敬了一個禮，飛向星星深處。姐弟乘著泡泡降落，落在軟綿綿的棉花糖雲朵上。'},
+ {phase:'cotton',level:5,title:'☁️ 第五關・棉花糖天空彈跳島',banner:'第五關',
+  sub:'☁️ 棉花糖雲朵彈跳＋強風＋櫻桃彈跳台，歌聲裡有女妖！',
+  springs:[5,58],sticky:[[54,4]],champions:[[30,'vampirebat','vampbat']],
+  objective:{type:'champion',target:1,icon:'👑',label:'打倒特別強的敵人'},
+  bossHp:920,
+  story:['☁️ 第五關・棉花糖天空彈跳島','棉花糖天空又粉又藍，雲朵踩上去像彈簧床，強風一陣陣吹過。姐弟笑著跳來跳去，直到雲朵深處傳來一首好悲傷的歌——歌聲裡，藏著女妖女王的眼淚，還有一隻特別強的吸血鬼蝙蝠在雲間盤旋。<br>🎯 本關任務：打倒特別強的敵人。'],
+  winText:'歌聲停了，雲朵變得更柔軟。姐弟躺在棉花糖上休息，腳下傳來果凍彈跳和蜜蜂嗡嗡的聲音。'},
+ {phase:'jelly',level:6,title:'🍇 第六關・果凍要塞蜂巢洞',banner:'第六關',
+  sub:'🍇 果凍彈跳洞窟＋餅乾要塞牆＋蜂蜜黏黏池！',
+  sticky:[[15.5,4.5],[41.5,4.5]],walls:[19.5,37,51],
+  objective:{type:'secret',target:1,icon:'🏰',label:'找到隱藏房間（裂紋假牆）'},
+  bossHp:1080,
+  story:['🍇 第六關・果凍要塞蜂巢洞','果凍洞窟五彩繽紛，水晶和果凍一起發光，蜂蜜池黏得腳都抬不起來。洞窟裡還築著餅乾要塞的城牆，牆後好像藏著什麼寶藏。姐弟在軟軟的地面上彈跳前進，直到黑暗裡亮起一隻又一隻眼睛。<br>🎯 本關任務：找到隱藏房間（注意裂紋假牆）。'],
+  winText:'千眼章魚怪化成葡萄果凍，洞窟亮了起來。走出洞口，雪花落在姊姊的鼻尖上——聖誕村到了。'},
+ {phase:'christmas',level:7,title:'🎄 第七關・聖誕冰封大雪原',banner:'第七關',
+  sub:'🎄 聖誕村＋冰封洞窟冰面＋冰瀑布，收集禮物救聖誕！',
+  sticky:[[15.5,4.5],[41.5,4.5]],stickyColor:0x7fd4f7,falls:[33.8],fallColor:0xbfe9ff,
+  champions:[[45,'reaper','reaper']],
+  objective:{type:'collect',target:8,icon:'🎁',label:'收集 8 份聖誕禮物'},
+  bossHp:1240,
+  story:['🎄 第七關・聖誕冰封大雪原','聖誕村的雪下得好大，聖誕老人的雪橇被冰封在村口，冰面滑得站都站不穩，冰瀑布還一直往下砸。禮物還沒送出去，孩子們的聖誕節就快到了。姐弟戴上聖誕帽：「我們來幫忙！」<br>🎯 本關任務：收集 8 份聖誕禮物。'],
+  winText:'雪橇飛向星空，禮物一包包落進煙囪。聖誕老人揮揮手，姐弟的口袋裡多了一顆暖暖的焦糖。霧海上，一艘沒有船員的船正緩緩靠近。'},
+ {phase:'ghostship',level:8,title:'🚢 第八關・幽靈船墓園森林',banner:'第八關',
+  sub:'🚢 霧海幽靈船＋亡者墓園泥沼＋幽靈森林強風！',
+  sticky:[[55,4.5]],stickyColor:0x2e4a2e,geysers:[24,44.8],
+  objective:{type:'kills',target:16,icon:'⚔️',label:'擊倒 16 隻敵人'},
+  bossHp:1450,
+  story:['🚢 第八關・幽靈船墓園森林','幽靈船的甲板吱呀作響，船艙裡傳來骰子的聲音，卻看不見半個人影。船尾連著亡者墓園的泥沼，枯樹林的強風把船帆吹得獵獵作響。船長室的門緩緩打開，裡面坐著等了一百年的船長。<br>🎯 本關任務：擊倒 16 隻敵人。'],
+  winText:'幽靈船沉入霧海，姐弟跳上岸邊。遠方時鐘塔傳來沉重的鐘聲——午夜，到了。'},
+ {phase:'clocktower',level:9,title:'🕰️ 第九關・時鐘古城暗黑塔',banner:'第九關',
+  sub:'🕰️ 時鐘塔光柱＋崩壞古城石像＋暗黑宮殿血池！',
+  sticky:[[15.5,4],[41.5,4]],stickyColor:0x6e1e8a,springs:[51],
+  objective:{type:'combo',target:25,icon:'🔥',label:'連擊達到 25'},
+  bossHp:1680,
+  story:['🕰️ 第九關・時鐘古城暗黑塔','巨大的鐘擺在頭頂來回擺動，每一聲鐘響，都有一具盔甲站起來。古城的石像隨著姐弟的腳步緩緩轉頭，宮殿的血池在腳邊冒泡。時鐘塔騎士拔出劍：「午夜的鐘聲，只為勇者而響。」<br>🎯 本關任務：連續打中敵人累積 25 連擊（受傷歸零）。'],
+  winText:'鐘聲停了，魔王城的大門在血月下緩緩打開。門後星核的光芒閃耀——最後的決戰到了。'},
+ {phase:'darkpalace',level:10,title:'👑 第十關・魔王城星核決戰',banner:'真・最終決戰',
+  sub:'👑 暗黑宮殿＋魔界城門＋星核王座，姐弟聯手打敗魔界皇帝！',
+  springs:[51],
+  objective:{type:'champion',target:2,icon:'👑',label:'打倒 2 隻特別強的敵人'},
+  bossPhase:'demonking',bossHp:2400,
+  story:['👑 第十關・魔王城星核決戰','宮殿的長廊掛滿畫像，畫裡的人全都看著姐弟。長廊盡頭，<b>魔界皇帝・終焉汽水龍</b>坐在星核王座上展開遮天雙翼：「甜蜜村的泡泡、星核的光、你們的勇氣——全部，都是我魔界的祭品。」姊姊展開光翼，弟弟舉起光劍，姐弟背靠著背：「泡泡破了，再吹一個就好啦！」<br>🎯 本關任務：打倒 2 隻特別強的敵人。'],
+  winText:'魔界皇帝化作漫天汽水泡泡，魔界之門在姐弟身後緩緩關上。宮古島的朝陽升起，甜蜜村的鐘聲響遍街道。姐弟舉起雪塩汽水：「乾杯！」——這次，真的回家了。'}
+];
+FUSED_LEVELS.forEach(function(f){
+  var cfg=LEVELS[f.phase]; if(!cfg) return;
+  cfg.level=f.level; cfg.title=f.title; cfg.banner=f.banner; cfg.sub=f.sub;
+  cfg.story=f.story; cfg.winText=f.winText; cfg.objective=f.objective;
+  if(f.bossPhase) cfg.bossPhase=f.bossPhase;
+  if(f.wind) cfg.wind=true;
+  if(f.stickyColor) cfg.stickyColor=f.stickyColor;
+  if(f.fallColor) cfg.fallColor=f.fallColor;
+  ['springs','sticky','falls','geysers','champions'].forEach(function(k){
+    if(f[k]) cfg[k]=(cfg[k]||[]).concat(f[k]);
+  });
+  if(f.walls) cfg.walls=f.walls;
+  var def=bossDefFor(cfg.bossPhase||cfg.phase);
+  if(def&&f.bossHp) def.hp=f.bossHp;
+});
+
 /* 👑 魔王成長曲線：跟上姐弟成長速度，後期魔王明顯更強、挑戰公平
    血量：關卡越後面倍率越高（第20關約 ×1.76）＋武器收藏越多魔王越耐打（20組約 +24%）
          ＋玩家等級超前建議等級時再加（超前 10 級約 +30%，封頂 +60%），
@@ -5001,13 +5231,13 @@ function bossDefFor(ph){ return BOSS_DEFS[ph]||null; }
    攻擊：關卡倍率（第20關約 ×1.38）＋超前等級小幅加成（封頂 +30%）。
    出招速度與追擊速度原本就依關卡加快（updateBoss），一併再加速一點。 */
 function bossPowerScale(lv){
-  lv=clamp(parseInt(lv,10)||1,1,30);
+  lv=clamp(parseInt(lv,10)||1,1,10);
   var over=heroLevel()-recommendedLevel(lv);
   /* 👑 v38 魔王強化：血量約 +22%~28%、攻擊約 +12%~18%（越後面加越多），
      出招間隔縮短約 10%~14%、追擊加快 15%、非弱點攻擊裝甲減傷 10%。
      弱點攻擊（皇冠閃光／上一關武器）不受裝甲減傷，選關補給已自動裝好弱點武器。 */
-  var hpMul=(1+(lv-1)*0.04)*(1+weaponCount()*0.012)*(1.40+lv*0.003); /* ⚖️ v41 魔王血量再 +約15% */
-  var dmgMul=(1+(lv-1)*0.02)*(1.30+lv*0.003); /* ⚖️ v41 魔王攻擊再 +約15% */
+  var hpMul=(1+(lv-1)*0.09)*(1+weaponCount()*0.02)*(1.40+lv*0.01); /* 🌟 v45 十關魔王血量曲線拉開 */
+  var dmgMul=(1+(lv-1)*0.045)*(1.30+lv*0.01); /* 🌟 v45 十關魔王攻擊曲線拉開 */
   if(over>0){
     hpMul*=1+Math.min(0.6,over*0.03);
     dmgMul*=1+Math.min(0.3,over*0.015);
@@ -5015,7 +5245,7 @@ function bossPowerScale(lv){
     hpMul*=Math.max(0.85,1+over*0.02);
   }
   return {hpMul:hpMul,dmgMul:dmgMul,over:over,
-    tempoMul:0.82-lv*0.0013,chaseMul:1.28,armor:0.82}; /* ⚖️ v41 出招更快、追擊更快、裝甲更硬 */
+    tempoMul:0.84-lv*0.008,chaseMul:1.28,armor:0.82}; /* 🌟 v45 後面魔王出招明顯更快 */
 }
 function createBossForLevel(cfg){
   var def=bossDefFor(cfg.bossPhase||cfg.phase);
@@ -5749,20 +5979,18 @@ function makeActor(kind,x,y,isPlayer){
 function behaviorFor(idx,level,kind){
   var pool=['patrol','chaser','jumper'];
   if(level>=2) pool.push('shooter','dasher');
-  if(level>=3) pool.push('sniper','bomber');
-  if(level>=4) pool.push('shield');
-  if(level>=5) pool.push('summoner');
-  if((kind==='vampirebat'||kind==='bat'||kind==='ghost')&&level>=3) pool.push('flyer','flyer');
+  if(level>=3) pool.push('sniper','bomber','shield');
+  if(level>=4) pool.push('summoner');
+  if((kind==='vampirebat'||kind==='bat'||kind==='ghost')&&level>=2) pool.push('flyer','flyer'); /* 🌟 v45 行為種類提早混入 */
   return pool[idx%pool.length];
 }
 /* 恐怖敵人編制：幽靈/骷髏戰士/吸血蝙蝠/石像鬼/暗影騎士/蜘蛛/殭屍手/死神，依關卡逐步混入 */
 function horrorFor(idx,level){
   var roster=[['bat','flyer'],['ghost','ghost']];
-  if(level>=2) roster.push(['skeleton','chaser'],['spider','spider']);
-  if(level>=3) roster.push(['skelwarrior','bone'],['zombiehand','hand']);
-  if(level>=4) roster.push(['vampirebat','vampbat'],['gargoyle','gargoyle']);
-  if(level>=5) roster.push(['darkknight','knight']);
-  if(level>=6) roster.push(['reaper','reaper']);
+  if(level>=2) roster.push(['skeleton','chaser'],['spider','spider'],['skelwarrior','bone']);
+  if(level>=3) roster.push(['zombiehand','hand'],['vampirebat','vampbat'],['gargoyle','gargoyle']);
+  if(level>=4) roster.push(['darkknight','knight']);
+  if(level>=5) roster.push(['reaper','reaper']); /* 🌟 v45 恐怖敵人提早混入，每關編制都不同 */
   return roster[Math.abs(idx)%roster.length];
 }
 function groundSegmentAt(x){
@@ -5796,7 +6024,7 @@ function spawnEnemy(kind,x,behavior,elite){
      ＋單擊傷害上限，集氣大招也不能秒殺，必須認真打一套。 */
   var KIND_HP={bat:7,ghost:8,spider:8,zombiehand:10,vampirebat:10,skeleton:12,robot:14,
     skelwarrior:17,gargoyle:21,darkknight:24,reaper:24}; /* ⚖️ v41 小怪血量 +約30% */
-  var growth=1+(lv-1)*0.10; /* ⚖️ v41 隨關卡變厚更快 */ /* 第20關 ×2.6、第30關 ×3.5，跟上武器/等級傷害 */
+  var growth=1+(lv-1)*0.22; /* 🌟 v45 十關小怪血量曲線拉開（第10關 ×2.98，跟上武器/等級傷害） */
   var hp=Math.round((KIND_HP[kind]||8)*growth);
   if(behavior==='shield'||behavior==='summoner'||behavior==='bomber') hp=Math.round(hp*1.3);
   if(champion) hp=Math.round(hp*4.2);
@@ -5805,7 +6033,7 @@ function spawnEnemy(kind,x,behavior,elite){
     min:seg?Math.max(seg.x+0.7,x-3.4):x-2.1,
     max:seg?Math.min(seg.x+seg.w-0.7,x+3.4):x+2.1,
     dir:seeded(x*3.7)>0.5?1:-1,
-    speed:(1.32+lv*0.095)*rand(0.92,1.18) /* ⚖️ v41 小怪更快 */*(champion?0.82:elite?0.88:1)*
+    speed:(1.35+lv*0.16)*rand(0.92,1.18) /* 🌟 v45 後面關卡小怪明顯更快 */*(champion?0.82:elite?0.88:1)*
       (kind==='ghost'?0.85:kind==='darkknight'?0.82:kind==='reaper'?0.75:
        kind==='gargoyle'?0.88:kind==='spider'?1.18:kind==='zombiehand'?0:kind==='robot'?1.08:1),
     alive:true,mesh:m,squash:0,ph:rand(0,6.28),hp:hp,maxHp:hp,
@@ -6098,7 +6326,7 @@ function buildScene(cfg){
   })();
   /* 移動平台（月下式機關）：水平/垂直往返，需要看準時機＋二段跳 */
   if(!cfg.arena&&cfg.phase!=='tower'){
-    var moverCount=cfg.level>=6?4:3;
+    var moverCount=cfg.level>=4?4:3;
     for(var mi=0;mi<moverCount;mi++){
       var mx=cfg.len*(0.24+mi*0.19)+seeded(mi*7+cfg.level)*3;
       var my=2.1+(mi%2)*1.15;
@@ -6131,7 +6359,7 @@ function buildScene(cfg){
   }
   /* 尖刺陷阱：地面上的糖果刺/冰刺，跳過去或繞上層 */
   if(!cfg.arena&&cfg.phase!=='tower'&&cfg.level>=2){
-    var spikeCount=3+Math.floor(cfg.level/3);
+    var spikeCount=3+Math.floor(cfg.level/2);
     for(var si2=0;si2<spikeCount;si2++){
       var sx2=cfg.len*(0.26+si2*(0.62/Math.max(1,spikeCount-1||1)))+seeded(si2*11+cfg.level)*2.5;
       var seg2=groundSegmentAt(sx2);
@@ -6237,7 +6465,7 @@ function buildScene(cfg){
     var treasureX=cfg.len*(cfg.merged?0.82:0.825);
     addExplorePlat(treasureX,6.55,2.9);
     addItem('power',treasureX+1.45,7.5);
-    if(cfg.level>=3) spawnEnemy('ghost',treasureX+1.45,'ghost',true); /* 寶藏守衛：精英幽靈 */
+    if(cfg.level>=2) spawnEnemy('ghost',treasureX+1.45,'ghost',true); /* 寶藏守衛：精英幽靈 */
     /* 假牆隱藏房間：裂紋石牆，弟弟揮劍/衝刺或大刀波砍開（姐姐可飛越） */
     var secretX=groundAtFrac(cfg.merged?0.24:0.47);
     if(secretX!==null&&Math.abs(secretX-goalX)>6){
@@ -6292,14 +6520,14 @@ function buildScene(cfg){
   (cfg.enemies||[]).forEach(function(ex,ei){
     /* 宇宙關：蒼藍洛克的機器人小兵軍團（集氣炮射手＋衝刺型） */
     if(cfg.space&&ei%2===0){
-      spawnEnemy('robot',ex,ei%4===0?'shooter':'dasher',ei===4&&cfg.level>=10);
+      spawnEnemy('robot',ex,ei%4===0?'shooter':'dasher',ei===4&&cfg.level>=4);
     }
     /* 敵人全惡魔城編制：本關主題恐怖敵人＋依關卡解鎖的恐怖 roster 混編 */
     else if(ei%3===2){
       var hk=horrorFor(ei+cfg.level,cfg.level);
-      spawnEnemy(hk[0],ex,hk[1],ei===8&&cfg.level>=7);
+      spawnEnemy(hk[0],ex,hk[1],ei===8&&cfg.level>=5);
     }
-    else spawnEnemy(cfg.enemyKind,ex,behaviorFor(ei,cfg.level,cfg.enemyKind),ei===3&&cfg.level>=5);
+    else spawnEnemy(cfg.enemyKind,ex,behaviorFor(ei,cfg.level,cfg.enemyKind),ei===3&&cfg.level>=3);
   });
   if(!cfg.arena&&cfg.phase!=='tower'){
     var extraIdx=(cfg.enemies||[]).length;
@@ -6316,7 +6544,7 @@ function buildScene(cfg){
         spawnEnemy(hk2[0],jx,hk2[1],false);
       }
       else spawnEnemy(cfg.enemyKind,jx,behaviorFor(extraIdx,cfg.level,cfg.enemyKind),
-        extraIdx%4===3&&cfg.level>=3);
+        extraIdx%4===3&&cfg.level>=2);
       extraIdx++;
     }
   }
@@ -6324,7 +6552,7 @@ function buildScene(cfg){
      血厚、有裝甲上限、五向技能、血條常駐，打倒掉寶＋大量經驗 */
   if(cfg.champions){
     cfg.champions.forEach(function(c){ spawnEnemy(c[1]||cfg.enemyKind,c[0],c[2]||'chaser','champion'); });
-  }else if(!cfg.arena&&cfg.phase!=='tower'&&cfg.level>=4){
+  }else if(!cfg.arena&&cfg.phase!=='tower'&&cfg.level>=3){
     var champX=Math.min(goalX*0.62,goalX-27);
     var champSeg=groundSegmentAt(champX);
     if(champSeg&&champX>13){
@@ -6462,6 +6690,17 @@ function buildScene(cfg){
   partner.rig.root.visible=true;
   var itemCount=items.filter(function(it){return it.type===cfg.item;}).length;
   levelItemTotal=itemCount;
+  /* ✨ v45 黃金敵人：每關一隻（中段、非強敵），比較耐打、閃金光、掉寶物 */
+  if(!cfg.arena){
+    var goldCands=enemies.filter(function(e){ return !e.champion&&e.x>10&&e.x<goalX-24; });
+    if(goldCands.length){
+      var ge=goldCands[Math.floor(goldCands.length/2)];
+      ge.golden=true;
+      ge.hp=ge.maxHp=Math.round(ge.maxHp*1.6);
+      ge.baseScale=(ge.baseScale||1)*1.18;
+      ge.mesh.scale.setScalar(ge.baseScale);
+    }
+  }
   updateHud(); updateMeta(cfg);
 }
 function updateMeta(cfg){
@@ -6535,10 +6774,11 @@ function updateHud(){
     setText('buffPill',bt);
     if(bp.classList.contains('show')!==!!bt) bp.classList.toggle('show',!!bt);
   }
+  updateObjectiveUi(); /* 🎯🔥 v45 任務牌＋連擊牌 */
   refreshHeroLevelUi(); /* ⭐ Lv 徽章＋經驗條 */
   updateJumpBtn();
 }
-function chargeFullAt(kind){ var base=kind==='sword'?0.24:0.42; var eq=equippedLevel(kind==='sword'?'brother':'sister'); return (eq===3||eq===27)?base*0.8:base; } /* 🔥火焰波/⏰時鐘武器裝備中：集氣 +20% */
+function chargeFullAt(kind){ var base=kind==='sword'?0.24:0.42; var eq=equippedLevel(kind==='sword'?'brother':'sister'); return (eq===3||eq===4)?base*0.8:base; } /* 🔥火焰波/⚡雷光武器裝備中：集氣 +20% */
 /* ⚡ 洛克人X式三段集氣：一段集氣中（青藍匯聚）→二段集滿（綠閃，大招）
    →繼續按住到 2.1 倍時間＝三段超集氣（粉紅狂閃，傷害 ×1.65、彈體更大） */
 function chargeTierOf(a){
@@ -6641,6 +6881,7 @@ function freshStats(){
 }
 function hideOverlays(){
   ['winScreen','storyScreen','overScreen','pauseScreen','mapScreen','settingsScreen','statusScreen'].forEach(function(id){ $(id).hidden=true; });
+  if(typeof ending!=='undefined'&&ending.on) stopEnding(); /* 🎬 開新關/回選單時結局不殘留 */
 }
 function startPhase(ph,showStory){
   fadeFlash();
@@ -6652,6 +6893,7 @@ function startPhase(ph,showStory){
   $('charScreen').hidden=true;
   hideOverlays();
   buildScene(cfg);
+  initObjective(cfg); /* 🎯 v45 本關任務＋連擊/伏擊重置 */
   resize();
   if(showStory&&cfg.story){
     state='story';
@@ -6710,6 +6952,7 @@ function openCharSelect(lv){
   setMusicTheme('menu',false);
 }
 function goMenu(){
+  if(typeof ending!=='undefined'&&ending.on) stopEnding();
   state='ready';
   hideOverlays();
   $('charScreen').hidden=true;
@@ -6719,6 +6962,7 @@ function goMenu(){
   selectedChar='sister'; freshStats();
   phase='beach'; currentLevel=1;
   buildScene(LEVELS.beach);
+  initObjective(LEVELS.beach);
   if(player){ player.celebrate=true; }
   if(partner){ partner.celebrate=true; partner.x=player.x+1.7; }
   resize();
@@ -6764,7 +7008,7 @@ function winLevel(){
   if(lv===1) PROGRESS.tutorialDone=true;
   refreshLevelButtons();
   tutorialStep=-1; updateTutorialTip();
-  $('winTitle').textContent=lv===30?'👑 真・大結局・全30關破關啦！':lv===20?'🪦 魔界之門開啟了！':lv===11?'🎄 聖誕關卡完成！':'🎉 第'+levelName(lv)+'關過關啦！';
+  $('winTitle').textContent=lv===10?'👑 真・大結局・精彩十關全破關啦！':lv===5?'☁️ 冒險過半，後面更精彩！':'🎉 第'+levelName(lv)+'關過關啦！';
   $('winStars').innerHTML=[1,2,3].map(function(i){
     return i<=stars?'<span class="star s'+i+'">⭐</span>':'<span class="star off s'+i+'">☆</span>';
   }).join('');
@@ -6787,19 +7031,27 @@ function winLevel(){
     (levelItemTotal>0?'<span>'+cfg.icon+' 任務收集</span><b>'+bubCount+'/'+levelItemTotal+'</b>':'')+
     '<span>❤️ 剩餘 HP</span><b>'+Math.max(0,Math.ceil(hp))+'/'+maxHp+'</b>'+
     '<span>🏰 隱藏房間</span><b>'+(PROGRESS.secrets&&PROGRESS.secrets[lv]?'已發現 ✓':'未發現（找裂紋假牆）')+'</b>'+
+    (OBJ?'<span>🎯 本關任務</span><b>'+OBJ.icon+' '+OBJ.label+'：'+(objectiveDone?'完成 ✓ +800':'未完成（'+Math.min(objectiveCount(),OBJ.target)+'/'+OBJ.target+'）')+'</b>':'')+
+    '<span>🔥 最高連擊</span><b>×'+comboBest+'</b>'+
     '<span>⭐ 姐弟等級</span><b>Lv.'+heroLevel()+(heroLevel()>=MAX_HERO_LEVEL?' MAX':'（EXP '+heroExp()+'/'+expNeed(heroLevel())+'）')+'<br>本關 +'+levelExpGained+' EXP</b>'+
     '<span>🗺️ 探索完成度</span><b>'+totalCompletion()+'%</b>';
   $('winStats').innerHTML=stars>=3?'🌟 完美三星！太厲害了！':stars===2?'✨ 兩星！保持血量、找隱藏房間就能三星！':'💪 通關成功！少受傷、探索隱藏房間拿更多星！';
   $('winText').textContent=cfg.winText;
   var nextBtn=$('winNextBtn');
-  if(lv>=30){
+  if(lv>=10){
     nextBtn.textContent='🏠 回到選單';
   }else{
     var nextCfg=LEVELS[levelPhase(lv+1)];
     nextBtn.textContent='▶ 前往'+nextCfg.title.replace(/^[^ ]+ /,'');
   }
   $('winReplayBtn').textContent='↻ 再玩一次第'+levelName(lv)+'關';
-  setTimeout(function(){ if(state==='win') $('winScreen').hidden=false; },1500); /* 先看姐弟歡呼＋煙火，再彈結算 */
+  $('winEndingBtn').hidden=lv!==10; /* 🎬 只有全破第十關才有重看結局鈕 */
+  if(lv===10){
+    /* 🎬 v46 全破：先看姐弟歡呼＋煙火，再自動播全破大動畫（小孩回家），看完接結算 */
+    setTimeout(function(){ if(state==='win'&&!ending.on) playEnding('win'); },2150);
+  }else{
+    setTimeout(function(){ if(state==='win') $('winScreen').hidden=false; },1500); /* 先看姐弟歡呼＋煙火，再彈結算 */
+  }
   setMusicTheme('victory',true);
   updateHud();
 }
@@ -6907,6 +7159,7 @@ function hurtPlayer(fromX,falling,dmg,kind){
   /* 🛡️ 防禦力實際減傷（掉落傷害只減一半） */
   amount=Math.max(1,Math.round(amount*(1-defenseMitigation(selectedChar)*(recover?0.5:1))));
   hp-=amount;
+  hurtsThisLevel++; breakComboChain(); /* 🔥 v45 受傷連擊歸零 */
   var pill=$('hpPill'); pill.classList.remove('hurt'); void pill.offsetWidth; pill.classList.add('hurt');
   if(player) addPopup(player.x,player.y+2.6,'-'+amount+' HP','#ff6b6b');
   SFX.hurt();
@@ -7407,13 +7660,13 @@ function spawnBrotherForm(a,step,dash,meleeHits,meleeHitBoss){
     temps.push(spawnSlashWave(a,'wave','front',step,{form:form,y:a.y+0.6,dx:0.4}));
   }else{
     temps.push(spawnSlashWave(a,'wave','front',dash?3:step,{form:form}));
-    /* ⚔️ v39 武器進化：tier>=12 多一道殘影刃、tier>=22 多兩道（地面型態改為後方第二柱） */
+    /* 🌟 v45 武器進化：tier>=4 多一道殘影刃、tier>=7 多兩道（地面型態改為後方第二柱） */
     var tierB=weaponTier(wpn);
-    if(tierB>=12&&!dash){
+    if(tierB>=4&&!dash){
       var groundEcho=(form==='flamePillar'||form==='iceSlide'||form==='tombWave');
       temps.push(spawnSlashWave(a,'wave','front',step,{form:form,
         dx:groundEcho?-1.0:0.15,y:groundEcho?undefined:a.y+1.95,vy:groundEcho?0:-1.7,dmgScale:0.55}));
-      if(tierB>=22) temps.push(spawnSlashWave(a,'wave','front',step,{form:form,
+      if(tierB>=7) temps.push(spawnSlashWave(a,'wave','front',step,{form:form,
         dx:groundEcho?-2.0:0.15,y:groundEcho?undefined:Math.max(0.45,a.y+0.3),vy:groundEcho?0:1.7,dmgScale:0.55}));
     }
   }
@@ -9175,7 +9428,7 @@ function castMagic(a,big,dirMode){
   }
   if(big){
     /* ⚔️ v39 武器進化：tier>=18 集氣附贈八向覺醒新星 */
-    if(a.isPlayer&&weaponTier(wpn)>=18&&pattern!=='shield'&&pattern!=='cookieshield'){
+    if(a.isPlayer&&weaponTier(wpn)>=6&&pattern!=='shield'&&pattern!=='cookieshield'){
       for(var nv=0;nv<8;nv++)
         spawnMagicShot(a,false,dirMode,dir,wpn,nv,8,{angle:nv*Math.PI/4,noHoming:true,
           life:0.8,radiusMul:0.8,dmg:3,bossDmg:8,pierce:2});
@@ -9305,6 +9558,7 @@ function damageEnemy(e,dmg,byAttack){
     }
     if(e.shieldMesh) e.shieldMesh.visible=false;
   }
+  if(byAttack&&!fxBatch) addComboChain(1); /* 🔥 v45 打中累積連擊 */
   e.hp=(e.hp==null?1:e.hp)-dmg;
   if(e.hp<=0){ killEnemy(e,byAttack); return true; }
   e.flash=0.22;
@@ -9326,6 +9580,17 @@ function damageEnemy(e,dmg,byAttack){
 function killEnemy(e,byAttack){
   if(!e.alive) return;
   e.alive=false; e.mesh.visible=false;
+  killsThisLevel++; /* 🎯 v45 任務計數 */
+  if(e.champion) champKillsThisLevel++;
+  if(e.golden){ /* ✨ v45 黃金敵人：掉愛心＋寶物＋500 分 */
+    score+=500;
+    dropRewardItem('heart',e.x-0.7,e.y+1.4);
+    dropRewardItem(sisMagicUp()<=broAtkUp()?'crystal':'power',e.x+0.7,e.y+1.4);
+    if(!fxBatch) addPopup(e.x,e.y+2.4,'+500','#ffd23f',28);
+    burst(e.x,e.y+0.8,0.55,0xffd23f,34,5.4,0.9,4,1.4);
+    SFX.star();
+  }
+  checkObjective(); updateObjectiveUi();
   /* 掉落：精英怪輪流掉⚔️寶劍／🔮魔法水晶（永久強化）、一般怪小機率掉❤️ */
   if(e.elite||Math.random()<0.06){ /* ⚖️ v41 愛心掉落率減半 */ /* 合體批次清屏也照掉寶，不吞精英掉落 */
     var dropType=e.elite?((sisMagicUp()<=broAtkUp())?'crystal':'power'):'heart';
@@ -9372,6 +9637,24 @@ function damageBoss(dmg,x,y,opts){
   boss.hp-=final;
   boss.flash=0.16;
   gainEnergy(3);
+  if(!fxBatch&&final>1) addComboChain(1); /* 🔥 v45 打魔王也累積連擊 */
+  /* 💥 v45 魔王破防：弱點攻擊累積 6 次，魔王暈眩 2.6 秒任打 */
+  if((weak||weaponWeak)&&boss.shieldT<=0&&boss.hp>0){
+    boss.stagger=(boss.stagger||0)+1;
+    if(boss.stagger>=6){
+      boss.stagger=0;
+      boss.slowT=Math.max(boss.slowT||0,2.6);
+      boss.atkTimer=Math.max(boss.atkTimer,2.6);
+      boss.crownGlow=Math.max(boss.crownGlow,2.6);
+      boss.crownTimer=Math.max(boss.crownTimer,2.6);
+      score+=300; gainEnergy(15);
+      showBanner('💥 魔王破防！','弱點連擊把魔王打暈了，趁現在猛攻！+300 分');
+      SFX.warning(); SFX.bossRoar();
+      shake=Math.max(shake,reducedMotion?0.05:0.45);
+      burst(boss.x,2.2,0.6,0xffd23f,36,6,1.0,5,1.45);
+      burst(boss.x,1.2,0.6,0xffffff,20,4.4,0.8,4,1.2);
+    }
+  }
   if(!fxBatch){
     hitStop=Math.max(hitStop,reducedMotion?0.02:(weak||weaponWeak?0.09:0.05));
     shake=Math.max(shake,reducedMotion?0.03:(weak||weaponWeak?0.3:0.18));
@@ -11570,6 +11853,7 @@ function syncActor(a,dt){
   animateHero(a.rig,a,elapsed);
 }
 function updateWorld(dt){
+  updateFusionSystems(dt); /* 🌟 v45 連擊計時/黃金敵人/伏擊/任務檢查 */
   updateBossDoors(dt); /* 鐵門砸下/升起：不依賴魔王存活狀態 */
   /* 永久強化不倒數（🔮魔力／⚔️攻擊吃到就一直有效） */
   candles.forEach(function(cd){
@@ -12078,10 +12362,10 @@ $('fullBtn').addEventListener('click',function(){
 });
 document.addEventListener('fullscreenchange',function(){ setTimeout(resize,80); });
 $('startBtn').addEventListener('click',function(){ initAudio(); startLevel(1,'sister'); });
-for(var lv=2;lv<=30;lv++){
+for(var lv=2;lv<=10;lv++){
   (function(level){
     $('level'+level+'Btn').addEventListener('click',function(){
-      openCharSelect(level); /* 🗺️ 自由選關：30 關全開 */
+      openCharSelect(level); /* 🗺️ 自由選關：精彩 10 關全開 */
     });
   })(lv);
 }
@@ -12091,7 +12375,7 @@ $('charBackBtn').addEventListener('click',goMenu);
 $('storyStartBtn').addEventListener('click',function(){ initAudio(); beginPlay(); });
 $('winNextBtn').addEventListener('click',function(){
   initAudio();
-  if(currentLevel>=30){ goMenu(); return; }
+  if(currentLevel>=10){ goMenu(); return; }
   var next=currentLevel+1;
   if(next===2||next>=3) openCharSelect(next);
 });
@@ -12120,18 +12404,18 @@ function renderLevelMap(){
   if(heroLevel()>=10) badges.push('⭐ Lv.10 汽水騎士');
   if(heroLevel()>=20) badges.push('⭐ Lv.20 月下英雄');
   if(heroLevel()>=MAX_HERO_LEVEL) badges.push('👑 Lv.40 傳說英雄');
-  if(Object.keys(PROGRESS.cleared).length>=30) badges.push('👑 全通關');
+  if(Object.keys(PROGRESS.cleared).length>=10) badges.push('👑 十關全通關');
   var pr=expProgress();
   $('mapSummary').innerHTML='⭐ 姐弟共享 <b>Lv.'+pr.level+(pr.max?' MAX':'</b>　EXP '+pr.exp+'/'+pr.need)+
     '　<span class="mapSummaryExp"><i style="width:'+pr.pct+'%"></i></span><br>'+heroStatsText()+'<br>'+
-    '⭐ 總星級 <b>'+totalStars()+' / 90</b>　🏁 已通關 <b>'+
-    Object.keys(PROGRESS.cleared).length+' / 30</b>　🗺️ 探索完成度 <b>'+totalCompletion()+'%</b>　👑 魔王武器 <b>'+weaponCount()+' / 30 組</b><br>'+
+    '⭐ 總星級 <b>'+totalStars()+' / 30</b>　🏁 已通關 <b>'+
+    Object.keys(PROGRESS.cleared).length+' / 10</b>　🗺️ 探索完成度 <b>'+totalCompletion()+'%</b>　👑 精選武器 <b>'+weaponCount()+' / 10 組</b><br>'+
     (badges.length?'🏅 '+badges.join('　')+'<br>':'')+
-    '🗺️ <b>自由選關：30 關全開，隨便選！</b>選第 N 關，前面 N-1 關武器全部開通可用（姐弟各一把）＋自動裝備上一關武器＋等級補到建議等級。<br>'+'👑 魔王已強化（血量／攻擊／出招速度提升、非弱點攻擊被裝甲減傷），用上一關武器打弱點最有效！⚠️ 血條常駐的是特別強的敵人，集氣大招也秒不掉！';
-  for(var lv=1;lv<=30;lv++){
+    '🗺️ <b>自由選關：精彩 10 關全開，隨便選！</b>每一關都融合多種機關＋一個任務目標，選第 N 關，前面 N-1 關精選武器全部開通可用（姐弟各一把）＋自動裝備上一關武器＋等級補到建議等級。<br>'+'👑 用上一關武器打魔王弱點最有效，弱點打多了還會破防暈眩！🎯 完成任務送獎勵　🔥 連擊越高獎勵越多　✨ 黃金敵人掉寶物　🌀 小心中途伏擊！';
+  for(var lv=1;lv<=10;lv++){
     (function(level){
       var cfg=LEVELS[levelPhase(level)];
-      var def=bossDefFor(levelPhase(level))||(level===2?BOSS_DEFS.cola:null);
+      var def=bossDefFor(cfg.bossPhase||levelPhase(level));
       var stars=PROGRESS.stars[level]||0;
       var card=document.createElement('button');
       card.className='mapCard'+(PROGRESS.cleared[level]?' cleared':'')+(level===nextLv&&!PROGRESS.cleared[level]?' next':'');
@@ -12152,11 +12436,11 @@ function renderLevelMap(){
            '<br>💥 弱點：自動裝備上一關武器（姐姐'+BOSS_WEAPONS[level-1].sister.icon+'/弟弟'+BOSS_WEAPONS[level-1].brother.icon+'）':'');
       card.innerHTML='<div class="mapLv">'+cfg.title+'</div>'+
         '<div class="mapBoss">👑 '+(def?def.name:'魔王')+(def?'　❤️ HP '+Math.round(def.hp*bossPowerScale(level).hpMul):'')+'　⭐ 建議 Lv.'+recommendedLevel(level)+
-        '　魔王 EXP +'+Math.round((240+level*110)*(PROGRESS.cleared[level]?0.5:1)*expStageScale(level))+'</div>'+
+        '　魔王 EXP +'+Math.round((300+level*260)*(PROGRESS.cleared[level]?0.5:1)*expStageScale(level))+'</div>'+(cfg.objective?'<div class="mapMeta">🎯 任務：'+cfg.objective.icon+' '+cfg.objective.label+'</div>':'')+
         '<div class="mapMeta">'+meta+'<br>'+extra+'</div>';
       card.addEventListener('click',function(){
         initAudio();
-        SFX.ui(); /* 🗺️ 自由選關：30 關全開 */
+        SFX.ui(); /* 🗺️ 自由選關：精彩 10 關全開 */
         $('mapScreen').hidden=true; mapReturnToPause=false;
         if(level===1) startLevel(1,'sister');
         else openCharSelect(level);
@@ -12219,8 +12503,8 @@ function renderStatus(){
         : '<small>⚔️ 攻擊力（吃寶劍永久↑）・💥 集氣極氣三重刃明顯更強</small>')+
       '<small>合體大招：'+form.name+'</small></div></div>';
   }).join('');
-  var collect='<h4>👑 武器收藏 '+weaponCount()+' / 30 組（姐弟各一把）</h4><div class="collectGrid">';
-  for(var lv=0;lv<=30;lv++){
+  var collect='<h4>👑 精選武器收藏 '+weaponCount()+' / 10 組（姐弟各一把）</h4><div class="collectGrid">';
+  for(var lv=0;lv<=10;lv++){
     var owned=weaponOwned(lv),d=weaponDef(selectedChar,lv);
     var on=equippedLevel('sister')===lv||equippedLevel('brother')===lv;
     collect+='<span class="'+(owned?'':'locked')+(on?' on':'')+'" title="'+
@@ -12228,8 +12512,8 @@ function renderStatus(){
   }
   collect+='</div>';
   $('statusCollect').innerHTML=collect;
-  $('statusFoot').innerHTML='⭐ 總星級 '+totalStars()+' / 90　🏁 已通關 '+Object.keys(PROGRESS.cleared).length+
-    ' / 30 關　🗺️ 探索完成度 '+totalCompletion()+'%<br>'+
+  $('statusFoot').innerHTML='⭐ 總星級 '+totalStars()+' / 30　🏁 已通關 '+Object.keys(PROGRESS.cleared).length+
+    ' / 10 關　🗺️ 探索完成度 '+totalCompletion()+'%<br>'+
     '❤️ 愛心已吃 ×'+heartHpUp()+'（HP上限永久 +'+heartHpBonus()+'，最多 +'+(HEART_HP_PER*HEART_HP_MAX_UP)+'）　🔮 魔法水晶已吃 ×'+sisMagicUp()+'（姐姐魔力永久↑）　⚔️ 寶劍已吃 ×'+broAtkUp()+'（弟弟攻擊永久↑）<br>'+
     '🛡️ 防禦力減少受傷　💥 集氣招數約普攻 2~3 倍傷害＋更大範圍／貫穿／爆發　升級一起成長！';
 }
@@ -12295,8 +12579,8 @@ $('saveImportBtn').addEventListener('click',function(){
   try{
     importSaveCode($('saveCodeText').value);
     SFX.star();
-    $('saveMsg').textContent='✅ 存檔讀取成功！⭐ 姐弟 Lv.'+heroLevel()+'，總星級 '+totalStars()+' / 90，探索完成度 '+totalCompletion()+'%，已通關 '+
-      Object.keys(PROGRESS.cleared).length+' / 30 關。';
+    $('saveMsg').textContent='✅ 存檔讀取成功！⭐ 姐弟 Lv.'+heroLevel()+'，總星級 '+totalStars()+' / 30，探索完成度 '+totalCompletion()+'%，已通關 '+
+      Object.keys(PROGRESS.cleared).length+' / 10 關。';
     updateHud();
     renderLevelMap();
   }catch(e){
@@ -12323,6 +12607,1088 @@ document.addEventListener('click',function(e){
   }
 });
 applySettingsToUi();
+
+/* ================= 🎬 v46 全破大動畫：甜蜜村大冒險，小孩回家了 =================
+   第十關打倒魔界皇帝後自動播放的電影式結局（主選單也能隨時重看）：
+   第一幕 星核破曉（魔界之門關上、朝陽升起）
+   第二幕 甜蜜村亮燈（糖果屋一盞盞亮、巧克力噴泉、村民歡呼、煙火）
+   第三幕 飛越宮古島（姐姐光翼＋弟弟大泡泡，飛過日出大海）
+   第四幕 回家的路（姐弟跑向亮著燈的家，門打開，爸媽在門口揮手）
+   第五幕 乾杯（雪塩汽水碰杯、窗外煙火）
+   第六幕 全破字幕（十關回顧＋等級/星級/完成度＋THE END）
+   點畫面或「下一幕」跳幕，右上可暫停/跳過；播完或跳過後，
+   從第十關來就接著看結算，從選單來就回選單。姐弟圖直接讀頁面裡
+   靜態寫死的 sprite <img>，單檔匯出（GitHub 版）也內嵌得到，不會隱形。 */
+var ENDING_SCENES=[
+  {dur:7.5,caps:['魔界皇帝化作漫天汽水泡泡，魔界之門緩緩關上。','宮古島的朝陽，升起來了！']},
+  {dur:7.5,caps:['甜蜜村的燈，一盞一盞亮起來了！','巧克力噴泉又開始唱歌，村民們歡呼著迎接姐弟！']},
+  {dur:7.5,caps:['姐姐展開光翼，弟弟坐在大泡泡裡。','他們飛過宮古島的海，往家的方向飛去。']},
+  {dur:7.5,caps:['「我們回來了！」','家門口的燈，一直為小孩亮著。']},
+  {dur:7.5,caps:['雪塩汽水，乾杯！','甜蜜村大冒險，大成功！']},
+  {dur:11,caps:['','']}
+];
+var ending={on:false,scene:0,prev:-1,t:0,anim:0,fadeT:9,raf:0,last:0,paused:false,
+  returnTo:'menu',parts:[],fwT:0,spawnT:0,capIdx:-1,cue:{},done:false};
+var endCv=null,endCtx=null,endW=0,endH=0;
+function endingResize(){
+  endCv=$('endingCanvas'); if(!endCv) return;
+  endCtx=endCv.getContext('2d');
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  endW=window.innerWidth; endH=window.innerHeight;
+  endCv.width=Math.round(endW*dpr); endCv.height=Math.round(endH*dpr);
+  endCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+function playEnding(returnTo){
+  initAudio();
+  ending.returnTo=returnTo||'menu';
+  ending.on=true; ending.paused=false; ending.done=false;
+  ending.parts=[]; ending.anim=0;
+  $('endingScreen').hidden=false;
+  $('endingEnd').hidden=true;
+  $('winScreen').hidden=true;
+  $('endingPauseBtn').textContent='⏸️ 暫停';
+  $('endingSettleBtn').hidden=ending.returnTo!=='win';
+  endingResize();
+  endingGoto(0,true);
+  setMusicTheme('victory',true); /* 結局全程勝利主題曲 */
+  if(ending.raf) cancelAnimationFrame(ending.raf);
+  ending.last=performance.now();
+  ending.raf=requestAnimationFrame(endingLoop);
+}
+function stopEnding(){
+  ending.on=false;
+  if(ending.raf) cancelAnimationFrame(ending.raf);
+  ending.raf=0;
+  var sc=$('endingScreen'); if(sc) sc.hidden=true;
+}
+function finishEnding(){
+  var rt=ending.returnTo;
+  stopEnding();
+  if(rt==='win'&&state==='win') $('winScreen').hidden=false; /* 看完接結算 */
+  else goMenu();
+}
+function endingGoto(scene,first){
+  ending.prev=first?-1:ending.scene;
+  ending.scene=clamp(scene,0,ENDING_SCENES.length-1);
+  ending.t=0; ending.fadeT=0; ending.capIdx=-1; ending.cue={};
+  ending.fwT=0.5; ending.spawnT=0; ending.done=false; ending.parts=[];
+  $('endingEnd').hidden=true;
+  var dots=$('endingDots'); dots.innerHTML='';
+  for(var i=0;i<ENDING_SCENES.length;i++){
+    var d=document.createElement('i');
+    if(i<ending.scene) d.className='done';
+    else if(i===ending.scene) d.className='on';
+    dots.appendChild(d);
+  }
+  /* 每幕開場音效（音訊已由點擊/遊戲過程解鎖） */
+  try{
+    if(ending.scene===0){ SFX.bossDown(); }
+    else if(ending.scene===1){ SFX.star(); }
+    else if(ending.scene===2){ SFX.flyStart(); }
+    else if(ending.scene===3){ SFX.collect(); }
+    else if(ending.scene===4){ SFX.jingle?SFX.jingle():SFX.collect(); }
+    else if(ending.scene===5){ SFX.win(); }
+  }catch(e){}
+}
+function endingNext(){
+  if(!ending.on||ending.done) return;
+  if(ending.scene>=ENDING_SCENES.length-1){ finishEnding(); return; }
+  endingGoto(ending.scene+1,false);
+}
+function endCue(key,at,fn){
+  if(ending.t>=at&&!ending.cue[key]){ ending.cue[key]=true; try{fn();}catch(e){} }
+}
+function endingLoop(now){
+  if(!ending.on) return;
+  ending.raf=requestAnimationFrame(endingLoop);
+  var dt=Math.min(0.05,Math.max(0.0001,(now-ending.last)/1000));
+  ending.last=now;
+  if(!ending.paused){
+    ending.anim+=dt;
+    ending.fadeT+=dt;
+    var dur=ENDING_SCENES[ending.scene].dur;
+    if(!ending.done){
+      ending.t+=dt;
+      if(ending.t>=dur){
+        if(ending.scene>=ENDING_SCENES.length-1){
+          ending.t=dur; ending.done=true;
+          $('endingEnd').hidden=false;
+          $('endingCaption').classList.remove('show');
+        }else endingGoto(ending.scene+1,false);
+      }
+    }
+    endingUpdate(dt);
+  }
+  endingDraw();
+}
+/* ---- 粒子：泡泡/彩帶/愛心/星光/煙火火花 ---- */
+var END_COLORS=['#ffd23f','#ff7ebc','#7fd4f7','#b388ff','#7ed957','#ff8c42','#fff3b0'];
+function endSpawn(type,x,y,vx,vy,r,life,color,grav){
+  if(ending.parts.length>420) ending.parts.shift();
+  ending.parts.push({type:type,x:x,y:y,vx:vx,vy:vy,r:r,life:life,maxLife:life,
+    color:color,grav:grav||0,rot:rand(0,6.28),vr:rand(-3,3),seed:rand(0,6.28)});
+}
+function endFirework(x,y,big){
+  var col=END_COLORS[Math.floor(Math.random()*END_COLORS.length)];
+  var n=big?64:42, sp=big?300:220;
+  for(var i=0;i<n;i++){
+    var a=(i/n)*Math.PI*2+rand(-0.06,0.06), v=sp*rand(0.35,1);
+    endSpawn('spark',x,y,Math.cos(a)*v,Math.sin(a)*v,rand(2,4.2),rand(0.9,1.7),col,150);
+  }
+  endSpawn('ring',x,y,0,0,10,0.55,col,0);
+  try{ SFX.firework(); }catch(e){}
+}
+function endingUpdate(dt){
+  var sc=ending.scene,t=ending.t;
+  /* 音效節點 */
+  if(sc===0){ endCue('fw1',0.7,function(){endFirework(endW*0.24,endH*0.3,true);});
+    endCue('fw2',1.6,function(){endFirework(endW*0.78,endH*0.24,true);});
+    endCue('star',3.4,function(){SFX.star();}); }
+  if(sc===3){ endCue('door',3.4,function(){SFX.door();});
+    endCue('home',6.0,function(){SFX.star();}); }
+  if(sc===4){ [1.2,3.6,6.0].forEach(function(at,i){
+    endCue('clink'+i,at,function(){SFX.collect();}); }); }
+  if(sc===5){ endCue('end',7.6,function(){SFX.star();
+    endFirework(endW*0.2,endH*0.28,true); endFirework(endW*0.8,endH*0.24,true);}); }
+  /* 持續生成 */
+  ending.spawnT-=dt;
+  if(ending.spawnT<=0){
+    ending.spawnT=0.09;
+    if(sc===0||sc===5) endSpawn('bubble',rand(0,endW),endH+16,rand(-8,8),rand(-52,-26),rand(4,15),rand(4,7),'#bfe9ff',-14);
+    if(sc===1) endSpawn('confetti',rand(0,endW),-14,rand(-24,24),rand(46,96),rand(4,8),rand(3,5),
+      END_COLORS[Math.floor(Math.random()*END_COLORS.length)],26);
+    if(sc===2) endSpawn('star',rand(endW*0.08,endW*0.72),rand(endH*0.24,endH*0.62),rand(-70,-30),rand(-8,14),rand(3,7),rand(0.7,1.4),'#fff3b0',0);
+    if(sc===3&&t>3.4) endSpawn('heart',rand(endW*0.55,endW*0.92),rand(endH*0.4,endH*0.72),rand(-12,12),rand(-42,-20),rand(6,12),rand(2,3.4),'#ff8fa8',-10);
+    if(sc===4){ endSpawn('heart',rand(endW*0.2,endW*0.8),endH*0.86,rand(-14,14),rand(-56,-28),rand(6,13),rand(2.4,4),'#ff8fa8',-12);
+      endSpawn('bubble',rand(endW*0.3,endW*0.7),endH*0.9,rand(-10,10),rand(-64,-34),rand(3,9),rand(2.4,4),'#bfe9ff',-16); }
+  }
+  /* 煙火排程：甜蜜村/乾杯窗外/字幕 */
+  if(sc===1||sc===4||sc===5){
+    ending.fwT-=dt;
+    if(ending.fwT<=0){
+      ending.fwT=sc===1?rand(0.9,1.6):rand(1.3,2.1);
+      if(sc===4) endFirework(rand(endW*0.36,endW*0.64),rand(endH*0.18,endH*0.4),false);
+      else endFirework(rand(endW*0.12,endW*0.88),rand(endH*0.14,endH*0.38),sc===5);
+    }
+  }
+  /* 粒子推進 */
+  for(var i=ending.parts.length-1;i>=0;i--){
+    var p=ending.parts[i];
+    p.life-=dt;
+    if(p.life<=0){ ending.parts.splice(i,1); continue; }
+    p.vy+=p.grav*dt;
+    if(p.type==='bubble'||p.type==='heart') p.x+=Math.sin(ending.anim*2.2+p.seed)*22*dt;
+    if(p.type==='confetti'){ p.x+=Math.sin(ending.anim*3.4+p.seed)*36*dt; p.rot+=p.vr*dt; }
+    if(p.type==='spark'){ p.vx*=Math.pow(0.32,dt); p.vy*=Math.pow(0.55,dt); }
+    p.x+=p.vx*dt; p.y+=p.vy*dt;
+  }
+  /* 字幕切換 */
+  var dur=ENDING_SCENES[sc].dur;
+  var idx=t<dur*0.52?0:1;
+  if(idx!==ending.capIdx&&!ending.done){
+    ending.capIdx=idx;
+    var cap=ENDING_SCENES[sc].caps[idx], el=$('endingCaption');
+    el.textContent=cap;
+    if(cap) el.classList.add('show'); else el.classList.remove('show');
+  }
+  if(sc===5&&t>dur-2.4&&!ending.done) $('endingEnd').hidden=false;
+}
+
+/* ---- 繪圖小工具 ---- */
+function endRR(x,y,w,h,r){
+  var c=endCtx; r=Math.min(r,w/2,h/2);
+  c.beginPath();
+  c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
+}
+function endSky(stops,alpha){
+  var c=endCtx,g=c.createLinearGradient(0,0,0,endH);
+  stops.forEach(function(s){ g.addColorStop(s[0],s[1]); });
+  c.save(); c.globalAlpha=alpha==null?1:alpha;
+  c.fillStyle=g; c.fillRect(0,0,endW,endH); c.restore();
+}
+function endHash(n){ var x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+function endStars(alpha,count){
+  if(alpha<=0.01) return;
+  var c=endCtx; c.save();
+  for(var i=0;i<(count||90);i++){
+    var x=endHash(i*3+1)*endW, y=endHash(i*3+2)*endH*0.72;
+    var tw=0.45+0.55*Math.abs(Math.sin(ending.anim*1.7+i*1.93));
+    c.globalAlpha=alpha*tw;
+    c.fillStyle=i%5?'#ffffff':'#ffe9a8';
+    var r=1+endHash(i*3+3)*2.1;
+    c.beginPath(); c.arc(x,y,r,0,6.29); c.fill();
+  }
+  c.restore();
+}
+function endSun(x,y,r,alpha){
+  var c=endCtx; c.save(); c.globalAlpha=alpha;
+  var g=c.createRadialGradient(x,y,r*0.2,x,y,r*3.4);
+  g.addColorStop(0,'rgba(255,236,170,0.95)'); g.addColorStop(0.35,'rgba(255,205,110,0.5)');
+  g.addColorStop(1,'rgba(255,180,90,0)');
+  c.fillStyle=g; c.beginPath(); c.arc(x,y,r*3.4,0,6.29); c.fill();
+  c.fillStyle='#fff3c4'; c.beginPath(); c.arc(x,y,r,0,6.29); c.fill();
+  c.fillStyle='#ffd23f'; c.beginPath(); c.arc(x,y,r*0.78,0,6.29); c.fill();
+  c.restore();
+}
+function endCloud(x,y,s,alpha,color){
+  var c=endCtx; c.save(); c.globalAlpha=alpha; c.fillStyle=color||'#ffffff';
+  [[0,0,1],[0.75,0.12,0.72],[-0.75,0.14,0.66],[0.3,-0.28,0.62]].forEach(function(b){
+    c.beginPath(); c.ellipse(x+b[0]*s,y+b[1]*s,s*b[2],s*b[2]*0.52,0,0,6.29); c.fill();
+  });
+  c.restore();
+}
+function endBubbleDraw(x,y,r,alpha){
+  var c=endCtx; c.save(); c.globalAlpha=alpha;
+  var g=c.createRadialGradient(x-r*0.35,y-r*0.4,r*0.1,x,y,r);
+  g.addColorStop(0,'rgba(255,255,255,0.85)'); g.addColorStop(0.55,'rgba(170,225,255,0.20)');
+  g.addColorStop(1,'rgba(140,200,255,0.42)');
+  c.fillStyle=g; c.beginPath(); c.arc(x,y,r,0,6.29); c.fill();
+  c.strokeStyle='rgba(255,255,255,0.85)'; c.lineWidth=Math.max(1.2,r*0.07);
+  c.beginPath(); c.arc(x,y,r,0,6.29); c.stroke();
+  c.fillStyle='rgba(255,255,255,0.95)';
+  c.beginPath(); c.ellipse(x-r*0.38,y-r*0.44,r*0.2,r*0.12,-0.7,0,6.29); c.fill();
+  c.restore();
+}
+function endHeartDraw(x,y,s,color,alpha){
+  var c=endCtx; c.save(); c.globalAlpha=alpha; c.fillStyle=color;
+  c.beginPath();
+  c.moveTo(x,y+s*0.85);
+  c.bezierCurveTo(x-s*1.25,y+s*0.05,x-s*0.72,y-s*0.95,x,y-s*0.28);
+  c.bezierCurveTo(x+s*0.72,y-s*0.95,x+s*1.25,y+s*0.05,x,y+s*0.85);
+  c.fill(); c.restore();
+}
+function endShadow(cx,feetY,w,alpha){
+  var c=endCtx; c.save(); c.globalAlpha=alpha; c.fillStyle='#14092e';
+  c.beginPath(); c.ellipse(cx,feetY+4,w,w*0.16,0,0,6.29); c.fill(); c.restore();
+}
+/* 姐弟 sprite：幀 0 待機 / 1~3 奔跑 / 4 舉武器歡呼 / 5 飛行 / 8 舉瓶 */
+function endHero(kind,frame,cx,feetY,h,flip,alpha,rot){
+  var img=$(kind==='sister'?'heroSpriteSister':'heroSpriteBrother');
+  var c=endCtx;
+  if(!img||!img.complete||!img.naturalWidth){
+    c.save(); c.globalAlpha=alpha==null?1:alpha;
+    c.fillStyle=kind==='sister'?'#ff7ebc':'#35a7e8';
+    c.beginPath(); c.arc(cx,feetY-h*0.72,h*0.2,0,6.29); c.fill();
+    endRR(cx-h*0.16,feetY-h*0.55,h*0.32,h*0.55,h*0.14); c.fill();
+    c.restore(); return;
+  }
+  var fw=img.naturalWidth/10, fh=img.naturalHeight;
+  var w=h*fw/fh*0.94;
+  c.save();
+  c.globalAlpha=alpha==null?1:alpha;
+  c.translate(cx,feetY);
+  if(rot) c.rotate(rot);
+  if(flip) c.scale(-1,1);
+  c.drawImage(img,frame*fw,0,fw,fh,-w/2,-h,w,h);
+  c.restore();
+}
+function endGlow(cx,cy,r,color,alpha){
+  var c=endCtx; c.save(); c.globalAlpha=alpha;
+  c.globalCompositeOperation='lighter';
+  var g=c.createRadialGradient(cx,cy,r*0.1,cx,cy,r);
+  g.addColorStop(0,color); g.addColorStop(1,'rgba(255,255,255,0)');
+  c.fillStyle=g; c.beginPath(); c.arc(cx,cy,r,0,6.29); c.fill();
+  c.restore();
+}
+function endText(str,x,y,size,color,alpha,align){
+  var c=endCtx; c.save(); c.globalAlpha=alpha==null?1:alpha;
+  c.font='1000 '+size+'px "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
+  c.textAlign=align||'center'; c.textBaseline='middle';
+  c.lineWidth=Math.max(3,size*0.14); c.strokeStyle='rgba(24,10,52,0.85)';
+  c.strokeText(str,x,y); c.fillStyle=color; c.fillText(str,x,y);
+  c.restore();
+}
+function endHouse(x,gy,w,h,wall,roof,lit,seed){
+  var c=endCtx;
+  c.save();
+  /* 糖果屋身＋屋頂 */
+  c.fillStyle=wall; endRR(x-w/2,gy-h,w,h,Math.min(14,w*0.12)); c.fill();
+  c.fillStyle=roof;
+  c.beginPath();
+  c.moveTo(x-w*0.62,gy-h+4); c.quadraticCurveTo(x,gy-h-h*0.52,x+w*0.62,gy-h+4);
+  c.quadraticCurveTo(x,gy-h+h*0.1,x-w*0.62,gy-h+4); c.fill();
+  c.fillStyle='rgba(255,255,255,0.85)';
+  c.beginPath(); c.arc(x,gy-h-h*0.34,Math.max(4,w*0.055),0,6.29); c.fill(); /* 屋頂糖球 */
+  /* 窗戶：一盞一盞亮 */
+  var wins=[[-0.26,0.62],[0.26,0.62],[-0.26,0.3],[0.26,0.3]];
+  wins.forEach(function(wn,i){
+    var wx=x+wn[0]*w, wy=gy-h*wn[1], on=clamp(lit*4-i,0,1);
+    if(on>0) endGlow(wx,wy,w*0.3,'rgba(255,205,90,0.55)',on*0.8);
+    c.fillStyle=on>0?'rgba(255,'+Math.round(190+40*on)+',90,1)':'rgba(30,22,64,0.92)';
+    endRR(wx-w*0.11,wy-h*0.1,w*0.22,h*0.2,6); c.fill();
+    c.strokeStyle='rgba(90,50,20,0.8)'; c.lineWidth=2.4;
+    c.beginPath(); c.moveTo(wx,wy-h*0.1); c.lineTo(wx,wy+h*0.1);
+    c.moveTo(wx-w*0.11,wy); c.lineTo(wx+w*0.11,wy); c.stroke();
+  });
+  /* 門 */
+  c.fillStyle='#7a4a21';
+  endRR(x-w*0.13,gy-h*0.42,w*0.26,h*0.42,w*0.12); c.fill();
+  c.fillStyle='#ffd23f'; c.beginPath(); c.arc(x+w*0.07,gy-h*0.2,3.4,0,6.29); c.fill();
+  c.restore();
+}
+function endLamp(x,gy,h,lit){
+  var c=endCtx; c.save();
+  c.strokeStyle='#2a1c4e'; c.lineWidth=5; c.lineCap='round';
+  c.beginPath(); c.moveTo(x,gy); c.lineTo(x,gy-h); c.stroke();
+  if(lit>0) endGlow(x,gy-h-h*0.06,h*0.38,'rgba(255,214,110,0.6)',lit);
+  c.fillStyle=lit>0?'#ffe9a8':'#4a3a72';
+  c.beginPath(); c.arc(x,gy-h-h*0.06,Math.max(5,h*0.07),0,6.29); c.fill();
+  c.strokeStyle='#c9a24d'; c.lineWidth=2.6;
+  c.beginPath(); c.arc(x,gy-h-h*0.06,Math.max(6.5,h*0.09),0,6.29); c.stroke();
+  c.restore();
+}
+function endPerson(x,gy,h,color,wave,alpha){
+  var c=endCtx; c.save(); c.globalAlpha=alpha==null?1:alpha;
+  c.fillStyle=color; c.strokeStyle=color; c.lineCap='round';
+  var bounce=Math.abs(Math.sin(ending.anim*3.4+wave))*h*0.05;
+  var by=gy-bounce;
+  c.beginPath(); c.arc(x,by-h*0.86,h*0.17,0,6.29); c.fill(); /* 頭 */
+  c.beginPath();
+  c.moveTo(x-h*0.2,by); c.quadraticCurveTo(x-h*0.24,by-h*0.62,x,by-h*0.68);
+  c.quadraticCurveTo(x+h*0.24,by-h*0.62,x+h*0.2,by); c.closePath(); c.fill(); /* 身 */
+  c.lineWidth=h*0.09;
+  var wa=-2.2+Math.sin(ending.anim*7+wave*2)*0.55; /* 揮手 */
+  c.beginPath(); c.moveTo(x+h*0.14,by-h*0.56);
+  c.lineTo(x+h*0.14+Math.cos(wa)*h*0.34,by-h*0.56+Math.sin(wa)*h*0.34); c.stroke();
+  c.beginPath(); c.moveTo(x-h*0.14,by-h*0.56);
+  c.lineTo(x-h*0.34,by-h*0.3); c.stroke();
+  c.restore();
+}
+function endBottle(x,y,h,rot,color){
+  var c=endCtx; c.save(); c.translate(x,y); c.rotate(rot);
+  var w=h*0.34;
+  var g=c.createLinearGradient(-w/2,0,w/2,0);
+  g.addColorStop(0,'rgba(190,235,255,0.95)'); g.addColorStop(0.5,'rgba(240,252,255,0.98)');
+  g.addColorStop(1,'rgba(150,215,250,0.95)');
+  c.fillStyle=g;
+  endRR(-w/2,-h*0.42,w,h*0.92,w*0.32); c.fill();
+  c.beginPath(); /* 瓶頸 */
+  c.moveTo(-w*0.3,-h*0.4); c.lineTo(-w*0.16,-h*0.62); c.lineTo(w*0.16,-h*0.62);
+  c.lineTo(w*0.3,-h*0.4); c.closePath(); c.fill();
+  c.fillStyle=color; endRR(-w*0.2,-h*0.72,w*0.4,h*0.11,4); c.fill(); /* 瓶蓋 */
+  c.fillStyle=color; endRR(-w/2,-h*0.08,w,h*0.34,6); c.fill(); /* 標籤 */
+  c.fillStyle='#ffffff';
+  c.font='1000 '+Math.round(h*0.15)+'px sans-serif';
+  c.textAlign='center'; c.textBaseline='middle';
+  c.fillText('雪塩',0,h*0.09);
+  for(var i=0;i<7;i++){ /* 瓶中泡泡 */
+    var bx=(endHash(i*7+3)-0.5)*w*0.62;
+    var by=h*0.42-((ending.anim*26+i*23)%(h*0.78));
+    c.globalAlpha=0.75; c.beginPath(); c.arc(bx,by,2.4+endHash(i)*3,0,6.29); c.fill();
+  }
+  c.globalAlpha=1;
+  c.strokeStyle='rgba(70,150,200,0.65)'; c.lineWidth=2.4;
+  endRR(-w/2,-h*0.42,w,h*0.92,w*0.32); c.stroke();
+  c.restore();
+}
+function endParticlesDraw(){
+  var c=endCtx;
+  ending.parts.forEach(function(p){
+    var a=clamp(p.life/Math.min(1,p.maxLife),0,1);
+    if(p.type==='bubble') endBubbleDraw(p.x,p.y,p.r,a*0.9);
+    else if(p.type==='heart') endHeartDraw(p.x,p.y,p.r,p.color,a*0.95);
+    else if(p.type==='confetti'){
+      c.save(); c.globalAlpha=a; c.translate(p.x,p.y); c.rotate(p.rot);
+      c.fillStyle=p.color; c.fillRect(-p.r/2,-p.r*0.32,p.r,p.r*0.64); c.restore();
+    }
+    else if(p.type==='star'){
+      c.save(); c.globalAlpha=a; c.strokeStyle=p.color; c.lineWidth=2.4; c.lineCap='round';
+      c.beginPath();
+      c.moveTo(p.x-p.r,p.y); c.lineTo(p.x+p.r,p.y);
+      c.moveTo(p.x,p.y-p.r); c.lineTo(p.x,p.y+p.r);
+      c.stroke(); c.restore();
+    }
+    else if(p.type==='ring'){
+      c.save(); c.globalAlpha=a*0.8; c.strokeStyle=p.color; c.lineWidth=3;
+      var rr=p.r+(1-p.life/p.maxLife)*130;
+      c.beginPath(); c.arc(p.x,p.y,rr,0,6.29); c.stroke(); c.restore();
+    }
+    else{ /* spark */
+      c.save(); c.globalAlpha=a; c.fillStyle=p.color;
+      c.shadowColor=p.color; c.shadowBlur=10;
+      c.beginPath(); c.arc(p.x,p.y,p.r*a+0.6,0,6.29); c.fill(); c.restore();
+    }
+  });
+}
+/* ---- 第一幕：星核破曉 ---- */
+function endScene0(p){
+  var c=endCtx,W=endW,H=endH,gy=H*0.82;
+  endSky([[0,'#07031e'],[0.55,'#24104e'],[1,'#4a1e56']]);
+  endSky([[0,'#3a2a72'],[0.5,'#b85a7e'],[0.82,'#f6a65a'],[1,'#ffd98a']],p);
+  endStars(1-p,110);
+  /* 血月退場 */
+  c.save(); c.globalAlpha=0.85*(1-p);
+  c.fillStyle='#e63946'; c.beginPath();
+  c.arc(W*0.82,H*0.2,Math.min(W,H)*0.075,0,6.29); c.fill(); c.restore();
+  endSun(W*0.78,lerp(H*0.74,H*0.36,p),Math.min(W,H)*0.085,clamp(p*1.6,0,1));
+  endCloud(W*0.18,H*0.2,Math.min(W,H)*0.09,0.35+0.4*p,'#ffd6ec');
+  endCloud(W*0.6,H*0.13,Math.min(W,H)*0.07,0.3+0.4*p,'#ffe9f4');
+  /* 魔王城剪影＋魔界之門關上 */
+  var palA=1-p*0.45;
+  c.save(); c.globalAlpha=palA; c.fillStyle='#150b33';
+  var cx=W*0.5, base=gy, tw=Math.min(W*0.13,H*0.2);
+  [[-2.1,0.52],[-1.15,0.78],[1.15,0.78],[2.1,0.52]].forEach(function(tw2){
+    var tx=cx+tw2[0]*tw, th=H*tw2[1]*0.72;
+    c.fillRect(tx-tw*0.42,base-th,tw*0.84,th);
+    c.beginPath(); c.moveTo(tx-tw*0.55,base-th); c.lineTo(tx,base-th-H*0.13);
+    c.lineTo(tx+tw*0.55,base-th); c.closePath(); c.fill();
+  });
+  c.fillRect(cx-tw*1.7,base-H*0.3,tw*3.4,H*0.3);
+  /* 城門：門縫由寬到關死，門內紅光熄滅 */
+  var gateW=tw*1.5, gateH=H*0.34, gap=lerp(gateW*0.86,0,clamp(p*1.7,0,1));
+  c.fillStyle='rgba(255,90,60,'+(0.85*(1-p))+')';
+  c.beginPath();
+  c.moveTo(cx-gap/2,base); c.lineTo(cx-gap/2,base-gateH*0.72);
+  c.quadraticCurveTo(cx,base-gateH*1.12,cx+gap/2,base-gateH*0.72);
+  c.lineTo(cx+gap/2,base); c.closePath(); c.fill();
+  c.fillStyle='#0d0626';
+  c.fillRect(cx-gateW/2,base-gateH,gateW/2-gap/2,gateH);
+  c.fillRect(cx+gap/2,base-gateH,gateW/2-gap/2,gateH);
+  c.restore();
+  /* 地面 */
+  c.fillStyle=p<0.5?'#1c1140':'#4a2c50';
+  c.beginPath(); c.ellipse(cx,H*1.02,W*0.85,H*0.24,0,Math.PI,6.29); c.fill();
+  /* 星核爆發光環（開場） */
+  if(ending.t<2.4){
+    for(var i=0;i<3;i++){
+      var rp=(ending.t-i*0.45)/1.9;
+      if(rp>0&&rp<1){
+        c.save(); c.globalAlpha=(1-rp)*0.85;
+        c.strokeStyle=i%2?'#ff7ebc':'#ffd23f'; c.lineWidth=5-i;
+        c.beginPath(); c.arc(cx,H*0.4,rp*Math.min(W,H)*0.62,0,6.29); c.stroke();
+        c.restore();
+      }
+    }
+  }
+  endGlow(cx,H*0.52,Math.min(W,H)*0.5,'rgba(255,220,130,0.5)',0.35+0.4*p);
+  /* 姐弟歡呼 */
+  var hh=Math.min(H*0.42,W*0.46);
+  var b1=Math.abs(Math.sin(ending.anim*4.6))*H*0.035;
+  var b2=Math.abs(Math.sin(ending.anim*4.6+1.5))*H*0.035;
+  endShadow(W*0.4,gy,hh*0.34,0.4); endShadow(W*0.61,gy,hh*0.34,0.4);
+  endHero('sister',4,W*0.4,gy-b1,hh,false,1,Math.sin(ending.anim*4.6)*0.04);
+  endHero('brother',4,W*0.61,gy-b2,hh*0.96,false,1,Math.sin(ending.anim*4.6+1.5)*0.04);
+}
+/* ---- 第二幕：甜蜜村亮燈 ---- */
+function endScene1(p){
+  var c=endCtx,W=endW,H=endH,gy=H*0.86;
+  endSky([[0,'#241452'],[0.52,'#7a3a72'],[0.82,'#e87a7a'],[1,'#f6b46a']]);
+  endStars(0.55*(1-p*0.6),70);
+  endSun(W*0.12,H*0.62,Math.min(W,H)*0.06,0.75);
+  /* 遠山 */
+  c.fillStyle='rgba(46,26,84,0.85)';
+  c.beginPath(); c.moveTo(0,gy);
+  for(var i=0;i<=8;i++) c.lineTo(W*i/8,gy-H*(0.16+0.1*Math.abs(Math.sin(i*1.7))));
+  c.lineTo(W,gy); c.closePath(); c.fill();
+  /* 巧克力噴泉塔（中央後方） */
+  var tx=W*0.5, tTop=Math.max(H*0.3,gy-Math.min(H*0.52,W*0.98));
+  var towerW=Math.max(W*0.07,34);
+  var tg=c.createLinearGradient(tx-towerW/2,0,tx+towerW/2,0);
+  tg.addColorStop(0,'#4a2a18'); tg.addColorStop(0.5,'#8a5a2b'); tg.addColorStop(1,'#4a2a18');
+  c.fillStyle=tg;
+  endRR(tx-towerW/2,tTop,towerW,gy-tTop,10); c.fill();
+  c.fillStyle='#8a5a2b';
+  c.beginPath(); c.ellipse(tx,tTop,Math.max(W*0.075,46),H*0.028,0,0,6.29); c.fill();
+  c.fillStyle='#6e3f1d';
+  c.beginPath(); c.ellipse(tx,gy-2,Math.max(W*0.11,58),H*0.026,0,0,6.29); c.fill();
+  for(var side=-1;side<=1;side+=2){
+    for(var d=0;d<16;d++){
+      var s=((ending.anim*0.5+d/16)%1);
+      var dx=tx+side*s*Math.max(W*0.13,64), dy=tTop-H*0.02-Math.sin(s*Math.PI)*H*0.11+s*s*H*0.34;
+      c.fillStyle=d%3?'#7a4520':'#a0662c';
+      c.beginPath(); c.arc(dx,dy,3.4-s*1.4,0,6.29); c.fill();
+    }
+  }
+  /* 中層水盤＋兩段巧克力瀑布流進池子 */
+  var midY=tTop+(gy-tTop)*0.52;
+  c.fillStyle='#8a5a2b';
+  c.beginPath(); c.ellipse(tx,midY,Math.max(W*0.06,40),H*0.024,0,0,6.29); c.fill();
+  c.fillStyle='#c98a4b';
+  c.beginPath(); c.ellipse(tx,midY-3,Math.max(W*0.052,34),H*0.017,0,0,6.29); c.fill();
+  c.fillStyle='#d9a05b';
+  c.beginPath(); c.ellipse(tx,tTop-3,Math.max(W*0.066,40),H*0.02,0,0,6.29); c.fill();
+  c.save(); c.strokeStyle='rgba(122,69,32,0.92)'; c.lineWidth=8; c.lineCap='round';
+  [-1,1].forEach(function(sd){
+    c.beginPath();
+    c.moveTo(tx+sd*Math.max(W*0.07,42),tTop+4);
+    c.quadraticCurveTo(tx+sd*Math.max(W*0.085,50),tTop+(midY-tTop)*0.55,
+      tx+sd*Math.max(W*0.055,36),midY-4);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(tx+sd*Math.max(W*0.058,38),midY+4);
+    c.quadraticCurveTo(tx+sd*Math.max(W*0.09,52),midY+(gy-midY)*0.5,
+      tx+sd*Math.max(W*0.085,48),gy-6);
+    c.stroke();
+  });
+  c.restore();
+  endGlow(tx,tTop-H*0.06,W*0.16,'rgba(255,190,110,0.5)',clamp(p*2,0,1)*0.8);
+  /* 糖果屋一排，燈一盞一盞亮 */
+  var n=W>720?6:4;
+  var walls=['#ffe3ec','#e3f2ff','#fff3d6','#e6ffe9','#f3e5ff','#ffe9d6'];
+  var roofs=['#e63946','#35a7e8','#ff8c42','#2ec4a6','#b388ff','#ff5fa8'];
+  for(var hi=0;hi<n;hi++){
+    var hx=W*(hi+0.5)/n, hw=W/n*0.86;
+    var hh=Math.min(H*(0.3+0.07*endHash(hi*5+2)),hw*2.05);
+    if(Math.abs(hx-tx)<W*0.09) hh*=0.82; /* 中央讓噴泉塔露出來 */
+    var lit=clamp(p*(n+1.2)-hi,0,1);
+    endHouse(hx,gy,hw,hh,walls[hi%6],roofs[hi%6],lit,hi);
+  }
+  /* 燈串 */
+  for(var row=0;row<2;row++){
+    var y0=H*(0.3+row*0.13);
+    c.save(); c.strokeStyle='rgba(30,18,60,0.7)'; c.lineWidth=2.4;
+    c.beginPath(); c.moveTo(-10,y0);
+    c.quadraticCurveTo(W/2,y0+H*0.13,W+10,y0); c.stroke(); c.restore();
+    for(var bi=0;bi<=16;bi++){
+      var bt=bi/16;
+      var bx=lerp(-10,W+10,bt);
+      var by=(1-bt)*(1-bt)*y0+2*(1-bt)*bt*(y0+H*0.13)+bt*bt*y0;
+      var on=clamp(p*18-bi-row*4,0,1);
+      if(on>0) endGlow(bx,by+9,26,'rgba(255,214,110,0.55)',on);
+      c.fillStyle=on>0?END_COLORS[(bi+row*3)%END_COLORS.length]:'#4a3a72';
+      c.beginPath(); c.arc(bx,by+9,5.2,0,6.29); c.fill();
+    }
+  }
+  /* 街道 */
+  c.fillStyle='#3a2456'; c.fillRect(0,gy,W,H-gy);
+  c.fillStyle='rgba(255,214,150,0.16)';
+  for(var si=0;si<12;si++){
+    c.beginPath();
+    c.ellipse(W*(si+0.5)/12,gy+(H-gy)*0.42,W*0.032,(H-gy)*0.1,0,0,6.29); c.fill();
+  }
+  /* 村民歡呼 */
+  var vn=W>720?7:5;
+  for(var vi=0;vi<vn;vi++){
+    var vx=W*(vi+0.5)/vn+(vi%2?14:-14);
+    endPerson(vx,H*0.995,Math.min(H*0.17,W*0.23),'rgba(24,12,52,0.92)',vi*1.37,1);
+  }
+  /* 姐弟跑過街道 */
+  var run=clamp((p-0.05)/0.88,0,1);
+  var ease=run<0.5?2*run*run:1-Math.pow(-2*run+2,2)/2;
+  var sx=lerp(-W*0.06,W*1.04,ease);
+  var hh2=Math.min(H*0.34,W*0.38);
+  var rf=[1,2,3,2][Math.floor(ending.anim*8)%4];
+  endShadow(sx,gy+H*0.045,hh2*0.36,0.42);
+  endShadow(sx-W*0.14,gy+H*0.045,hh2*0.34,0.42);
+  endHero('brother',rf,sx-W*0.14,gy+H*0.045-Math.abs(Math.sin(ending.anim*8+1))*H*0.012,hh2*0.95,false,1,0);
+  endHero('sister',rf,sx,gy+H*0.045-Math.abs(Math.sin(ending.anim*8))*H*0.012,hh2,false,1,0);
+}
+/* ---- 第三幕：飛越宮古島 ---- */
+function endScene2(p){
+  var c=endCtx,W=endW,H=endH;
+  endSky([[0,'#4a3a8a'],[0.45,'#e87a9a'],[0.75,'#f6b46a'],[1,'#ffe3a8']]);
+  endSky([[0,'#35a7e8'],[0.5,'#7fd4f7'],[0.8,'#c9f2ff'],[1,'#fff3d6']],p*0.85);
+  endSun(W*0.8,lerp(H*0.58,H*0.3,p),Math.min(W,H)*0.08,0.95);
+  /* 雲（視差捲動） */
+  for(var ci=0;ci<7;ci++){
+    var cw=W+360;
+    var cx=((endHash(ci*9+1)*cw-ending.anim*(16+ci*5))%cw+cw)%cw-180;
+    endCloud(cx,H*(0.1+0.3*endHash(ci*9+2)),Math.min(W,H)*(0.05+0.045*endHash(ci*9+3)),
+      0.75,'#ffffff');
+  }
+  /* 海 */
+  var seaY=H*0.66;
+  var g=c.createLinearGradient(0,seaY,0,H);
+  g.addColorStop(0,'#2ec4c6'); g.addColorStop(0.4,'#1595c9'); g.addColorStop(1,'#0b5f9e');
+  c.fillStyle=g; c.fillRect(0,seaY,W,H-seaY);
+  /* 陽光海面反光＋浪花 */
+  c.save();
+  for(var wi=0;wi<46;wi++){
+    var wx=endHash(wi*11+1)*W+Math.sin(ending.anim*1.6+wi)*14;
+    var wy=seaY+8+endHash(wi*11+2)*(H-seaY-18);
+    var nearSun=1-clamp(Math.abs(wx-W*0.8)/(W*0.34),0,1);
+    c.globalAlpha=0.22+0.55*nearSun*(0.6+0.4*Math.sin(ending.anim*3+wi*2.1));
+    c.strokeStyle=nearSun>0.45?'#ffe9a8':'#dff6ff';
+    c.lineWidth=2.6; c.lineCap='round';
+    var wl=14+endHash(wi*11+3)*30;
+    c.beginPath(); c.moveTo(wx-wl/2,wy); c.lineTo(wx+wl/2,wy); c.stroke();
+  }
+  c.restore();
+  /* 島嶼剪影（慢速視差） */
+  for(var ii=0;ii<3;ii++){
+    var iw=W*0.55, period=W+iw;
+    var ix=((ii*period/3+endHash(ii*13)*W*0.3-ending.anim*22)%period+period)%period-iw*0.6;
+    c.fillStyle='rgba(20,90,90,0.82)';
+    c.beginPath();
+    c.ellipse(ix+iw/2,seaY+6,iw/2,H*(0.05+0.035*ii),0,Math.PI,6.29); c.fill();
+    /* 島上棕櫚 */
+    c.strokeStyle='rgba(16,70,66,0.9)'; c.lineWidth=4; c.lineCap='round';
+    var px=ix+iw*(0.34+0.2*ii), py=seaY-H*(0.045+0.03*ii);
+    c.beginPath(); c.moveTo(px,py); c.quadraticCurveTo(px+8,py-H*0.07,px+18,py-H*0.1); c.stroke();
+    for(var lf=0;lf<5;lf++){
+      var la=-0.4-lf*0.5;
+      c.beginPath(); c.moveTo(px+18,py-H*0.1);
+      c.quadraticCurveTo(px+18+Math.cos(la)*34,py-H*0.1+Math.sin(la)*26-8,
+        px+18+Math.cos(la)*52,py-H*0.1+Math.sin(la)*34+12);
+      c.stroke();
+    }
+  }
+  /* 海鳥 */
+  c.save(); c.strokeStyle='rgba(30,50,90,0.75)'; c.lineWidth=2.6; c.lineCap='round';
+  for(var bi2=0;bi2<5;bi2++){
+    var bw=W+160;
+    var bx2=((endHash(bi2*17+1)*bw-ending.anim*44)%bw+bw)%bw-80;
+    var by2=H*(0.16+0.2*endHash(bi2*17+2))+Math.sin(ending.anim*2.4+bi2)*7;
+    var flap=Math.sin(ending.anim*7+bi2*1.8)*6;
+    c.beginPath();
+    c.moveTo(bx2-13,by2-flap); c.quadraticCurveTo(bx2-4,by2+3,bx2,by2);
+    c.quadraticCurveTo(bx2+4,by2+3,bx2+13,by2-flap);
+    c.stroke();
+  }
+  c.restore();
+  /* 姐姐光翼飛行 */
+  var hh=Math.min(H*0.44,W*0.5);
+  var sx=W*0.38, sy=H*0.44+Math.sin(ending.anim*2)*H*0.02;
+  endGlow(sx,sy-hh*0.45,hh*0.95,'rgba(255,170,220,0.55)',0.85);
+  /* 光翼：三層羽毛扇，拍動 */
+  c.save();
+  c.translate(sx-hh*0.02,sy-hh*0.74);
+  var flapA=Math.sin(ending.anim*5.4)*0.2;
+  for(var layer=0;layer<3;layer++){
+    c.save(); c.rotate(-0.62-flapA-layer*0.26);
+    var wl2=hh*(1.28-layer*0.2);
+    var wg=c.createLinearGradient(0,0,-wl2,0);
+    wg.addColorStop(0,'rgba(255,255,255,0.95)');
+    wg.addColorStop(0.55,'rgba(255,160,220,0.92)');
+    wg.addColorStop(1,'rgba(255,95,168,0.25)');
+    c.fillStyle=wg;
+    c.beginPath();
+    c.moveTo(0,0);
+    c.quadraticCurveTo(-wl2*0.55,-wl2*0.34,-wl2,-wl2*0.12);
+    c.quadraticCurveTo(-wl2*0.6,wl2*0.16,0,wl2*0.14);
+    c.closePath(); c.fill();
+    c.restore();
+  }
+  c.restore();
+  endHero('sister',5,sx,sy,hh,false,1,Math.sin(ending.anim*2)*0.03);
+  /* 弟弟大泡泡 */
+  var bx3=W*0.65, by3=H*0.5+Math.sin(ending.anim*2+1.3)*H*0.026;
+  var br=hh*0.47;
+  endGlow(bx3,by3,br*1.5,'rgba(140,220,255,0.5)',0.8);
+  endHero('brother',4,bx3,by3+br*0.66,hh*0.72,false,1,Math.sin(ending.anim*3)*0.05);
+  endBubbleDraw(bx3,by3,br,0.95);
+  /* 小泡泡跟隨 */
+  for(var sbi=0;sbi<6;sbi++){
+    var sbx=bx3-br*1.15-sbi*br*0.34-Math.sin(ending.anim*2.6+sbi)*8;
+    var sby=by3+br*0.4+Math.sin(ending.anim*3.1+sbi*1.4)*br*0.24;
+    endBubbleDraw(sbx,sby,br*(0.16-sbi*0.016),0.75-sbi*0.09);
+  }
+}
+
+/* ---- 第四幕：回家的路 ---- */
+function endScene3(p){
+  var c=endCtx,W=endW,H=endH,gy=H*0.88;
+  endSky([[0,'#141038'],[0.55,'#3a2a6e'],[0.85,'#8a4a72'],[1,'#e89a6a']]);
+  endStars(0.85,100);
+  /* 月亮 */
+  c.save();
+  c.fillStyle='#fff3c4'; c.beginPath(); c.arc(W*0.1,H*0.16,Math.min(W,H)*0.045,0,6.29); c.fill();
+  c.fillStyle='#1c1446'; c.beginPath(); c.arc(W*0.1+Math.min(W,H)*0.026,H*0.145,Math.min(W,H)*0.04,0,6.29); c.fill();
+  c.restore();
+  /* 遠處鄰居家剪影 */
+  for(var ni=0;ni<4;ni++){
+    var nx=W*(0.06+ni*0.13), nw=W*0.1, nh=Math.min(H*(0.2+0.05*endHash(ni*7)),W*0.34);
+    c.fillStyle='rgba(26,16,58,0.9)';
+    c.fillRect(nx-nw/2,gy-nh,nw,nh);
+    c.beginPath(); c.moveTo(nx-nw*0.62,gy-nh); c.lineTo(nx,gy-nh-H*0.07);
+    c.lineTo(nx+nw*0.62,gy-nh); c.closePath(); c.fill();
+    c.fillStyle='rgba(255,205,110,0.9)';
+    c.fillRect(nx-nw*0.14,gy-nh*0.66,nw*0.28,nh*0.24);
+  }
+  /* 地面＋回家小路 */
+  c.fillStyle='#241848'; c.fillRect(0,gy,W,H-gy);
+  var houseCx=W*0.74, houseW=Math.min(W*0.5,H*0.62), houseH=Math.min(H*0.56,houseW*1.6);
+  var doorX=houseCx, doorW=houseW*0.25, doorH=houseH*0.54;
+  var open=clamp((p-0.44)/0.3,0,1); open=open*open*(3-2*open);
+  c.save();
+  c.fillStyle='rgba(255,220,160,'+(0.14+0.3*open)+')';
+  c.beginPath();
+  c.moveTo(doorX-doorW*0.4,gy); c.lineTo(doorX+doorW*0.4,gy);
+  c.lineTo(W*0.34,H); c.lineTo(W*0.02,H); c.closePath(); c.fill();
+  c.restore();
+  /* 路燈 */
+  endLamp(W*0.16,gy,Math.min(H*0.34,W*0.36),clamp(p*3,0,1));
+  endLamp(W*0.42,gy,Math.min(H*0.3,W*0.32),clamp(p*3-0.6,0,1));
+  /* 家：溫暖小屋 */
+  c.save();
+  endGlow(houseCx,gy-houseH*0.5,houseW*0.85,'rgba(255,200,110,0.5)',0.5+0.5*open);
+  /* 煙囪＋愛心煙 */
+  c.fillStyle='#8a4a3a';
+  c.fillRect(houseCx+houseW*0.26,gy-houseH-H*0.13,houseW*0.11,H*0.15);
+  for(var smi=0;smi<4;smi++){
+    var smp=((ending.anim*0.24+smi/4)%1);
+    var smx=houseCx+houseW*0.315+Math.sin(ending.anim*1.8+smi*2)*10+smp*26;
+    var smy=gy-houseH-H*0.15-smp*H*0.17;
+    if(smi%2) endHeartDraw(smx,smy,7+smp*9,'rgba(255,180,210,0.8)',(1-smp)*0.75);
+    else{
+      c.globalAlpha=(1-smp)*0.5; c.fillStyle='#e8e2ff';
+      c.beginPath(); c.arc(smx,smy,8+smp*16,0,6.29); c.fill(); c.globalAlpha=1;
+    }
+  }
+  /* 屋身 */
+  c.fillStyle='#ffedd0';
+  endRR(houseCx-houseW/2,gy-houseH,houseW,houseH,16); c.fill();
+  c.fillStyle='#c94f4f';
+  c.beginPath();
+  c.moveTo(houseCx-houseW*0.6,gy-houseH+6);
+  c.quadraticCurveTo(houseCx,gy-houseH-houseH*0.46,houseCx+houseW*0.6,gy-houseH+6);
+  c.quadraticCurveTo(houseCx,gy-houseH+houseH*0.12,houseCx-houseW*0.6,gy-houseH+6);
+  c.fill();
+  c.fillStyle='rgba(255,255,255,0.9)';
+  c.beginPath(); c.arc(houseCx,gy-houseH-houseH*0.3,Math.max(5,houseW*0.035),0,6.29); c.fill();
+  /* 窗戶暖光＋窗簾 */
+  [[-0.3,0.66],[0.3,0.66]].forEach(function(wn){
+    var wx=houseCx+wn[0]*houseW, wy=gy-houseH*wn[1];
+    endGlow(wx,wy,houseW*0.2,'rgba(255,205,90,0.55)',0.55);
+    c.fillStyle='#ffd98a';
+    endRR(wx-houseW*0.1,wy-houseH*0.13,houseW*0.2,houseH*0.26,8); c.fill();
+    c.fillStyle='#ff8fa8';
+    c.beginPath();
+    c.moveTo(wx-houseW*0.1,wy-houseH*0.13); c.lineTo(wx-houseW*0.02,wy-houseH*0.13);
+    c.lineTo(wx-houseW*0.06,wy+houseH*0.13); c.lineTo(wx-houseW*0.1,wy+houseH*0.13);
+    c.closePath(); c.fill();
+    c.beginPath();
+    c.moveTo(wx+houseW*0.1,wy-houseH*0.13); c.lineTo(wx+houseW*0.02,wy-houseH*0.13);
+    c.lineTo(wx+houseW*0.06,wy+houseH*0.13); c.lineTo(wx+houseW*0.1,wy+houseH*0.13);
+    c.closePath(); c.fill();
+    c.strokeStyle='#8a5a2b'; c.lineWidth=3;
+    endRR(wx-houseW*0.1,wy-houseH*0.13,houseW*0.2,houseH*0.26,8); c.stroke();
+  });
+  /* 門：打開，暖光灑出，爸媽剪影揮手 */
+  var doorTop=gy-doorH;
+  var dg=c.createLinearGradient(0,doorTop,0,gy);
+  dg.addColorStop(0,'#fff3c4'); dg.addColorStop(1,'#ffb46a');
+  c.fillStyle=open>0.02?dg:'#6e3f1d';
+  endRR(doorX-doorW/2,doorTop,doorW,doorH,doorW*0.4); c.fill();
+  if(open>0.25){
+    /* 爸爸（高）＋媽媽（髮髻）剪影 */
+    var pa=clamp((open-0.25)/0.5,0,1);
+    endPerson(doorX-doorW*0.2,gy,doorH*0.88,'rgba(90,44,30,0.95)',0.7,pa);
+    endPerson(doorX+doorW*0.22,gy,doorH*0.8,'rgba(110,40,60,0.95)',2.4,pa);
+    c.save(); c.globalAlpha=pa; c.fillStyle='rgba(110,40,60,0.95)';
+    c.beginPath(); c.arc(doorX+doorW*0.22,gy-doorH*0.8*0.86-doorH*0.1,doorH*0.07,0,6.29); c.fill();
+    c.restore();
+  }
+  /* 門板（向左開） */
+  var panelW=doorW*(1-open*0.88);
+  if(panelW>3){
+    c.fillStyle='#9e5a28';
+    endRR(doorX-doorW/2,doorTop,panelW,doorH,doorW*0.3); c.fill();
+    c.fillStyle='#ffd23f';
+    c.beginPath(); c.arc(doorX-doorW/2+panelW-9,gy-doorH*0.48,4.4,0,6.29); c.fill();
+  }
+  c.strokeStyle='#7a4a21'; c.lineWidth=4;
+  endRR(doorX-doorW/2,doorTop,doorW,doorH,doorW*0.4); c.stroke();
+  /* 門口小燈＋「家」牌 */
+  endGlow(doorX,doorTop-H*0.035,houseW*0.2,'rgba(255,220,130,0.65)',1);
+  c.fillStyle='#ffe9a8';
+  c.beginPath(); c.arc(doorX,doorTop-H*0.035,7,0,6.29); c.fill();
+  /* 柵欄＋花叢 */
+  c.fillStyle='#5a3a6e';
+  for(var fi=0;fi<7;fi++){
+    var fx=houseCx-houseW*0.72+fi*houseW*0.09;
+    if(fx>doorX-doorW) continue;
+    endRR(fx,gy-H*0.09,7,H*0.09,3); c.fill();
+  }
+  for(var bi=0;bi<9;bi++){
+    var bx=houseCx-houseW*0.52+bi*houseW*0.13;
+    if(Math.abs(bx-doorX)<doorW*0.75) continue;
+    c.fillStyle='#2e7d5b';
+    c.beginPath(); c.arc(bx,gy-8,13+endHash(bi*3)*7,0,6.29); c.fill();
+    c.fillStyle=END_COLORS[bi%END_COLORS.length];
+    c.beginPath(); c.arc(bx+6,gy-16,4.4,0,6.29); c.fill();
+  }
+  c.restore();
+  /* 螢火蟲 */
+  c.save();
+  for(var ffi=0;ffi<22;ffi++){
+    var ffx=(endHash(ffi*19+1)*W+Math.sin(ending.anim*0.9+ffi*2.2)*26+W)%W;
+    var ffy=gy-H*0.06-endHash(ffi*19+2)*H*0.3+Math.cos(ending.anim*1.3+ffi)*12;
+    c.globalAlpha=0.35+0.6*Math.abs(Math.sin(ending.anim*2.2+ffi*1.7));
+    c.fillStyle='#ffe98a'; c.shadowColor='#ffd23f'; c.shadowBlur=9;
+    c.beginPath(); c.arc(ffx,ffy,2.6,0,6.29); c.fill();
+  }
+  c.restore();
+  /* 姐弟跑回家→門口歡呼 */
+  var hh=Math.min(H*0.38,W*0.42);
+  var arrive=clamp(p/0.78,0,1);
+  var ease2=1-Math.pow(1-arrive,2.2);
+  var sx=lerp(W*0.04,doorX-doorW*1.55,ease2);
+  var arrived=p>0.8;
+  var rf=[1,2,3,2][Math.floor(ending.anim*8.4)%4];
+  var b1=arrived?Math.abs(Math.sin(ending.anim*4.8))*H*0.032
+    :Math.abs(Math.sin(ending.anim*8.4))*H*0.012;
+  var b2=arrived?Math.abs(Math.sin(ending.anim*4.8+1.5))*H*0.032
+    :Math.abs(Math.sin(ending.anim*8.4+1))*H*0.012;
+  endShadow(sx,gy,hh*0.35,0.45);
+  endShadow(sx-hh*0.62,gy,hh*0.33,0.45);
+  endHero('brother',arrived?4:rf,sx-hh*0.62,gy-b2,hh*0.95,false,1,0);
+  endHero('sister',arrived?4:rf,sx,gy-b1,hh,false,1,0);
+}
+/* ---- 第五幕：乾杯 ---- */
+function endScene4(p){
+  var c=endCtx,W=endW,H=endH;
+  endSky([[0,'#5a2c4e'],[0.6,'#8a4460'],[1,'#c97a5a']]);
+  /* 牆面花紋 */
+  c.save(); c.globalAlpha=0.14; c.fillStyle='#ffe9c9';
+  for(var wi=0;wi<26;wi++){
+    var wx=(wi%9)*W/8.4+((wi/9|0)%2)*W*0.05, wy=H*0.08+((wi/9)|0)*H*0.26;
+    c.beginPath(); c.arc(wx,wy,7,0,6.29); c.fill();
+  }
+  c.restore();
+  /* 拱形窗：窗外夜空煙火 */
+  var winCx=W*0.5, winCy=H*0.36, winR=Math.min(W*0.3,H*0.34);
+  c.save();
+  c.beginPath();
+  c.moveTo(winCx-winR,H*0.72); c.lineTo(winCx-winR,winCy);
+  c.arc(winCx,winCy,winR,Math.PI,0);
+  c.lineTo(winCx+winR,H*0.72); c.closePath(); c.clip();
+  var ng=c.createLinearGradient(0,winCy-winR,0,H*0.72);
+  ng.addColorStop(0,'#141038'); ng.addColorStop(1,'#4a2a72');
+  c.fillStyle=ng; c.fillRect(winCx-winR,winCy-winR,winR*2,H*0.72-winCy+winR);
+  endStars(0.9,46);
+  c.fillStyle='#fff3c4';
+  c.beginPath(); c.arc(winCx+winR*0.55,winCy-winR*0.42,winR*0.13,0,6.29); c.fill();
+  /* 村莊剪影 */
+  c.fillStyle='rgba(20,12,48,0.95)';
+  for(var hi=0;hi<5;hi++){
+    var hx=winCx-winR+winR*2*(hi+0.5)/5, hw2=winR*0.34, hh2=winR*(0.34+0.14*endHash(hi*7));
+    c.fillRect(hx-hw2/2,H*0.72-hh2,hw2,hh2);
+    c.beginPath(); c.moveTo(hx-hw2*0.62,H*0.72-hh2); c.lineTo(hx,H*0.72-hh2-winR*0.2);
+    c.lineTo(hx+hw2*0.62,H*0.72-hh2); c.closePath(); c.fill();
+    c.fillStyle='#ffd98a';
+    c.fillRect(hx-5,H*0.72-hh2*0.62,10,12);
+    c.fillStyle='rgba(20,12,48,0.95)';
+  }
+  c.restore();
+  c.strokeStyle='#8a5a2b'; c.lineWidth=9;
+  c.beginPath();
+  c.moveTo(winCx-winR,H*0.72); c.lineTo(winCx-winR,winCy);
+  c.arc(winCx,winCy,winR,Math.PI,0);
+  c.lineTo(winCx+winR,H*0.72); c.stroke();
+  c.lineWidth=5;
+  c.beginPath(); c.moveTo(winCx,winCy-winR); c.lineTo(winCx,H*0.72);
+  c.moveTo(winCx-winR,H*0.52); c.lineTo(winCx+winR,H*0.52); c.stroke();
+  /* 三角旗＋燈串 */
+  for(var row=0;row<2;row++){
+    var y0=H*(0.06+row*0.09);
+    c.save(); c.strokeStyle='rgba(60,30,40,0.8)'; c.lineWidth=2.6;
+    c.beginPath(); c.moveTo(-8,y0);
+    c.quadraticCurveTo(W/2,y0+H*0.11,W+8,y0); c.stroke(); c.restore();
+    for(var fi=0;fi<13;fi++){
+      var ft=(fi+0.5)/13;
+      var fx=lerp(-8,W+8,ft);
+      var fy=(1-ft)*(1-ft)*y0+2*(1-ft)*ft*(y0+H*0.11)+ft*ft*y0;
+      if(row===0){
+        c.fillStyle=END_COLORS[fi%END_COLORS.length];
+        c.beginPath(); c.moveTo(fx-13,fy); c.lineTo(fx+13,fy);
+        c.lineTo(fx,fy+H*0.055); c.closePath(); c.fill();
+      }else{
+        endGlow(fx,fy+8,24,'rgba(255,214,110,0.55)',0.9);
+        c.fillStyle=END_COLORS[(fi+2)%END_COLORS.length];
+        c.beginPath(); c.arc(fx,fy+8,5,0,6.29); c.fill();
+      }
+    }
+  }
+  /* 地板 */
+  c.fillStyle='#7a4a30'; c.fillRect(0,H*0.86,W,H*0.14);
+  c.fillStyle='rgba(255,220,170,0.18)'; c.fillRect(0,H*0.86,W,5);
+  /* 餐桌＋蛋糕 */
+  var tableY=H*0.84;
+  c.fillStyle='#9e5a28';
+  c.fillRect(W*0.36,tableY,W*0.045,H*0.13);
+  c.fillRect(W*0.595,tableY,W*0.045,H*0.13);
+  c.fillStyle='#fff6e8';
+  c.beginPath(); c.ellipse(W*0.5,tableY,W*0.24,H*0.038,0,0,6.29); c.fill();
+  c.strokeStyle='#e8b4c8'; c.lineWidth=3;
+  c.beginPath(); c.ellipse(W*0.5,tableY,W*0.24,H*0.038,0,0,6.29); c.stroke();
+  /* 蛋糕 */
+  var cakeW=Math.min(W*0.17,H*0.24), cakeX=W*0.5, cakeY=tableY-H*0.012;
+  c.fillStyle='#fff0f6'; endRR(cakeX-cakeW/2,cakeY-cakeW*0.34,cakeW,cakeW*0.34,8); c.fill();
+  c.fillStyle='#ffb3d9'; endRR(cakeX-cakeW*0.4,cakeY-cakeW*0.58,cakeW*0.8,cakeW*0.26,8); c.fill();
+  c.fillStyle='#ff5fa8';
+  for(var ci=0;ci<5;ci++){
+    c.beginPath();
+    c.arc(cakeX-cakeW*0.32+ci*cakeW*0.16,cakeY-cakeW*0.6,cakeW*0.055,0,6.29); c.fill();
+  }
+  c.strokeStyle='#ffd23f'; c.lineWidth=3.4; c.lineCap='round';
+  [-0.16,0,0.16].forEach(function(off,i){
+    var cx2=cakeX+off*cakeW;
+    c.beginPath(); c.moveTo(cx2,cakeY-cakeW*0.6); c.lineTo(cx2,cakeY-cakeW*0.78); c.stroke();
+    endGlow(cx2,cakeY-cakeW*0.84,cakeW*0.16,'rgba(255,200,80,0.7)',
+      0.75+0.25*Math.sin(ending.anim*9+i*2));
+    c.fillStyle='#ffca3a';
+    c.beginPath();
+    c.ellipse(cx2,cakeY-cakeW*0.84,cakeW*0.035,cakeW*0.06,0,0,6.29); c.fill();
+  });
+  /* 姐弟兩側歡呼 */
+  var hh=Math.min(H*0.46,W*0.44);
+  var gy=H*0.97;
+  var b1=Math.abs(Math.sin(ending.anim*4.4))*H*0.026;
+  var b2=Math.abs(Math.sin(ending.anim*4.4+1.5))*H*0.026;
+  endShadow(W*0.23,gy,hh*0.35,0.4); endShadow(W*0.77,gy,hh*0.35,0.4);
+  endHero('sister',8,W*0.23,gy-b1,hh,false,1,Math.sin(ending.anim*4.4)*0.035);
+  endHero('brother',4,W*0.77,gy-b2,hh*0.96,true,1,Math.sin(ending.anim*4.4+1.5)*0.035);
+  /* 中央碰杯：兩瓶汽水來回靠近，碰到時星光爆開 */
+  var ph=(ending.t%2.4)/2.4;
+  var approach=Math.sin(ph*Math.PI);
+  var bottleH=Math.min(H*0.34,W*0.3);
+  var gapX=lerp(W*0.115,W*0.045,approach);
+  var by=H*0.44-Math.sin(ending.anim*2.2)*H*0.008;
+  endGlow(W*0.5,by,bottleH*0.95,'rgba(255,230,160,0.55)',0.35+0.55*approach);
+  endBottle(W*0.5-gapX,by,bottleH,0.52,'#ff5fa8');
+  endBottle(W*0.5+gapX,by,bottleH,-0.52,'#35a7e8');
+  if(approach>0.86){
+    var sa=(approach-0.86)/0.14;
+    c.save(); c.globalAlpha=sa; c.strokeStyle='#fff3b0'; c.lineWidth=4; c.lineCap='round';
+    for(var ri=0;ri<8;ri++){
+      var ra=ri/8*Math.PI*2+ending.anim*1.4;
+      var r1=bottleH*0.16, r2=bottleH*(0.3+0.14*sa);
+      c.beginPath();
+      c.moveTo(W*0.5+Math.cos(ra)*r1,by-bottleH*0.34+Math.sin(ra)*r1);
+      c.lineTo(W*0.5+Math.cos(ra)*r2,by-bottleH*0.34+Math.sin(ra)*r2);
+      c.stroke();
+    }
+    c.restore();
+    endText('乾杯！',W*0.5,by-bottleH*0.78,Math.min(44,H*0.062),'#ffe98a',sa);
+  }
+  /* 暖色暗角 */
+  var vg=c.createRadialGradient(W/2,H*0.46,Math.min(W,H)*0.36,W/2,H*0.5,Math.max(W,H)*0.78);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(40,10,26,0.42)');
+  c.fillStyle=vg; c.fillRect(0,0,W,H);
+}
+/* ---- 第六幕：全破字幕 ---- */
+function endScene5(p){
+  var c=endCtx,W=endW,H=endH,gy=H*0.9;
+  endSky([[0,'#0d0830'],[0.55,'#2a1c5e'],[0.85,'#6e3358'],[1,'#a85a6a']]);
+  endStars(0.95,130);
+  endSun(W*0.86,H*0.18,Math.min(W,H)*0.042,0.9); /* 小月亮光暈 */
+  c.fillStyle='#fff3c4';
+  c.beginPath(); c.arc(W*0.86,H*0.18,Math.min(W,H)*0.038,0,6.29); c.fill();
+  /* 甜蜜村夜景剪影 */
+  var n=W>720?7:5;
+  for(var hi=0;hi<n;hi++){
+    var hx=W*(hi+0.5)/n, hw=W/n*0.84, hh=Math.min(H*(0.17+0.06*endHash(hi*5+2)),hw*1.85);
+    c.fillStyle='rgba(22,13,52,0.96)';
+    c.fillRect(hx-hw/2,gy-hh,hw,hh);
+    c.beginPath();
+    c.moveTo(hx-hw*0.6,gy-hh); c.quadraticCurveTo(hx,gy-hh-hh*0.55,hx+hw*0.6,gy-hh);
+    c.closePath(); c.fill();
+    for(var wn=0;wn<4;wn++){
+      var wx=hx+(wn%2?hw*0.22:-hw*0.22), wy=gy-hh*(wn<2?0.62:0.3);
+      endGlow(wx,wy,hw*0.22,'rgba(255,205,90,0.5)',0.75);
+      c.fillStyle='#ffd98a';
+      c.fillRect(wx-6,wy-8,12,16);
+    }
+  }
+  c.fillStyle='#170e3a'; c.fillRect(0,gy,W,H-gy);
+  endLamp(W*0.08,gy,Math.min(H*0.2,W*0.24),1); endLamp(W*0.92,gy,Math.min(H*0.2,W*0.24),1);
+  /* 標題 */
+  var titleIn=clamp(ending.t/1.1,0,1);
+  var tScale=0.82+0.18*(1-Math.pow(1-titleIn,3));
+  c.save();
+  c.translate(W/2,H*0.2); c.scale(tScale,tScale);
+  endText('宮古島汽水英雄大冒險',0,0,Math.min(56,W*0.082,H*0.085),'#ffd23f',titleIn);
+  c.restore();
+  endText('🍬 甜蜜村大冒險・全破！ 🫧',W/2,H*0.2+Math.min(56,W*0.082)*0.95,
+    Math.min(30,W*0.046,H*0.046),'#ffb3d9',clamp((ending.t-0.5)/1,0,1));
+  /* 捲動字幕：十關回顧＋成績 */
+  var lines=['— 冒險回顧 —'];
+  FUSED_LEVELS.forEach(function(f){ lines.push(f.title); });
+  lines.push('');
+  lines.push('⭐ 姐弟等級 Lv.'+heroLevel()+(heroLevel()>=MAX_HERO_LEVEL?' MAX':''));
+  lines.push('⭐ 總星級 '+totalStars()+' / 30　🗺️ 探索完成度 '+totalCompletion()+'%');
+  lines.push('👑 精選武器 '+weaponCount()+' / 10 組');
+  lines.push('');
+  lines.push('謝謝你陪姐弟一起冒險');
+  lines.push('小孩回家了。晚安 🌙');
+  var lineH=Math.min(40,H*0.055);
+  var scrollY=H*0.64-Math.max(0,ending.t-1.4)*H*0.058;
+  var fontS=Math.min(25,W*0.04,H*0.04);
+  lines.forEach(function(line,i){
+    var y=scrollY+i*lineH;
+    if(y<H*0.3||y>H*0.94) return;
+    var fade=clamp((y-H*0.3)/(H*0.09),0,1)*clamp((H*0.94-y)/(H*0.07),0,1)*(1-clamp((ending.t-7.4)/1.2,0,1)*0.78);
+    var isHead=i===0||i>=lines.length-2;
+    endText(line,W/2,y,isHead?fontS*1.14:fontS,isHead?'#ffe98a':'#f2e8d8',fade*0.96);
+  });
+  /* THE END＋姐弟謝幕 */
+  var endIn=clamp((ending.t-7.4)/1.2,0,1);
+  if(endIn>0){
+    var es=0.7+0.3*(1-Math.pow(1-endIn,3));
+    c.save();
+    c.translate(W/2,H*0.47); c.scale(es,es);
+    endGlow(0,0,Math.min(W,H)*0.42,'rgba(255,220,130,0.55)',endIn*0.9);
+    endText('THE END',0,0,Math.min(88,W*0.14,H*0.13),'#ffffff',endIn);
+    endText('— 小孩回家了 —',0,Math.min(88,W*0.14)*0.78,
+      Math.min(30,W*0.048,H*0.048),'#ffe98a',endIn);
+    c.restore();
+    var hh=Math.min(H*0.3,W*0.3);
+    var b1=Math.abs(Math.sin(ending.anim*4.6))*H*0.028;
+    var b2=Math.abs(Math.sin(ending.anim*4.6+1.5))*H*0.028;
+    endShadow(W*0.16,gy,hh*0.34,0.45); endShadow(W*0.84,gy,hh*0.34,0.45);
+    endHero('sister',4,W*0.16,gy-b1,hh,false,endIn,0);
+    endHero('brother',4,W*0.84,gy-b2,hh*0.96,true,endIn,0);
+  }
+}
+function endingDrawScene(scene,p){
+  if(scene===0) endScene0(p);
+  else if(scene===1) endScene1(p);
+  else if(scene===2) endScene2(p);
+  else if(scene===3) endScene3(p);
+  else if(scene===4) endScene4(p);
+  else endScene5(p);
+}
+function endingDraw(){
+  if(!endCtx) endingResize();
+  var c=endCtx;
+  c.clearRect(0,0,endW,endH);
+  var dur=ENDING_SCENES[ending.scene].dur;
+  endingDrawScene(ending.scene,clamp(ending.t/dur,0,1));
+  endParticlesDraw();
+  /* 幕間交叉淡化（上一幕停在最後一格淡出） */
+  if(ending.fadeT<0.65){
+    var fa=1-ending.fadeT/0.65;
+    c.save(); c.globalAlpha=fa;
+    if(ending.prev<0){ c.fillStyle='#000'; c.fillRect(0,0,endW,endH); }
+    else endingDrawScene(ending.prev,1);
+    c.restore();
+  }
+  /* 電影暗角 */
+  var vg=c.createRadialGradient(endW/2,endH*0.46,Math.min(endW,endH)*0.42,
+    endW/2,endH*0.5,Math.max(endW,endH)*0.8);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(4,2,16,0.36)');
+  c.fillStyle=vg; c.fillRect(0,0,endW,endH);
+}
+/* ---- 結局操作：點畫面下一幕、暫停、跳過、鍵盤 ---- */
+$('endingCanvas').addEventListener('click',function(){ initAudio(); endingNext(); });
+$('endingNextBtn').addEventListener('click',function(){ initAudio(); endingNext(); });
+$('endingSkipBtn').addEventListener('click',function(){ initAudio(); finishEnding(); });
+$('endingPauseBtn').addEventListener('click',function(){
+  initAudio();
+  ending.paused=!ending.paused;
+  $('endingPauseBtn').textContent=ending.paused?'▶ 繼續':'⏸️ 暫停';
+  ending.last=performance.now();
+});
+$('endingReplayBtn').addEventListener('click',function(){ playEnding(ending.returnTo); });
+$('endingSettleBtn').addEventListener('click',function(){ finishEnding(); });
+$('endingMenuBtn').addEventListener('click',function(){ stopEnding(); goMenu(); });
+$('endingBtn').addEventListener('click',function(){ playEnding('menu'); });
+$('winEndingBtn').addEventListener('click',function(){ playEnding('win'); });
+window.addEventListener('resize',function(){ if(ending.on) endingResize(); });
+window.addEventListener('keydown',function(e){
+  if(!ending.on) return;
+  if(e.key==='Escape'){ e.preventDefault(); finishEnding(); }
+  else if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){
+    e.preventDefault(); if(!e.repeat) endingNext();
+  }
+  else if(e.key==='p'||e.key==='P'){
+    ending.paused=!ending.paused;
+    $('endingPauseBtn').textContent=ending.paused?'▶ 繼續':'⏸️ 暫停';
+    ending.last=performance.now();
+  }
+},true);
 
 /* ================= 主迴圈（跟螢幕刷新率同步，動作平滑不卡） =================
    每幀用實際 dt 推進（90/120Hz 螢幕每幀都更新，不再固定 60 步造成一卡一卡）；
@@ -12422,7 +13788,7 @@ function loop(now){
 }
 /* 測試/除錯介面：供自動化驗證關卡、刀波傷害與音樂狀態 */
 window.SodaHeroGame={
-  version:'heart-hp-up-v44',
+  version:'ending-home-v46',
   getState:function(){
     return {
       state:state,phase:phase,currentLevel:currentLevel,selectedChar:selectedChar,
@@ -12460,8 +13826,12 @@ window.SodaHeroGame={
         arenaLeft:boss.arenaLeft,arenaRight:boss.arenaRight,triggerX:boss.triggerX,atkIndex:boss.atkIndex}:null,
       bossDefs:Object.keys(BOSS_DEFS).map(function(k){return {phase:k,kind:BOSS_DEFS[k].kind,name:BOSS_DEFS[k].name,hp:BOSS_DEFS[k].hp};}),
       levelCount:PHASE_ORDER.length,phases:PHASE_ORDER.slice(),
+      objective:OBJ?{type:OBJ.type,target:OBJ.target,label:OBJ.label,count:objectiveCount(),done:objectiveDone}:null,
+      comboChain:comboChain,comboBest:comboBest,killsThisLevel:killsThisLevel,champKillsThisLevel:champKillsThisLevel,hurtsThisLevel:hurtsThisLevel,ambushDone:ambushDone,
+      goldenEnemies:enemies.filter(function(e){return e.golden;}).map(function(e){return {x:e.x,alive:e.alive,kind:e.kind,hp:e.hp};}),
       progress:JSON.parse(JSON.stringify(PROGRESS)),settings:JSON.parse(JSON.stringify(SETTINGS)),
       levelTimeSec:levelTimeSec,levelItemTotal:levelItemTotal,tutorialStep:tutorialStep,totalStars:totalStars(),
+      ending:{on:ending.on,scene:ending.scene,t:ending.t,done:ending.done,paused:ending.paused,returnTo:ending.returnTo,scenes:ENDING_SCENES.length},
       projectiles:projectiles.map(function(pr){return {big:!!pr.big,x:pr.x,y:pr.y,vx:pr.vx,vy:pr.vy,orbit:!!pr.orbit,rolling:!!pr.rolling,life:pr.life,weaponColor:pr.weaponColor,pattern:pr.pattern,element:pr.element,dmg:pr.dmg,bossDmg:pr.bossDmg,radius:pr.radius,pierceLeft:pr.pierceLeft,splash:pr.splash};}),
       buffs:{powerT:buffs.powerT},seenItems:Object.keys(seenItems),
       sisMagicUp:sisMagicUp(),broAtkUp:broAtkUp(),heartHpUp:heartHpUp(),heartHpBonus:heartHpBonus(),broAtkMul:broAtkMul(),magicMul:magicMul(),
@@ -12552,6 +13922,7 @@ window.SodaHeroGame={
   setHp:function(n){ hp=clamp(n,0,maxHp); updateHud(); },
   exportSaveCode:exportSaveCode,importSaveCode:importSaveCode,
   openLevelMap:openLevelMap,openSettings:openSettings,openStatus:openStatus,closeStatus:closeStatus,heroStats:heroStats,continueFromCheckpoint:continueFromCheckpoint,
+  playEnding:playEnding,endingNext:endingNext,finishEnding:finishEnding,
   setSatiety:function(n){
     satiety=clamp(n,0,100);
     if(tunnelPlatform) tunnelPlatform.chocoCount=Math.min(5,Math.round(satiety/20));
