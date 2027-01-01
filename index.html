@@ -587,11 +587,7 @@
   #expPill #lvText{color:#3a2400;background:linear-gradient(180deg,#ffe98a,#ffd23f);border-radius:999px;
     padding:0 7px;font-size:12.5px;line-height:1.55;box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(0,0,0,.4)}
   #expPill .meterTrack{border-color:#c98a1a;width:62px;height:11px;background:rgba(20,12,2,.85)}
-  #flyPill{display:inline-flex;align-items:center;gap:6px;background:rgba(58,16,42,.9);border-color:#ff7ebc}
-  #flyPill .meterTrack{border-color:#c2187a;width:56px}
-  @media (max-width:720px){#flyPill{padding:2px 7px;gap:4px}#flyPill .meterTrack{width:34px}#flyText{display:none}.hud{max-width:100%}.hud .title{min-width:0;overflow:hidden;text-overflow:ellipsis}}
-  #flyBar{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff7ebc,#ffb3d9);border-radius:999px}
-  #flyBar.low{background:linear-gradient(90deg,#e63946,#ff8fa8)}
+  @media (max-width:720px){.hud{max-width:100%}.hud .title{min-width:0;overflow:hidden;text-overflow:ellipsis}}
   #expBar{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9f1a,#ffd23f,#fff3b0);
     transition:width .45s ease;box-shadow:0 0 8px rgba(255,210,63,.8)}
   #expPill #expText{color:#ffe9a8;font-size:11px;font-variant-numeric:tabular-nums}
@@ -741,11 +737,10 @@
     #energyPill .meterTrack{width:10px}
     #energyPill b{display:none}
     #expPill .meterTrack{width:12px}
-    /* ⚖️ v41 光翼條加入後手機 HUD 再收窄，暫停鈕不被擠出畫面 */
+    /* 手機 HUD 收窄，暫停鈕不被擠出畫面 */
     .hud{right:6px;gap:2px}
     .hud>*{flex:0 1 auto;min-width:0}
     .hud .pill{font-size:10px;padding:1px 4px;overflow:hidden}
-    #flyPill .meterTrack{width:20px}
     .hud #statusBtn{min-width:60px;padding:3px 5px;font-size:13px}
     .hud #statusBtn .faceIco{width:22px;height:22px}
   }
@@ -765,7 +760,7 @@
       <div class="logoBadge" aria-hidden="true">🫧 👑 ⚔️</div>
       <h1>宮古島汽水<br>英雄大冒險</h1>
       <p class="sub">甜蜜村的汽水泡泡，正在一個個消失……</p>
-      <div class="featureChips" aria-label="遊戲特色"><span>🏰 30 關</span><span>👑 30 魔王</span><span>⚔️ 60 武器</span><span>🤝 姐弟並肩作戰</span><span>⭐ Lv.40</span><span>🗺️ 自由選關全開</span><span>🎒 前關武器全可用</span><span>⚖️ 平衡大改版 v41</span></div>
+      <div class="featureChips" aria-label="遊戲特色"><span>🏰 30 關</span><span>👑 30 魔王</span><span>⚔️ 60 武器</span><span>🤝 姐弟並肩作戰</span><span>⭐ Lv.40</span><span>🗺️ 自由選關全開</span><span>🎒 前關武器全可用</span><span>🪽 光翼無限飛 v42</span></div>
       <p class="heroLevel" id="startLevel"><span class="lvBadge">⭐ Lv.1</span> 姐弟共享等級</p>
       <div class="startBtns">
         <button class="bigbtn" id="startBtn">▶ 第一關・海灘</button>
@@ -835,7 +830,6 @@
     <span class="pill" id="collectPill" style="display:none"><span id="collectIcon">🍫</span> <b id="bubbles">0</b></span>
     <span class="pill" id="meterPill"><span id="meterLabel">🍫 巧克力</span> <span class="meterTrack"><span id="meterBar"></span></span> <b id="meterText">0%</b></span>
     <span class="pill" id="hpPill" aria-label="血量"><span aria-hidden="true">❤️</span> <span class="meterTrack"><span id="hpBar"></span></span> <b id="hpText">100/100</b></span>
-    <span class="pill" id="flyPill" style="display:none" aria-label="光翼體力"><span aria-hidden="true">🪽</span> <span class="meterTrack"><span id="flyBar"></span></span> <b id="flyText">100%</b></span>
     <span class="pill" id="energyPill" aria-label="合體能量"><span aria-hidden="true">⚡</span> <span class="meterTrack"><span id="energyBar"></span></span> <b id="energyText">20%</b></span>
     <span class="pill" id="expPill" aria-label="姐弟共享等級與經驗值" title="姐弟共享等級：打倒敵人與魔王獲得經驗值"><b id="lvText">⭐ Lv.1</b> <span class="meterTrack"><span id="expBar"></span></span> <b id="expText">0/175</b></span>
     <span class="pill" id="weaponPill" aria-label="目前武器">🫧 <b id="weaponPillText">雪塩集氣炮</b></span>
@@ -959,7 +953,7 @@
       🧭 ⬆️ 跳（姊姊空中再按＝飛行）・⚔️ 攻擊（按住集氣）・🛡️ 姊姊護罩・💨 弟弟衝刺・🔄 換人・⭐ 合體・📋 狀態欄<br>
       🎮 Q 換武器・C 換人・V 合體・T 狀態欄・P 暫停<br>
       🗺️ 自由選關：30 關全開！選第 N 關，自動備好前面 N-1 關的全部武器（姐弟各一把）＋等級補到建議等級，並自動裝備上一關武器打魔王弱點。<br>
-      ⚖️ v41 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短；姊姊光翼飛行有體力條（落地回復），護罩時間縮短、冷卻變長。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點！
+      ⚖️ 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短，護罩時間縮短、冷卻變長；🪽 v42 姊姊光翼飛行不限時間，想飛多久就飛多久。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點！
     </div>
     <p style="text-align:left;margin-top:12px">💾 <b>存檔碼</b></p>
     <textarea class="saveCode" id="saveCodeText" aria-label="存檔碼" placeholder="按「產生存檔碼」取得，或貼上之前的存檔碼再按「讀取存檔碼」"></textarea>
@@ -3770,7 +3764,7 @@ var floodX=-999,floodSpeed=0,floodDelay=0,coolT=0,meteorTimer=0,windT=0,windDir=
 var floodSurgeT=0,floodSurgeCd=0,floodSurgeWarned=false,floodStarted=false,floodFxT=0,floodCurSpeed=0;
 var keys={left:false,right:false,up:false,down:false};
 var jumpBuffer=0,jumpHeld=false,hitStop=0,goalToastCd=0,floodWarnCd=0;
-var flyMeter=100,flyHeld=false,flyHoldT=0,flySfxT=0,dashShockT=0,sisterFlyLatch=false,flyStunT=0; /* ⚖️ v41 光翼體力：飛行消耗、落地回復，不能整關飛過去 */
+var flyHeld=false,flyHoldT=0,flySfxT=0,dashShockT=0,sisterFlyLatch=false,flyStunT=0; /* 🪽 v42 光翼飛行不限時間：沒有體力消耗，想飛多久就飛多久 */
 var comboFxState='';
 var comboCamZoom=1,comboCamZoomT=1,comboCamTx=null,comboCamTy=null; /* 合體演出鏡頭：特寫推近→爆發拉遠（等比例 dolly，不拉伸角色） */
 /* ===== 商業版進度與設定（存檔碼匯出/匯入保存） ===== */
@@ -6456,17 +6450,6 @@ function updateHud(){
     setWidth('meterBar',satiety);
     setText('meterText',satiety+'%');
   }
-  var fp=$('flyPill');
-  if(fp){
-    var showFly=selectedChar==='sister';
-    if((fp.style.display!=='none')!==showFly) fp.style.display=showFly?'':'none';
-    if(showFly){
-      setWidth('flyBar',clamp(flyMeter,0,100));
-      setText('flyText',Math.ceil(flyMeter)+'%');
-      var flyLow=flyMeter<=25;
-      if($('flyBar').classList.contains('low')!==flyLow) $('flyBar').classList.toggle('low',flyLow);
-    }
-  }
   var ab=$('attackBtn');
   if(player){
     var cd=selectedChar==='brother'?player.swordCd:player.magicCd;
@@ -6591,7 +6574,7 @@ function freshStats(){
   hitStop=0; shake=0; jumpBuffer=0; windT=0;
   floodX=-3.6; floodSpeed=4.3; floodDelay=0.7; coolT=0; meteorTimer=2.2;
   floodSurgeT=0; floodSurgeCd=5.5; floodSurgeWarned=false; floodStarted=false; floodFxT=0; floodCurSpeed=0;
-  goalToastCd=0; floodWarnCd=0; nearDoor=false; flyMeter=100; flyHeld=false; flyHoldT=0; sisterFlyLatch=false; flyStunT=0;
+  goalToastCd=0; floodWarnCd=0; nearDoor=false; flyHeld=false; flyHoldT=0; sisterFlyLatch=false; flyStunT=0;
   tunnelState='closed'; tunnelT=0; tunnelStage=0; tunnelCamT=0; hideComboName(); comboSeq=null;
   if(!weaponOwned(equippedLevel('sister'))) PROGRESS.equipped.sister=0;
   if(!weaponOwned(equippedLevel('brother'))) PROGRESS.equipped.brother=0;
@@ -7005,12 +6988,6 @@ function releaseJump(){
 function startSisterFlight(){
   if(selectedChar!=='sister'||!player||player.onGround) return false;
   if(flyStunT>0) return false; /* 受傷光翼散掉：短暫墜落後才能再飛 */
-  if(flyMeter<15){ /* ⚖️ v41 光翼沒體力：落地回復再飛 */
-    burst(player.x,player.y+1.1,0.4,0x9aa5b1,8,1.8,0.4,2,0.85);
-    SFX.ui();
-    jumpBuffer=0;
-    return false;
-  }
   var wasFlying=!!player.flying;
   sisterFlyLatch=true;
   player.flying=true;
@@ -9455,23 +9432,10 @@ function updatePlayer(dt){
   /* ===== 姐姐飛行：空中再按一下跳就直接飛，不用先二段跳 ===== */
   if(flyHeld) flyHoldT+=dt;
   flyStunT=Math.max(0,flyStunT-dt);
-  /* ⚖️ v41 光翼體力：飛行每秒耗 19（約飛 5 秒）、站地面每秒回 45、弟弟主控時慢慢回 */
-  if(selectedChar==='sister'&&player.flying){
-    flyMeter=Math.max(0,flyMeter-19*dt);
-    if(flyMeter<=0){
-      sisterFlyLatch=false; player.flying=false; flyHeld=false; flyStunT=Math.max(flyStunT,0.8);
-      burst(player.x,player.y+1.2,0.45,0xffb3d9,18,2.8,0.6,3,0.95);
-      burst(player.x,player.y+0.7,0.4,0x9aa5b1,10,2.0,0.5,3,0.85);
-      SFX.dash();
-    }
-  }else if(selectedChar==='sister'&&player.onGround){
-    flyMeter=Math.min(100,flyMeter+45*dt);
-  }else if(selectedChar!=='sister'){
-    flyMeter=Math.min(100,flyMeter+30*dt);
-  }
+  /* 🪽 v42 光翼不限時間：不耗體力、不會飛到一半掉下來（受傷光翼散掉的短暫墜落保留） */
   var wasFlying=!!player.flying;
-  player.flying=!!(selectedChar==='sister'&&comboT<=0&&!player.onGround&&flyStunT<=0&&flyMeter>0&&
-    (sisterFlyLatch||flyHeld)); /* ⚖️ v41 沒體力就飛不起來 */
+  player.flying=!!(selectedChar==='sister'&&comboT<=0&&!player.onGround&&flyStunT<=0&&
+    (sisterFlyLatch||flyHeld));
   if(player.flying&&!wasFlying&&!sisterFlyLatch){
     sisterFlyLatch=true;
     SFX.flyStart();
@@ -12365,7 +12329,7 @@ function loop(now){
 }
 /* 測試/除錯介面：供自動化驗證關卡、刀波傷害與音樂狀態 */
 window.SodaHeroGame={
-  version:'balance-v41',
+  version:'wings-unlimited-v42',
   getState:function(){
     return {
       state:state,phase:phase,currentLevel:currentLevel,selectedChar:selectedChar,
@@ -12379,7 +12343,7 @@ window.SodaHeroGame={
       tunnel:tunnelPlatform?{x:tunnelPlatform.x,w:tunnelPlatform.w,solid:tunnelPlatform.solid,
         open:tunnelPlatform.tunnelOpen,crack:tunnelPlatform.tunnelCrack,
         chocoCount:tunnelPlatform.chocoCount||0}:null,
-      musicTheme:musicTheme,musicOn:musicOn,flyMeter:flyMeter,sisterFlyLatch:sisterFlyLatch,flyStunT:flyStunT,gravity:gravity,
+      musicTheme:musicTheme,musicOn:musicOn,flyUnlimited:true,sisterFlyLatch:sisterFlyLatch,flyStunT:flyStunT,gravity:gravity,
       audioState:audioCtx?audioCtx.state:'none',
       player:player?{x:player.x,y:player.y,face:player.face,kind:player.kind,
         charging:player.charging,chargeT:player.chargeT,chargeTier:chargeTierOf(player),swordCd:player.swordCd,
@@ -12464,7 +12428,6 @@ window.SodaHeroGame={
   doJump:doJump,
   releaseJump:releaseJump,
   setKey:function(name,val){ if(name in kbKeys){ kbKeys[name]=!!val; syncKeys(); } },
-  setFlyMeter:function(n){ flyMeter=clamp(n,0,100); },
   swordAttack:function(mode){ return player?swordAttack(player,mode||'melee'):false; },
   castMagic:function(big){ if(player){ player.magicCd=0; castMagic(player,!!big); } },
   setPlayer:function(x,y,face){
