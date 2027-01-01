@@ -760,10 +760,11 @@
       <div class="logoBadge" aria-hidden="true">🫧 👑 ⚔️</div>
       <h1>宮古島汽水<br>英雄大冒險</h1>
       <p class="sub">甜蜜村的汽水泡泡，正在一個個消失……</p>
-      <div class="featureChips" aria-label="遊戲特色"><span>🏰 30 關</span><span>👑 30 魔王</span><span>⚔️ 60 武器</span><span>🤝 姐弟並肩作戰</span><span>⭐ Lv.40</span><span>🗺️ 自由選關全開</span><span>🎒 前關武器全可用</span><span>🪽 光翼無限飛 v42</span></div>
+      <div class="featureChips" aria-label="遊戲特色"><span>🏰 30 關</span><span>👑 30 魔王</span><span>⚔️ 60 武器</span><span>🤝 姐弟並肩作戰</span><span>⭐ Lv.40</span><span>🗺️ 自由選關全開</span><span>🎒 前關武器全可用</span><span>🪽 光翼無限飛</span><span>🔊 瀏覽器有聲 v43</span></div>
       <p class="heroLevel" id="startLevel"><span class="lvBadge">⭐ Lv.1</span> 姐弟共享等級</p>
       <div class="startBtns">
         <button class="bigbtn" id="startBtn">▶ 第一關・海灘</button>
+        <button class="ghostbtn" id="soundStartBtn" aria-label="聲音開關：點我開聲音並試聽">🔊 點我開聲音</button>
         <button class="ghostbtn" id="level2Btn">🍬 第二關・甜蜜村與巧克力塔</button>
         <button class="ghostbtn" id="level3Btn">🍫 第三關・熱巧克力瀑布</button>
         <button class="ghostbtn" id="level4Btn">🚀 第四關・宇宙金平糖</button>
@@ -953,7 +954,7 @@
       🧭 ⬆️ 跳（姊姊空中再按＝飛行）・⚔️ 攻擊（按住集氣）・🛡️ 姊姊護罩・💨 弟弟衝刺・🔄 換人・⭐ 合體・📋 狀態欄<br>
       🎮 Q 換武器・C 換人・V 合體・T 狀態欄・P 暫停<br>
       🗺️ 自由選關：30 關全開！選第 N 關，自動備好前面 N-1 關的全部武器（姐弟各一把）＋等級補到建議等級，並自動裝備上一關武器打魔王弱點。<br>
-      ⚖️ 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短，護罩時間縮短、冷卻變長；🪽 v42 姊姊光翼飛行不限時間，想飛多久就飛多久。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點！
+      ⚖️ 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短，護罩時間縮短、冷卻變長；🪽 姊姊光翼飛行不限時間，想飛多久就飛多久。🔊 v43 瀏覽器有聲：瀏覽器規定要先點一下畫面才准出聲，點主選單「點我開聲音」聽到叮咚就代表開好了，音樂音效音量也拉回正常大小。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點！
     </div>
     <p style="text-align:left;margin-top:12px">💾 <b>存檔碼</b></p>
     <textarea class="saveCode" id="saveCodeText" aria-label="存檔碼" placeholder="按「產生存檔碼」取得，或貼上之前的存檔碼再按「讀取存檔碼」"></textarea>
@@ -1059,6 +1060,7 @@ paintControlIcons();
 /* ================= 音樂與音效（原創管弦合成：鋼琴・弦樂・合唱・定音鼓） ================= */
 var soundOn=true,musicOn=true,audioCtx=null,musicGain=null,sfxGain=null,leadGain=null,masterGain=null;
 var audioReady=false,musicWatchdog=null,lastDuckAt=0,duckUntil=0;
+var audioUnlockedOnce=false,lastUnlockAt=0; /* 🔊 v43 瀏覽器有聲：第一次點擊解鎖時間 */
 var musicVol=0.7,sfxVol=0.9;
 /* ===== 音樂引擎根治（走一走音樂消失的主因）=====
    舊版每個音符建立的 oscillator/gain/filter 從不 disconnect，
@@ -1118,9 +1120,10 @@ function noiseBuffer(){
   for(var i=0;i<len;i++) d[i]=Math.random()*2-1;
   return sharedNoiseBuf;
 }
-/* 音訊重新混音（修爆音）：多聲部編曲總增益大幅下修，音樂 0.72→0.34、音效 1.0→0.5，
-   後級加 limiter 硬天花板，任何疊加都不會 clipping 破音。 */
-function musicLevel(){ return 0.34*musicVol; }
+/* 音訊混音：後級有 limiter 硬天花板防 clipping。v43 音量拉回——
+   之前防爆音把音樂壓到 0.34、音效 0.5，手機喇叭幾乎聽不到（瀏覽器版尤其明顯），
+   現在音樂 0.95、音效 1.15，峰值交給 limiter 擋，聽感回到正常遊戲音量。 */
+function musicLevel(){ return 0.95*musicVol; }
 function applyVolumes(){
   lastDuckAt=0; duckUntil=0;
   if(musicGain&&audioCtx){
@@ -1128,7 +1131,7 @@ function applyVolumes(){
     musicGain.gain.cancelScheduledValues(t);
     musicGain.gain.setTargetAtTime(musicLevel(),t,0.03);
   }
-  if(sfxGain) sfxGain.gain.value=0.5*sfxVol;
+  if(sfxGain) sfxGain.gain.value=1.15*sfxVol;
 }
 function restoreMusicGain(force){
   if(!audioCtx||!musicGain||!musicOn) return;
@@ -1160,7 +1163,7 @@ function setupAudioGraph(){
   glue.threshold.value=-16; glue.knee.value=22; glue.ratio.value=3.5;
   glue.attack.value=0.006; glue.release.value=0.24;
   glue.connect(limiter);
-  masterGain=audioCtx.createGain(); masterGain.gain.value=0.82;
+  masterGain=audioCtx.createGain(); masterGain.gain.value=0.9;
   masterGain.connect(glue);
   musicGain=audioCtx.createGain(); musicGain.gain.value=musicLevel();
   var lp=audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=6800; lp.Q.value=0.35;
@@ -1186,7 +1189,7 @@ function setupAudioGraph(){
   var delayWet=audioCtx.createGain(); delayWet.gain.value=0.09;
   leadGain.connect(delay); delay.connect(delayFilter); delayFilter.connect(feedback);
   feedback.connect(delay); delayFilter.connect(delayWet); delayWet.connect(musicGain);
-  sfxGain=audioCtx.createGain(); sfxGain.gain.value=0.5*sfxVol; sfxGain.connect(masterGain);
+  sfxGain=audioCtx.createGain(); sfxGain.gain.value=1.15*sfxVol; sfxGain.connect(masterGain);
   audioReady=true;
 }
 function resumeAudio(){
@@ -1211,7 +1214,7 @@ function rebuildAudio(){
       try{ v.src.disconnect(); }catch(e){}
     });
     activeVoices.clear();
-    audioCtx=null; audioReady=false;
+    audioCtx=null; audioReady=false; audioUnlockedOnce=false;
     musicGain=sfxGain=leadGain=masterGain=null; sharedNoiseBuf=null;
     musicStats.restarts++;
     initAudio();
@@ -1223,12 +1226,18 @@ function initAudio(){
       startMusicScheduler(); return; /* 快速路徑：每個音效都呼叫也不重複 resume */
     }
     if(!audioCtx){
+      /* 🔊 v43：瀏覽器規定沒點過畫面不能出聲。舊版一開頁（pageshow）就先建
+         AudioContext，被鎖在 suspended，某些內建瀏覽器之後怎麼點都解不開＝全程無聲。
+         現在等第一次真的點擊/按鍵才建立，建好就是 running。 */
+      if(window.navigator&&navigator.userActivation&&!navigator.userActivation.hasBeenActive) return;
+      try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
       audioCtx=new (window.AudioContext||window.webkitAudioContext)();
       audioCtx.onstatechange=function(){
         musicStats.ctxChanges++;
         if(!audioCtx) return;
         if(audioCtx.state==='running') musicTick();
         else if(musicOn&&!document.hidden) resumeAudio();
+        refreshSoundBtn();
       };
     }
     if(!audioReady) setupAudioGraph(); /* 上次建立失敗就重試，不讓音樂永久缺席 */
@@ -2157,7 +2166,7 @@ function startMusicWatchdog(){
 }
 /* 回到分頁/視窗聚焦/任何操作都嘗試恢復音訊，確保全程有音樂 */
 document.addEventListener('visibilitychange',function(){
-  if(!document.hidden){
+  if(!document.hidden&&audioCtx){
     initAudio();
     if(audioCtx&&musicNextTime<audioCtx.currentTime) musicNextTime=audioCtx.currentTime+0.05;
     restoreMusicGain(true);
@@ -2165,14 +2174,28 @@ document.addEventListener('visibilitychange',function(){
   }
 });
 window.addEventListener('focus',function(){ resumeAudio(); musicTick(); });
-window.addEventListener('pageshow',function(){ initAudio(); musicTick(); });
+window.addEventListener('pageshow',function(){ if(audioCtx){ initAudio(); musicTick(); } });
+function unlockAudioBuffer(){
+  /* 經典解鎖法：在使用者手勢裡播一個無聲 buffer，iOS/內建瀏覽器才放行後續聲音 */
+  if(!audioCtx||audioUnlockedOnce) return;
+  try{
+    var buf=audioCtx.createBuffer(1,1,22050);
+    var src=audioCtx.createBufferSource(); src.buffer=buf;
+    src.connect(audioCtx.destination); src.start(0);
+    audioUnlockedOnce=true; lastUnlockAt=Date.now();
+  }catch(e){}
+}
 function audioGesture(){
-  if(!audioCtx){ initAudio(); return; }
-  if(audioCtx.state!=='running') resumeAudio();
+  if(!audioCtx) initAudio();
+  unlockAudioBuffer();
+  if(audioCtx&&audioCtx.state!=='running') resumeAudio();
   musicTick();
+  setTimeout(refreshSoundBtn,300);
 }
 window.addEventListener('pointerdown',audioGesture,true);
 window.addEventListener('touchstart',audioGesture,{capture:true,passive:true});
+window.addEventListener('touchend',audioGesture,{capture:true,passive:true});
+window.addEventListener('click',audioGesture,true);
 window.addEventListener('keydown',audioGesture,true);
 
 /* ================= 精細 2D 場景基礎（Canvas 多層視差） ================= */
@@ -11957,13 +11980,48 @@ function toggleMusic(){
   }else{
     stopFutureVoices();
   }
+  refreshSoundBtn();
 }
-$('musicBtn').addEventListener('click',function(){ initAudio(); toggleMusic(); });
-$('soundBtn').addEventListener('click',function(){
-  soundOn=!soundOn;
+function refreshSoundBtn(){
+  var b=$('soundStartBtn'); if(!b) return;
+  var on=musicOn&&soundOn;
+  var running=audioCtx&&audioCtx.state==='running';
+  b.textContent=!on?'🔇 聲音：關（點我打開）':(running?'🔊 聲音：開（點我關閉）':'🔊 點我開聲音');
+  b.setAttribute('aria-label',b.textContent);
+}
+function syncSoundUi(){
+  $('musicBtn').classList.toggle('off',!musicOn);
   $('soundBtn').textContent=soundOn?'🔊':'🔇';
   $('soundBtn').classList.toggle('off',!soundOn);
+  refreshSoundBtn();
+}
+$('soundStartBtn').addEventListener('click',function(){
+  var justUnlocked=Date.now()-lastUnlockAt<1000;
+  var running=audioCtx&&audioCtx.state==='running';
+  if(musicOn&&soundOn&&running&&!justUnlocked){
+    musicOn=false; soundOn=false; stopFutureVoices();
+  }else{
+    /* 第一次點：解鎖＋試聽叮咚，絕不把聲音關掉 */
+    musicOn=true; soundOn=true;
+    initAudio(); unlockAudioBuffer(); resumeAudio();
+    if(audioCtx) musicNextTime=audioCtx.currentTime+0.06;
+    restoreMusicGain(true); syncMusicTheme(); musicTick();
+    SFX.collect();
+  }
+  syncSoundUi();
+  setTimeout(refreshSoundBtn,350);
+});
+$('musicBtn').addEventListener('click',function(){
+  initAudio();
+  if(Date.now()-lastUnlockAt<1000){ if(!musicOn) toggleMusic(); syncSoundUi(); return; }
+  toggleMusic(); syncSoundUi();
+});
+$('soundBtn').addEventListener('click',function(){
+  initAudio();
+  if(Date.now()-lastUnlockAt<1000){ soundOn=true; SFX.collect(); syncSoundUi(); return; }
+  soundOn=!soundOn;
   if(soundOn){ initAudio(); SFX.collect(); }
+  syncSoundUi();
 });
 $('pauseBtn').addEventListener('click',togglePause);
 $('pauseResumeBtn').addEventListener('click',togglePause);
@@ -12329,7 +12387,7 @@ function loop(now){
 }
 /* 測試/除錯介面：供自動化驗證關卡、刀波傷害與音樂狀態 */
 window.SodaHeroGame={
-  version:'wings-unlimited-v42',
+  version:'browser-audio-v43',
   getState:function(){
     return {
       state:state,phase:phase,currentLevel:currentLevel,selectedChar:selectedChar,
@@ -12343,7 +12401,7 @@ window.SodaHeroGame={
       tunnel:tunnelPlatform?{x:tunnelPlatform.x,w:tunnelPlatform.w,solid:tunnelPlatform.solid,
         open:tunnelPlatform.tunnelOpen,crack:tunnelPlatform.tunnelCrack,
         chocoCount:tunnelPlatform.chocoCount||0}:null,
-      musicTheme:musicTheme,musicOn:musicOn,flyUnlimited:true,sisterFlyLatch:sisterFlyLatch,flyStunT:flyStunT,gravity:gravity,
+      musicTheme:musicTheme,musicOn:musicOn,soundOn:soundOn,audioUnlocked:audioUnlockedOnce,flyUnlimited:true,sisterFlyLatch:sisterFlyLatch,flyStunT:flyStunT,gravity:gravity,
       audioState:audioCtx?audioCtx.state:'none',
       player:player?{x:player.x,y:player.y,face:player.face,kind:player.kind,
         charging:player.charging,chargeT:player.chargeT,chargeTier:chargeTierOf(player),swordCd:player.swordCd,
