@@ -760,7 +760,7 @@
       <div class="logoBadge" aria-hidden="true">🫧 👑 ⚔️</div>
       <h1>宮古島汽水<br>英雄大冒險</h1>
       <p class="sub">甜蜜村的汽水泡泡，正在一個個消失……</p>
-      <div class="featureChips" aria-label="遊戲特色"><span>🏰 30 關</span><span>👑 30 魔王</span><span>⚔️ 60 武器</span><span>🤝 姐弟並肩作戰</span><span>⭐ Lv.40</span><span>🗺️ 自由選關全開</span><span>🎒 前關武器全可用</span><span>🪽 光翼無限飛</span><span>🔊 瀏覽器有聲 v43</span></div>
+      <div class="featureChips" aria-label="遊戲特色"><span>🏰 30 關</span><span>👑 30 魔王</span><span>⚔️ 60 武器</span><span>🤝 姐弟並肩作戰</span><span>⭐ Lv.40</span><span>🗺️ 自由選關全開</span><span>🎒 前關武器全可用</span><span>🪽 光翼無限飛</span><span>🔊 瀏覽器有聲</span><span>❤️ 愛心加血上限 v44</span></div>
       <p class="heroLevel" id="startLevel"><span class="lvBadge">⭐ Lv.1</span> 姐弟共享等級</p>
       <div class="startBtns">
         <button class="bigbtn" id="startBtn">▶ 第一關・海灘</button>
@@ -954,7 +954,7 @@
       🧭 ⬆️ 跳（姊姊空中再按＝飛行）・⚔️ 攻擊（按住集氣）・🛡️ 姊姊護罩・💨 弟弟衝刺・🔄 換人・⭐ 合體・📋 狀態欄<br>
       🎮 Q 換武器・C 換人・V 合體・T 狀態欄・P 暫停<br>
       🗺️ 自由選關：30 關全開！選第 N 關，自動備好前面 N-1 關的全部武器（姐弟各一把）＋等級補到建議等級，並自動裝備上一關武器打魔王弱點。<br>
-      ⚖️ 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短，護罩時間縮短、冷卻變長；🪽 姊姊光翼飛行不限時間，想飛多久就飛多久。🔊 v43 瀏覽器有聲：瀏覽器規定要先點一下畫面才准出聲，點主選單「點我開聲音」聽到叮咚就代表開好了，音樂音效音量也拉回正常大小。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點！
+      ⚖️ 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短，護罩時間縮短、冷卻變長；🪽 姊姊光翼飛行不限時間，想飛多久就飛多久。🔊 v43 瀏覽器有聲：瀏覽器規定要先點一下畫面才准出聲，點主選單「點我開聲音」聽到叮咚就代表開好了，音樂音效音量也拉回正常大小。❤️ v44 愛心升級：吃愛心 HP 上限永久 +5（最多 +120）並回復血量，滿血吃也有效，存檔碼會保存；🤝 輔助角色攻擊放慢，不再一直搶著打。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點！
     </div>
     <p style="text-align:left;margin-top:12px">💾 <b>存檔碼</b></p>
     <textarea class="saveCode" id="saveCodeText" aria-label="存檔碼" placeholder="按「產生存檔碼」取得，或貼上之前的存檔碼再按「讀取存檔碼」"></textarea>
@@ -3774,7 +3774,7 @@ function makeSleigh(){
 /* ================= 遊戲狀態 ================= */
 var state='ready'; /* ready|story|playing|paused|win|over */
 var currentLevel=1,phase='beach',selectedChar='sister',pendingLevel=2;
-var score=0,bubCount=0,hp=120,maxHp=120,satiety=0;
+var score=0,bubCount=0,hp=100,maxHp=100,satiety=0;
 var player=null,partner=null,trapped=null;
 var partnerActive=false,comboEnergy=20,comboT=0,comboFired=false,comboSeq=null,switchCd=0;
 var platforms=[],items=[],enemies=[],walls=[],springs=[],stickyPools=[];
@@ -3793,7 +3793,7 @@ var comboCamZoom=1,comboCamZoomT=1,comboCamTx=null,comboCamTy=null; /* 合體演
 /* ===== 商業版進度與設定（存檔碼匯出/匯入保存） ===== */
 var PROGRESS={cleared:{},stars:{},bestScore:{},bestTime:{},weapons:{},secrets:{},tutorialDone:false,
   equipped:{sister:0,brother:0},weaponTutorialDone:false,seenWeapons:{},
-  heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0}; /* ⭐ 等級／經驗＋🔮姐姐魔力・⚔️弟弟攻擊永久強化（存檔碼保存） */
+  heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0,heartHpUp:0}; /* ⭐ 等級／經驗＋🔮姐姐魔力・⚔️弟弟攻擊永久強化（存檔碼保存） */
 var SETTINGS={musicVol:70,sfxVol:90,tutorial:true,freeSelect:true}; /* 🗺️ v38 自由選關全開 */
 var levelTimeSec=0,levelItemTotal=0;
 var tutorialStep=-1,tutorialFlags={};
@@ -3977,7 +3977,13 @@ function expProgress(){
 function levelAtkMul(){ return 1+(heroLevel()-1)*0.018; } /* ⚖️ v41 */
 function levelHpBonus(){ return (heroLevel()-1)*4; } /* ⚖️ v41 */
 function levelEnergyMul(){ return 1+(heroLevel()-1)*0.01; } /* ⚖️ v41 */
-function totalMaxHp(){ return 100+maxHpBonus()+levelHpBonus(); } /* ⚖️ v41 基礎 HP 120→100 */
+/* ❤️ v44 愛心升級：吃一顆愛心，姐弟 HP 上限永久 +5（最多吃 24 顆＝+120），
+   滿血吃也有效、新增的上限直接補滿，存檔碼保存（跟寶劍/水晶一樣是永久強化）。
+   v41 把基礎 HP 壓到 100 太少，靠吃愛心一顆顆把上限養回來。 */
+var HEART_HP_PER=5,HEART_HP_MAX_UP=24;
+function heartHpUp(){ return clamp(parseInt(PROGRESS.heartHpUp,10)||0,0,HEART_HP_MAX_UP); }
+function heartHpBonus(){ return heartHpUp()*HEART_HP_PER; }
+function totalMaxHp(){ return 100+maxHpBonus()+levelHpBonus()+heartHpBonus(); } /* ⚖️ v41 基礎 100＋❤️ v44 愛心上限 */
 /* ===== 📋 角色數值（狀態欄顯示＝實際生效）=====
    攻擊力：隨等級與武器收藏成長（傷害倍率 atkMul 同源）；
    防禦力：實際減少受傷（減傷 = 防禦/(防禦+140)）；
@@ -4282,10 +4288,11 @@ function importSaveCode(code){
   if(!data||data.v!==1||!data.progress) throw new Error('bad save');
   var clean={cleared:{},stars:{},bestScore:{},bestTime:{},weapons:{},secrets:{},tutorialDone:!!data.progress.tutorialDone,
     equipped:{sister:0,brother:0},weaponTutorialDone:!!data.progress.weaponTutorialDone,seenWeapons:{},
-    heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0};
-  /* 🔮⚔️ 永久強化（舊存檔沒有 → 0） */
+    heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0,heartHpUp:0};
+  /* 🔮⚔️❤️ 永久強化（舊存檔沒有 → 0） */
   clean.sisMagicUp=clamp(parseInt(data.progress.sisMagicUp,10)||0,0,999);
   clean.broAtkUp=clamp(parseInt(data.progress.broAtkUp,10)||0,0,999);
+  clean.heartHpUp=clamp(parseInt(data.progress.heartHpUp,10)||0,0,HEART_HP_MAX_UP); /* ❤️ v44 愛心加的 HP 上限 */
   /* ⭐ 等級／經驗（舊存檔沒有 → Lv.1） */
   clean.heroLevel=clamp(parseInt(data.progress.heroLevel,10)||1,1,MAX_HERO_LEVEL);
   clean.heroExp=clean.heroLevel>=MAX_HERO_LEVEL?0:
@@ -4385,11 +4392,11 @@ function toast(msg){
 }
 
 /* ================= 道具系統（寶物三種） =================
-   ❤️heart 回復 HP / ⚔️power 寶劍：弟弟攻擊力永久↑ /
+   ❤️heart 愛心：HP 上限永久 +5 並回復 / ⚔️power 寶劍：弟弟攻擊力永久↑ /
    🔮crystal 魔法水晶：姐姐魔力（魔法攻擊力）永久↑，都存進存檔碼。
    巧克力/金平糖/禮物是少數關卡的任務收集，不是寶物。 */
 var ITEM_DEFS={
-  heart:{icon:'❤️',name:'回復愛心',tip:'❤️ 回復愛心：補充 HP 血量！'},
+  heart:{icon:'❤️',name:'愛心',tip:'❤️ 愛心：HP 上限永久 +5，還會回復血量！'},
   power:{icon:'⚔️',name:'寶劍',tip:'⚔️ 寶劍：弟弟攻擊力永久提升！'},
   crystal:{icon:'🔮',name:'魔法水晶',tip:'🔮 魔法水晶：姐姐魔力永久提升，魔法更痛！'}
 };
@@ -4406,9 +4413,37 @@ function buffHudText(){
   var parts=[];
   if(sisMagicUp()>0) parts.push('🔮 魔力×'+sisMagicUp());
   if(broAtkUp()>0) parts.push('⚔️ 攻擊×'+broAtkUp());
+  if(heartHpBonus()>0) parts.push('❤️ 上限+'+heartHpBonus());
   return parts.join('　');
 }
 function applyPowerItem(it){
+  if(it.type==='heart'){
+    /* ❤️ v44 吃愛心：HP 上限永久 +5（最多 +120）＋回復血量，滿血吃也有效 */
+    seenItemTip('heart');
+    gainEnergy(6);
+    var healAmt=Math.round(22*(equippedLevel(selectedChar)===11?1.5:1));
+    if(heartHpUp()<HEART_HP_MAX_UP){
+      PROGRESS.heartHpUp=heartHpUp()+1;
+      var oldMax=maxHp; maxHp=totalMaxHp();
+      hp=Math.min(maxHp,hp+(maxHp-oldMax)+healAmt); /* 新增上限直接補滿，再加回復量 */
+      addPopup(it.x,it.y+1.15,'❤️ HP上限 +'+HEART_HP_PER+'！ '+Math.ceil(hp)+'/'+maxHp,'#ff8fa8',27);
+      burst(it.x,it.y,0.45,0xff8fa8,20,4.2,0.8,3,1.35);
+      burst(it.x,it.y,0.45,0xffd23f,12,3.4,0.7,2,1.1);
+      if(player) burst(player.x,player.y+1.1,0.45,0xff8fa8,14,3.2,0.6,2,1.1);
+      if(partner&&partnerActive) burst(partner.x,partner.y+1.1,0.45,0xffb3d9,14,3.2,0.6,2,1.1);
+      SFX.chargeFull();
+      var pill=$('hpPill'); pill.classList.add('heal');
+      setTimeout(function(){ pill.classList.remove('heal'); },650);
+    }else{
+      /* 上限已吃滿 +120：愛心改回純回復（滿血換分數） */
+      addPopup(it.x,it.y+1.15,'❤️ HP上限 MAX','#ff8fa8',22);
+      healPlayer(healAmt,it.x,it.y+0.55,'❤️ 回復');
+      SFX.star();
+      burst(it.x,it.y,0.45,0xff8fa8,14,3.6,0.7,4,1.2);
+    }
+    updateHud();
+    return true;
+  }
   if(it.type==='power'){
     /* ⚔️ 吃寶劍：弟弟攻擊力永久 +1（存檔碼保存） */
     seenItemTip('power');
@@ -4470,7 +4505,7 @@ function breakCandlesAt(x,y,r){
       burst(cd.x,cd.y+1.0,0.45,0xfff3d6,8,3,0.6,6,1.0);
       var type=CANDLE_DROPS[candleDropIdx%CANDLE_DROPS.length]; candleDropIdx++;
       if(hp<maxHp*0.3) type='heart'; /* ⚖️ v41 燭台低血才必掉愛心 */
-      else if(hp>maxHp*0.85&&type==='heart') type=(candleDropIdx%2)?'power':'crystal';
+      else if(hp>maxHp*0.85&&type==='heart'&&heartHpUp()>=HEART_HP_MAX_UP) type=(candleDropIdx%2)?'power':'crystal'; /* ❤️ v44 上限還能長時，滿血也照掉愛心 */
       var m=makeItem(type);
       m.position.set(cd.x,cd.y+1.7,0.15); worldG.add(m);
       items.push({type:type,x:cd.x,y:cd.y+1.7,baseY:cd.y+1.7,mesh:m,taken:false,ph:rand(0,6.28),falling:true});
@@ -5707,7 +5742,7 @@ function makeActor(kind,x,y,isPlayer){
     swordTime:0,swordCd:0,castTime:0,magicCd:0,dashTime:0,dashCd:0,flipT:0,boostT:0,
     dashUp:false,airDashUsed:false,flying:false,comboStep:0,comboWindow:0,shieldT:0,shieldCd:0,
     charging:false,chargeT:0,chargeKind:null,chargeFullNotified:false,chargeOverNotified:false,celebrate:false,animOff:kind==='sister'?0:1.7,
-    atkCd:rand(0.8,1.4),isPlayer:!!isPlayer,w:0.62,h:1.42,atkDir:'front',crouching:false
+    atkCd:rand(1.6,2.4),isPlayer:!!isPlayer /* 🤝 v44 夥伴進場先等一下再助戰 */,w:0.62,h:1.42,atkDir:'front',crouching:false
   };
 }
 /* 怪物生成：行為模式（巡邏/追擊/跳躍/射擊/衝刺/飛行）＋精英個體 */
@@ -7633,7 +7668,7 @@ function swordAttack(a,mode,dirMode){
   if(a.swordCd>0) return false;
   var extreme=mode==='extreme',dash=mode==='dash'||mode==='dashslash';
   a.swordTime=0.46;
-  a.swordCd=a.isPlayer?(extreme?0.5:(dash?0.3:0.22*currentWeapon(a.kind).cd)):0.62; /* 弟弟斬速提升：連段更流暢爆發 */ /* 武器斬速倍率（雷光連斬最快） */
+  a.swordCd=a.isPlayer?(extreme?0.5:(dash?0.3:0.22*currentWeapon(a.kind).cd)):1.1; /* 🤝 v44 夥伴斬擊冷卻拉長 */ /* 弟弟斬速提升：連段更流暢爆發 */ /* 武器斬速倍率（雷光連斬最快） */
   if(extreme) SFX.extreme(); else SFX.sword(dash);
   if(!extreme) return meleeSlash(a,mode,dirMode);
   /* 💥 集氣極氣三重刃：主刃超大貫穿＋上下兩道屬性側刃匯聚，總傷害約普攻 3 倍，
@@ -7818,6 +7853,9 @@ function updateSlashHits(t){
 }
 function partnerSlash(){
   if(!partner||!partnerActive) return;
+  /* 🤝 v44 輔助角色攻擊放慢：同步助戰跟自動攻擊共用同一個冷卻，
+     玩家連按攻擊，夥伴也不會跟著連發搶戲（以前每按一次就打一次）。 */
+  if(partner.atkCd>0||partner.charging) return;
   if(partner.kind==='brother'){
     partner.face=player.face;
     /* 夥伴弟弟也一樣：站穩地面連斬、每刀飛出屬性刀波，遠處集氣放大刀波 */
@@ -7826,14 +7864,16 @@ function partnerSlash(){
       if(e.alive&&Math.abs(e.x-partner.x)<best){ best=Math.abs(e.x-partner.x); near=e; }
     });
     if(near||(boss&&boss.active&&!boss.dead&&Math.abs(boss.x-partner.x)<3.2)){
-      swordAttack(partner,'melee');
-    }else if(!partner.charging&&partner.swordCd<=0){
+      swordAttack(partner,'melee'); partner.atkCd=rand(2.6,3.4); /* 🤝 v44 揮空也進冷卻 */
+    }else if(partner.swordCd<=0){
       partner.charging=true; partner.chargeT=0; partner.chargeKind='sword';
       partner.pendingSlash=0.45;
+      partner.atkCd=rand(4.2,5.2); /* 🤝 v44 集氣大刀波更稀有 */
       SFX.charge();
     }
-  }else{
+  }else if(partner.magicCd<=0){
     castMagic(partner,false);
+    partner.atkCd=rand(2.8,3.6); /* 🤝 v44 */
   }
 }
 /* 隨時切換姐弟：原地變身，位置/速度/血量/分數/收集進度全部保留 */
@@ -7847,7 +7887,7 @@ function switchChar(){
   player.dashTime=0; player.dashUp=false; player.flying=false; sisterFlyLatch=false; flyHeld=false; flyHoldT=0; player.flipT=0; player.boostT=0;
   player.swordTime=0; player.castTime=0;
   partner.charging=false; partner.chargeKind=null; partner.swordTime=0; partner.castTime=0; partner.dashTime=0;
-  partner.atkCd=Math.max(partner.atkCd,0.8);
+  partner.atkCd=Math.max(partner.atkCd,1.6); /* 🤝 v44 換人後夥伴先等一下 */
   /* 交換兩人的造型與身分：主控位置不動，夥伴（跟隨或待命）變成另一位 */
   var tmpRig=player.rig,tmpKind=player.kind,tmpOff=player.animOff;
   player.rig=partner.rig; player.kind=partner.kind; player.animOff=partner.animOff;
@@ -8864,7 +8904,7 @@ function castMagic(a,big,dirMode){
   /* 滾動盾防護中再按攻擊＝立刻射出雙球，不被冷卻擋下 */
   if(a.magicCd>0&&!((wpn.pattern==='shield'||wpn.pattern==='cookieshield')&&orbitShieldBalls(a).length)) return;
   a.castTime=0.42;
-  a.magicCd=a.isPlayer?(big?0.7:(0.34*wpn.cd)):0.85;
+  a.magicCd=a.isPlayer?(big?0.7:(0.34*wpn.cd)):1.4; /* 🤝 v44 夥伴魔法冷卻拉長 */
   SFX.magic(big);
   var dir=a.isPlayer?a.face:(boss?(boss.x>a.x?1:-1):a.face);
   a.face=dir;
@@ -8926,7 +8966,7 @@ function castMagic(a,big,dirMode){
       if(a.isPlayer) addPopup(a.x,a.y+3.1,'🛡️ 滾動盾射出！','#ffe2a0',24);
       shake=Math.max(shake,reducedMotion?0.03:0.16);
       SFX.dashBoom(false); SFX.sword(true);
-      a.magicCd=a.isPlayer?0.55:0.9;
+      a.magicCd=a.isPlayer?0.55:1.4; /* 🤝 v44 */
     }else{
       var shieldN=pattern==='cookieshield'?3:2;
       for(var shi=0;shi<shieldN;shi++)
@@ -8934,7 +8974,7 @@ function castMagic(a,big,dirMode){
           life:big?8.5:6.0,dmg:big?5:3,bossDmg:big?12:6,noHoming:true,radiusMul:big?1.45:1});
       if(a.isPlayer) addPopup(a.x,a.y+3.1,big?'🛡️ 金色強化滾動盾！再按一次射出':'🛡️ 滾動盾防護！再按一次射出','#ffe2a0',23);
       burst(a.x,a.y+1.0,0.5,0xd98a3d,18,3.4,0.6,1,1.1);
-      a.magicCd=a.isPlayer?0.28:0.9; /* 冷卻短：立刻再按就能把雙球射出去 */
+      a.magicCd=a.isPlayer?0.28:1.4; /* 玩家冷卻短：立刻再按就能把雙球射出去；🤝 v44 夥伴拉長 */
       SFX.star();
     }
   }else if(pattern==='boomerang'){
@@ -9574,11 +9614,6 @@ function updatePlayer(dt){
         addPopup(it.x,it.y+0.8,'🧊 冰塊讓巨浪變慢了！','#7fd4f7',24);
         SFX.star();
         burst(it.x,it.y,0.45,0xbfefff,16,3.8,0.7,4,1.2);
-      }else if(it.type==='heart'){
-        seenItemTip('heart'); gainEnergy(6);
-        healPlayer(Math.round(22*(equippedLevel(selectedChar)===11?1.5:1)),it.x,it.y+0.7,'❤️ 回復'); /* ⚖️ v41 愛心只回 22 */
-        SFX.star();
-        burst(it.x,it.y,0.45,0xff8fa8,14,3.6,0.7,4,1.2);
       }else if(it.type==='choco'){
         gainEnergy(6);
         satiety=Math.min(100,satiety+20);
@@ -10731,24 +10766,24 @@ function updatePartner(dt){
     partner.vx=0; partner.vy=0;
   }
   partner.atkCd-=dt;
-  if(threat&&partner.atkCd<=0&&state==='playing'){
+  if(threat&&partner.atkCd<=0&&!partner.charging&&state==='playing'){
     if(partner.kind==='sister'){
       if(Math.abs(threat.x-partner.x)<11){
         partner.face=threat.x>partner.x?1:-1;
         castMagic(partner,Math.random()<0.3);
-        partner.atkCd=rand(1.6,2.3); /* ⚖️ v41 夥伴助戰變慢 */
+        partner.atkCd=rand(2.8,3.6); /* 🤝 v44 輔助姐姐魔法放慢 */
       }
     }else{
       var tdx=Math.abs(threat.x-partner.x);
       if(tdx<2.1){
         partner.face=threat.x>partner.x?1:-1;
         swordAttack(partner,'melee');
-        partner.atkCd=rand(1.3,1.8);
+        partner.atkCd=rand(2.6,3.4); /* 🤝 v44 輔助弟弟近戰放慢 */
       }else if(tdx<6.5&&!partner.charging){
         partner.face=threat.x>partner.x?1:-1;
         partner.charging=true; partner.chargeT=0; partner.chargeKind='sword';
         partner.pendingSlash=0.45;
-        partner.atkCd=rand(3.0,3.8);
+        partner.atkCd=rand(4.2,5.2); /* 🤝 v44 輔助弟弟集氣放慢 */
       }
     }
   }
@@ -12195,7 +12230,7 @@ function renderStatus(){
   $('statusCollect').innerHTML=collect;
   $('statusFoot').innerHTML='⭐ 總星級 '+totalStars()+' / 90　🏁 已通關 '+Object.keys(PROGRESS.cleared).length+
     ' / 30 關　🗺️ 探索完成度 '+totalCompletion()+'%<br>'+
-    '🔮 魔法水晶已吃 ×'+sisMagicUp()+'（姐姐魔力永久↑）　⚔️ 寶劍已吃 ×'+broAtkUp()+'（弟弟攻擊永久↑）<br>'+
+    '❤️ 愛心已吃 ×'+heartHpUp()+'（HP上限永久 +'+heartHpBonus()+'，最多 +'+(HEART_HP_PER*HEART_HP_MAX_UP)+'）　🔮 魔法水晶已吃 ×'+sisMagicUp()+'（姐姐魔力永久↑）　⚔️ 寶劍已吃 ×'+broAtkUp()+'（弟弟攻擊永久↑）<br>'+
     '🛡️ 防禦力減少受傷　💥 集氣招數約普攻 2~3 倍傷害＋更大範圍／貫穿／爆發　升級一起成長！';
 }
 function openStatus(fromPause){
@@ -12272,7 +12307,7 @@ $('saveImportBtn').addEventListener('click',function(){
 $('saveClearBtn').addEventListener('click',function(){
   PROGRESS={cleared:{},stars:{},bestScore:{},bestTime:{},weapons:{},secrets:{},tutorialDone:false,
     equipped:{sister:0,brother:0},weaponTutorialDone:false,seenWeapons:{},
-    heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0};
+    heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0,heartHpUp:0};
   weaponUiSig=''; heroUiSig=''; levelExpGained=0;
   maxHp=totalMaxHp(); hp=Math.min(hp,maxHp);
   updateWeaponUi(); refreshHeroLevelUi(); updateHud(); refreshLevelButtons();
@@ -12387,7 +12422,7 @@ function loop(now){
 }
 /* 測試/除錯介面：供自動化驗證關卡、刀波傷害與音樂狀態 */
 window.SodaHeroGame={
-  version:'browser-audio-v43',
+  version:'heart-hp-up-v44',
   getState:function(){
     return {
       state:state,phase:phase,currentLevel:currentLevel,selectedChar:selectedChar,
@@ -12429,10 +12464,10 @@ window.SodaHeroGame={
       levelTimeSec:levelTimeSec,levelItemTotal:levelItemTotal,tutorialStep:tutorialStep,totalStars:totalStars(),
       projectiles:projectiles.map(function(pr){return {big:!!pr.big,x:pr.x,y:pr.y,vx:pr.vx,vy:pr.vy,orbit:!!pr.orbit,rolling:!!pr.rolling,life:pr.life,weaponColor:pr.weaponColor,pattern:pr.pattern,element:pr.element,dmg:pr.dmg,bossDmg:pr.bossDmg,radius:pr.radius,pierceLeft:pr.pierceLeft,splash:pr.splash};}),
       buffs:{powerT:buffs.powerT},seenItems:Object.keys(seenItems),
-      sisMagicUp:sisMagicUp(),broAtkUp:broAtkUp(),broAtkMul:broAtkMul(),magicMul:magicMul(),
+      sisMagicUp:sisMagicUp(),broAtkUp:broAtkUp(),heartHpUp:heartHpUp(),heartHpBonus:heartHpBonus(),broAtkMul:broAtkMul(),magicMul:magicMul(),
       partner:partner?{x:partner.x,y:partner.y,kind:partner.kind,active:partnerActive,
         visible:partner.rig.root.visible,hiddenStandby:!!partner.hiddenStandby,
-        shieldT:partner.shieldT||0}:null,
+        atkCd:partner.atkCd,charging:!!partner.charging,shieldT:partner.shieldT||0}:null,
       shield:player?{t:player.shieldT||0,cd:player.shieldCd||0,
         fillPct:((player.shieldCd||0)>0&&(player.shieldT||0)<=0)?Math.round(clamp((1-player.shieldCd/Math.max(0.1,SHIELD_CD-SHIELD_TIME))*100,0,100)):100}:null,
       perf:{fps:perfStats.fps,cpuMs:Math.round(perfStats.cpuMs*10)/10,
