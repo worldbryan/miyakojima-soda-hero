@@ -129,6 +129,31 @@
   .mapCard .mapMeta{font-size:13px;font-weight:800;color:#ffd23f;margin-top:4px;line-height:1.4}
   .mapCard.cleared{border-color:#7ed957;background:linear-gradient(180deg,rgba(28,66,44,.95),rgba(16,42,34,.95))}
   .mapCard.next{border-color:#ffb703;box-shadow:0 4px 0 rgba(199,116,0,.5),0 0 0 4px rgba(255,210,63,.45)}
+  /* 🔥 v47 二周目：主選單大入口／選關模式切換／強化武器標記 */
+  .startBtns .ngplus{grid-column:span 3;background:linear-gradient(180deg,#ff5a1a,#b51f30 58%,#5e1e8a);
+    color:#fff;border:3px solid #ffd23f;box-shadow:0 5px 0 #4a0a18,0 0 22px rgba(255,90,26,.75);
+    font-weight:1000;font-size:16px!important;min-height:52px}
+  .startBtns .ngplus.locked{background:linear-gradient(180deg,#4a4066,#2a2438);color:#cfc4f2;
+    border-color:#8a6ee0;box-shadow:0 5px 0 #14081c;font-size:13.5px!important}
+  .mapModeRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .mapModeBtn{font-family:inherit;cursor:pointer;font-weight:1000;font-size:15.5px;color:#ffe2a0;
+    background:rgba(28,20,60,.92);border:2.5px solid #8a6ee0;border-radius:999px;padding:9px 20px;min-height:46px}
+  .mapModeBtn.on{background:linear-gradient(180deg,#ff5a1a,#b51f30);color:#fff;border-color:#ffd23f;
+    box-shadow:0 4px 0 #4a0a18,0 0 16px rgba(255,90,26,.7)}
+  .mapModeBtn.locked{opacity:.55}
+  .mapCard.ngcard{border-color:#ff8c42}
+  .mapCard.ngcard.cleared{border-color:#ffd23f;background:linear-gradient(180deg,rgba(92,32,20,.96),rgba(44,16,54,.96));
+    box-shadow:0 4px 0 rgba(74,10,24,.6),0 0 14px rgba(255,210,63,.45)}
+  .winWeaponCard.upgraded{border-color:#ffd23f;box-shadow:0 0 22px rgba(255,210,63,.75),inset 0 0 18px rgba(255,210,63,.25)}
+  .winWeaponCard .newBadge.star{background:linear-gradient(180deg,#ffd23f,#ff8c42);color:#5c2a00}
+  .weaponChip.upgraded{position:relative;border-color:#ffd23f!important;
+    box-shadow:0 0 12px rgba(255,210,63,.95),0 3px 0 rgba(0,0,0,.55)!important}
+  .weaponChip.upgraded::after{content:'★';position:absolute;top:-9px;right:-7px;font-size:14px;color:#ffd23f;
+    text-shadow:0 1px 0 #8a5f10,0 0 8px rgba(255,210,63,.95);pointer-events:none}
+  .collectGrid span.upgraded{position:relative;border-color:#ffd23f;
+    box-shadow:0 0 10px rgba(255,210,63,.85)}
+  .collectGrid span.upgraded::after{content:'★';position:absolute;top:-8px;right:-5px;font-size:13px;color:#ffd23f;
+    text-shadow:0 1px 0 #8a5f10}
   .settingsPanel{max-width:620px;text-align:left}
   .settingsPanel h2{text-align:center}
   .setRow{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:900;color:#ffe2a0;font-size:16px}
@@ -817,7 +842,7 @@
       <div class="logoBadge" aria-hidden="true">🫧 👑 ⚔️</div>
       <h1>宮古島汽水<br>英雄大冒險</h1>
       <p class="sub">甜蜜村的汽水泡泡，正在一個個消失……</p>
-      <div class="featureChips" aria-label="遊戲特色"><span>🏰 精彩 10 關</span><span>👑 10 魔王</span><span>⚔️ 精選 10 組武器</span><span>🎯 每關任務</span><span>🔥 連擊系統</span><span>✨ 黃金敵人</span><span>🌀 中途伏擊</span><span>💥 魔王破防</span><span>🤝 姐弟並肩作戰</span><span>🪽 光翼無限飛</span><span>❤️ 愛心加血上限</span><span>🎬 全破大動畫・小孩回家 v46</span></div>
+      <div class="featureChips" aria-label="遊戲特色"><span>🏰 精彩 10 關</span><span>👑 10 魔王</span><span>⚔️ 精選 10 組武器</span><span>🎯 每關任務</span><span>🔥 連擊系統</span><span>✨ 黃金敵人</span><span>🌀 中途伏擊</span><span>💥 魔王破防</span><span>🤝 姐弟並肩作戰</span><span>🪽 光翼無限飛</span><span>❤️ 愛心加血上限</span><span>🎬 全破大動畫・小孩回家</span><span>🔥 二周目・武器★強化 v47</span></div>
       <p class="heroLevel" id="startLevel"><span class="lvBadge">⭐ Lv.1</span> 姐弟共享等級</p>
       <div class="startBtns">
         <button class="bigbtn" id="startBtn">▶ 第一關・海灘市集大冒險</button>
@@ -831,6 +856,7 @@
         <button class="ghostbtn" id="level8Btn">🚢 第八關・幽靈船墓園森林</button>
         <button class="ghostbtn" id="level9Btn">🕰️ 第九關・時鐘古城暗黑塔</button>
         <button class="ghostbtn xmas" id="level10Btn">👑 第十關・魔王城星核決戰</button>
+        <button class="ghostbtn ngplus locked" id="ngPlusBtn" aria-label="二周目：打倒第十關魔王後解鎖">🔒 二周目・第二次破關（打倒第十關魔王解鎖）</button>
         <button class="ghostbtn" id="mapBtn">🗺️ 自由選關（10關全開）</button>
         <button class="ghostbtn" id="endingBtn">🎬 全破大動畫・小孩回家了</button>
         <button class="ghostbtn" id="settingsBtn">⚙️ 設定</button>
@@ -977,7 +1003,11 @@
 
 <div class="overlay" id="mapScreen" hidden>
   <div class="panel mapPanel">
-    <h2>🗺️ 自由選關地圖</h2>
+    <h2 id="mapTitle">🗺️ 自由選關地圖</h2>
+    <div class="mapModeRow" role="group" aria-label="選關模式：一周目或二周目">
+      <button class="mapModeBtn on" id="mapModeNormalBtn">🏰 一周目</button>
+      <button class="mapModeBtn locked" id="mapModeNgBtn">🔒 🔥 二周目</button>
+    </div>
     <p id="mapSummary"></p>
     <div class="mapGrid" id="mapGrid"></div>
     <button class="bigbtn" id="mapBackBtn">◀ 返回</button>
@@ -996,7 +1026,7 @@
       🎮 Q 換武器・C 換人・V 合體・T 狀態欄・P 暫停<br>
       🗺️ 自由選關：精彩 10 關全開！每一關都融合了好幾種舊關卡的機關（巨浪、強風、彈跳台、黏黏池、瀑布柱、強敵…），選第 N 關，自動備好前面 N-1 關的精選武器（姐弟各一把）＋等級補到建議等級，並自動裝備上一關武器打魔王弱點。<br>
       🎯 每關有一個任務目標（看上方任務牌），完成送分數＋合體能量＋愛心；🔥 連續打中敵人不受傷可以累積連擊，連擊越高獎勵越多，受傷連擊歸零；✨ 每關藏著一隻閃金光的黃金敵人，打倒掉寶物；🌀 走到一半小心伏擊波次；💥 一直用弱點打魔王可以把魔王打到破防暈眩，趁機猛攻！<br>
-      ⚖️ 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短，護罩時間縮短、冷卻變長；🪽 姊姊光翼飛行不限時間，想飛多久就飛多久。🔊 v43 瀏覽器有聲：瀏覽器規定要先點一下畫面才准出聲，點主選單「點我開聲音」聽到叮咚就代表開好了，音樂音效音量也拉回正常大小。❤️ 愛心升級：吃愛心 HP 上限永久 +5（最多 +120）並回復血量，滿血吃也有效，存檔碼會保存；🤝 輔助角色攻擊放慢，不再一直搶著打。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點，弱點打多了魔王會破防！🌟 v45 十關融合：30 關融合成精彩 10 關、60 把武器精選成最棒的 10 組，每一把打法都完全不同而且越後面越強。🎬 v46 全破大動畫：打倒第十關魔界皇帝後，自動播放六幕結局動畫——星核破曉、甜蜜村亮燈、飛越宮古島、回家的路、乾杯、全破字幕，小孩回家了！主選單「🎬 全破大動畫」隨時可以重看，點畫面跳下一幕，右上可暫停/跳過。
+      ⚖️ 平衡大改版：敵人與魔王更強、回復愛心更稀有、受擊無敵時間縮短，護罩時間縮短、冷卻變長；🪽 姊姊光翼飛行不限時間，想飛多久就飛多久。🔊 v43 瀏覽器有聲：瀏覽器規定要先點一下畫面才准出聲，點主選單「點我開聲音」聽到叮咚就代表開好了，音樂音效音量也拉回正常大小。❤️ 愛心升級：吃愛心 HP 上限永久 +5（最多 +120）並回復血量，滿血吃也有效，存檔碼會保存；🤝 輔助角色攻擊放慢，不再一直搶著打。👑 非弱點攻擊會被魔王裝甲減傷——記得用上一關武器打弱點，弱點打多了魔王會破防！🌟 v45 十關融合：30 關融合成精彩 10 關、60 把武器精選成最棒的 10 組，每一把打法都完全不同而且越後面越強。🎬 v46 全破大動畫：打倒第十關魔界皇帝後，自動播放六幕結局動畫——星核破曉、甜蜜村亮燈、飛越宮古島、回家的路、乾杯、全破字幕，小孩回家了！主選單「🎬 全破大動畫」隨時可以重看，點畫面跳下一幕，右上可暫停/跳過。<br>🔥 v47 二周目：打倒第十關魔王後解鎖主選單「二周目」！一開始就擁有全部 10 組魔王武器（含最終武器）自由切換，等級、愛心上限、永久強化全部保留；但二周目敵人大幅強化（血量約 3～4.6 倍、更痛更快、更多精英與伏擊、普通攻擊不能一擊必殺），魔王超級強化（血量約 3 倍、攻擊更痛、出招更快還會連招、更早狂暴、裝甲更厚，弱點武器傷害大增、破防要累積更多弱點攻擊）。每打贏一關二周目魔王，該關武器就★二周目強化：變成「★真・」武器，威力 +45%、刀波/魔法更大更遠、金色星環特效，武器欄與狀態欄都有★標記，存檔碼保存。二周目十關全破＝武器全強化完成！
     </div>
     <p style="text-align:left;margin-top:12px">💾 <b>存檔碼</b></p>
     <textarea class="saveCode" id="saveCodeText" aria-label="存檔碼" placeholder="按「產生存檔碼」取得，或貼上之前的存檔碼再按「讀取存檔碼」"></textarea>
@@ -3855,7 +3885,35 @@ var comboCamZoom=1,comboCamZoomT=1,comboCamTx=null,comboCamTy=null; /* 合體演
 /* ===== 商業版進度與設定（存檔碼匯出/匯入保存） ===== */
 var PROGRESS={cleared:{},stars:{},bestScore:{},bestTime:{},weapons:{},secrets:{},tutorialDone:false,
   equipped:{sister:0,brother:0},weaponTutorialDone:false,seenWeapons:{},
-  heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0,heartHpUp:0}; /* ⭐ 等級／經驗＋🔮姐姐魔力・⚔️弟弟攻擊永久強化（存檔碼保存） */
+  heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0,heartHpUp:0,
+  ngPlusUnlocked:false,ngPlusCleared:{},ngPlusWeapons:{}}; /* ⭐ 等級／經驗＋🔮⚔️永久強化＋🔥 v47 二周目（存檔碼保存） */
+/* 🔥 v47 二周目模式：目前這趟冒險是不是二周目（選關/角色選擇時決定，過關/重玩延續） */
+var ngPlusMode=false,pendingNgPlus=false,lastNgUpgrade=0,mapMode='normal';
+function ngPlusUnlocked(){
+  /* 通關一次（打倒第十關魔王）解鎖；存檔已有全破紀錄（第十關通關/最終武器/二周目紀錄）直接可進 */
+  return !!(PROGRESS.ngPlusUnlocked||(PROGRESS.cleared&&PROGRESS.cleared[10])||
+    (PROGRESS.weapons&&PROGRESS.weapons[10])||
+    (PROGRESS.ngPlusCleared&&Object.keys(PROGRESS.ngPlusCleared).length)||
+    (PROGRESS.ngPlusWeapons&&Object.keys(PROGRESS.ngPlusWeapons).length));
+}
+function ngClearedCount(){ var n=0; for(var lv=1;lv<=10;lv++) if(PROGRESS.ngPlusCleared&&PROGRESS.ngPlusCleared[lv]) n++; return n; }
+function ngUpgradedCount(){ var n=0; for(var lv=1;lv<=10;lv++) if(PROGRESS.ngPlusWeapons&&PROGRESS.ngPlusWeapons[lv]) n++; return n; }
+function ngPlusAllClear(){ return ngClearedCount()>=10; }
+function nextNgLevel(){ for(var lv=1;lv<=10;lv++) if(!(PROGRESS.ngPlusCleared&&PROGRESS.ngPlusCleared[lv])) return lv; return 1; }
+function weaponUpgraded(lv){ return !!(lv>=1&&lv<=10&&PROGRESS.ngPlusWeapons&&PROGRESS.ngPlusWeapons[lv]); }
+function refreshNgPlusUi(){
+  var btn=$('ngPlusBtn'); if(!btn) return;
+  var un=ngPlusUnlocked();
+  btn.classList.toggle('locked',!un);
+  btn.textContent=!un?'🔒 二周目・第二次破關（打倒第十關魔王解鎖）':
+    ngPlusAllClear()?'👑🔥 二周目全破！武器全★強化（再挑戰一次）':
+    '🔥 二周目・第二次破關（武器全開・敵人超強化）★'+ngUpgradedCount()+'/10';
+  btn.setAttribute('aria-label',!un?'二周目：打倒第十關魔王後解鎖':
+    '開始二周目第'+nextNgLevel()+'關：全部武器可用，敵人與魔王大幅強化，打贏魔王武器★強化');
+  var mb=$('mapModeNgBtn');
+  if(mb){ mb.classList.toggle('locked',!un);
+    mb.textContent=un?('🔥 二周目 ★'+ngUpgradedCount()+'/10'):'🔒 🔥 二周目'; }
+}
 var SETTINGS={musicVol:70,sfxVol:90,tutorial:true,freeSelect:true}; /* 🗺️ v38 自由選關全開 */
 var levelTimeSec=0,levelItemTotal=0;
 var tutorialStep=-1,tutorialFlags={};
@@ -3923,8 +3981,13 @@ var BOSS_WEAPONS={
 DEFAULT_WEAPONS.sister.tier=0; DEFAULT_WEAPONS.brother.tier=0;
 for(var _tlv=1;_tlv<=10;_tlv++){ if(BOSS_WEAPONS[_tlv]){ BOSS_WEAPONS[_tlv].sister.tier=_tlv; BOSS_WEAPONS[_tlv].brother.tier=_tlv; } }
 function weaponTier(wpn){ return (wpn&&wpn.tier)||0; }
-function weaponPower(wpn){ return 1+weaponTier(wpn)*0.09; } /* 🌟 v45 精選武器威力成長拉開（第10組 ×1.90，每換一把都有感） */
+/* 🔥 v47 ★二周目強化：打贏二周目魔王，該關武器威力 +45%（刀波/魔法形體同步變大，見 spawnSlashWave/spawnMagicShot） */
+function weaponPower(wpn){ return (1+weaponTier(wpn)*0.09)*(weaponUpgraded(weaponTier(wpn))?1.45:1); }
 function weaponPowerLabel(wpn){ return '威力×'+weaponPower(wpn).toFixed(2).replace(/0+$/,'').replace(/\.$/,''); }
+function weaponDisplayName(kind,lv){
+  var d=weaponDef(kind,lv);
+  return weaponUpgraded(lv)?('★真・'+d.name):d.name;
+}
 /* ===== 武器附加狀態：燃燒/冰凍/減速/麻痺（敵人與魔王都生效） ===== */
 function statusForWeapon(wpn,step){
   if(!wpn||!wpn.status) return null;
@@ -3934,6 +3997,7 @@ function statusForWeapon(wpn,step){
 function applyStatus(e,status,mul){
   if(!e||!e.alive||!status) return;
   mul=mul||1; /* ⚔️ v39 高階武器狀態持續更久 */
+  if(mul===1&&weaponUpgraded(equippedLevel(selectedChar))) mul=1.5; /* ★強化武器狀態持續 +50% */
   if(status==='burn'){ e.burnT=Math.max(e.burnT||0,2.6*mul); if(!e.burnTick) e.burnTick=0.4; }
   else if(status==='freeze'){ e.freezeT=Math.max(e.freezeT||0,1.7*mul); }
   else if(status==='slow'){ e.slowT=Math.max(e.slowT||0,2.2*mul); }
@@ -4021,9 +4085,9 @@ function heroStats(kind){
   return {
     level:lv,
     hp:hp,maxHp:totalMaxHp(),
-    atk:Math.round(base.atk+grow.atk*d+wc*0.8+(wpn.dmg||0)*4+(kind==='brother'?broAtkUp()*3:0)),
+    atk:Math.round(base.atk+grow.atk*d+wc*0.8+(wpn.dmg||0)*4+(weaponUpgraded(weaponTier(wpn))?8:0)+(kind==='brother'?broAtkUp()*3:0)),
     def:Math.round(base.def+grow.def*d+wc*0.35+shieldBonus),
-    mag:Math.round(base.mag+grow.mag*d+wc*0.6+(wpn.dmg||0)*3+(kind==='sister'?sisMagicUp()*3:0)),
+    mag:Math.round(base.mag+grow.mag*d+wc*0.6+(wpn.dmg||0)*3+(weaponUpgraded(weaponTier(wpn))?8:0)+(kind==='sister'?sisMagicUp()*3:0)),
     spd:Math.round(((typeof CHARACTERS!=='undefined'&&CHARACTERS[kind])?CHARACTERS[kind].maxSpeed:7)*10),
     energy:Math.round(comboEnergy)
   };
@@ -4059,13 +4123,15 @@ function enemyExpValue(e){
     Math.min(70,Math.max(0,(e.maxHp||1))*0.4);
   if(e.champion) base*=4; /* 特別強的敵人 4 倍經驗 */
   else if(e.elite) base*=2.5; /* 精英怪 2.5 倍經驗 */
+  if(ngPlusMode) base*=1.8; /* 🔥 二周目經驗 +80%，衝滿級 */
   return Math.max(1,Math.round(base*expStageScale(stage)));
 }
 function bossExpValue(b){
   if(!b) return 0;
   var stage=b.level||currentLevel||1;
   var base=300+stage*260; /* 🌟 v45 魔王大量經驗：第1關 560 → 第10關 2900 */
-  if(PROGRESS.cleared[stage]) base*=0.5; /* 重打已通關魔王減半 */
+  if(ngPlusMode){ base*=2; if(PROGRESS.ngPlusCleared&&PROGRESS.ngPlusCleared[stage]) base*=0.5; }
+  else if(PROGRESS.cleared[stage]) base*=0.5; /* 重打已通關魔王減半 */
   return Math.max(1,Math.round(base*expStageScale(stage)));
 }
 var levelUpFxTimer=0;
@@ -4144,15 +4210,17 @@ var weaponUiSig='';
 function updateWeaponUi(){
   var kind=selectedChar,lv=equippedLevel(kind),wpn=weaponDef(kind,lv);
   var btn=$('weaponBtn');
+  var dispName=weaponDisplayName(kind,lv);
   if(btn){
-    var wn=$('weaponBtnName'); if(wn) wn.textContent=wpn.name;
+    var wn=$('weaponBtnName'); if(wn) wn.textContent=dispName;
     var wi=$('weaponBtnIco'); if(wi) wi.textContent=wpn.icon;
-    btn.setAttribute('aria-label','切換武器（鍵盤 Q），目前：'+wpn.name+'（'+weaponPowerLabel(wpn)+'），'+wpn.desc);
-    btn.style.borderColor='#'+wpn.color.toString(16).padStart(6,'0');
+    btn.setAttribute('aria-label','切換武器（鍵盤 Q），目前：'+dispName+'（'+weaponPowerLabel(wpn)+
+      (weaponUpgraded(lv)?'，二周目強化':'')+'），'+wpn.desc);
+    btn.style.borderColor=weaponUpgraded(lv)?'#ffd23f':'#'+wpn.color.toString(16).padStart(6,'0');
   }
   var pill=$('weaponPill');
-  if(pill) pill.innerHTML=wpn.icon+' <b>'+wpn.name+'</b> <span style="opacity:.85">'+weaponPowerLabel(wpn)+'</span>';
-  var sig=kind+'|'+lv+'|'+ownedWeaponLevels().join(',');
+  if(pill) pill.innerHTML=wpn.icon+' <b>'+dispName+'</b> <span style="opacity:.85">'+weaponPowerLabel(wpn)+'</span>';
+  var sig=kind+'|'+lv+'|'+ownedWeaponLevels().join(',')+'|★'+ngUpgradedCount();
   if(sig===weaponUiSig) return;
   weaponUiSig=sig;
   var bar=$('weaponBar');
@@ -4162,10 +4230,11 @@ function updateWeaponUi(){
   ownedWeaponLevels().forEach(function(wlv){
     var d=weaponDef(kind,wlv);
     var chip=document.createElement('button');
-    chip.className='weaponChip'+(wlv===lv?' on':'');
+    chip.className='weaponChip'+(wlv===lv?' on':'')+(weaponUpgraded(wlv)?' upgraded':'');
     chip.textContent=d.icon;
-    chip.title=d.name+'（'+weaponPowerLabel(d)+'）：'+d.desc;
-    chip.setAttribute('aria-label','裝備'+d.name+'（'+weaponPowerLabel(d)+'）：'+d.desc);
+    chip.title=weaponDisplayName(kind,wlv)+'（'+weaponPowerLabel(d)+(weaponUpgraded(wlv)?'・★二周目強化':'')+'）：'+d.desc;
+    chip.setAttribute('aria-label','裝備'+weaponDisplayName(kind,wlv)+'（'+weaponPowerLabel(d)+
+      (weaponUpgraded(wlv)?'，二周目強化':'')+'）：'+d.desc);
     chip.addEventListener('pointerdown',function(e){
       e.preventDefault(); initAudio(); equipWeapon(kind,wlv,true);
     });
@@ -4181,7 +4250,7 @@ function equipWeapon(kind,lv,announce){
     var wpn=weaponDef(kind,lv);
     SFX.weaponSwitch();
     if(player&&kind===selectedChar){
-      addPopup(player.x,player.y+3.15,wpn.icon+' '+wpn.name+' '+weaponPowerLabel(wpn)+'！','#ffe27a',25);
+      addPopup(player.x,player.y+3.15,wpn.icon+' '+weaponDisplayName(kind,lv)+' '+weaponPowerLabel(wpn)+'！','#ffe27a',25);
       burst(player.x,player.y+1.1,0.5,wpn.color,20,3.6,0.65,2,1.15);
       burst(player.x,player.y+1.1,0.5,0xffffff,10,2.8,0.55,2,0.95);
     }
@@ -4227,16 +4296,62 @@ function grantBossWeapons(lv){
   updateWeaponUi();
   return true;
 }
+/* 🔥 v47 打贏二周目魔王：該關武器★強化（更帥更強），自動裝備、存檔碼保存 */
+function grantNgPlusWeaponUpgrade(lv){
+  if(!BOSS_WEAPONS[lv]||weaponUpgraded(lv)) return false;
+  if(!PROGRESS.ngPlusWeapons) PROGRESS.ngPlusWeapons={};
+  PROGRESS.ngPlusWeapons[lv]=true;
+  PROGRESS.weapons[lv]=true;
+  lastNgUpgrade=lv;
+  equipWeapon('sister',lv,false);
+  equipWeapon('brother',lv,false);
+  var sw=BOSS_WEAPONS[lv].sister,bw=BOSS_WEAPONS[lv].brother;
+  showBanner('★ 武器二周目強化！',
+    sw.icon+' ★真・'+sw.name+'　'+bw.icon+' ★真・'+bw.name+'　威力+45%・刀波魔法更大更帥！');
+  SFX.star(); SFX.levelUp();
+  if(player){
+    confettiBurst(player.x,player.y+2.4);
+    burst(player.x,player.y+1.2,0.55,0xffd23f,30,5,0.9,3,1.4);
+    burst(player.x,player.y+1.2,0.55,0xffffff,18,4,0.8,3,1.2);
+  }
+  weaponUiSig=''; updateWeaponUi(); refreshNgPlusUi();
+  return true;
+}
 /* 🎒 選關補給（v38）：自由選第 N 關時，前面 N-1 關的魔王武器全部開通可用
    （姐弟各一把、永久收藏、存檔碼保存），自動裝備上一關武器（＝本關魔王弱點），
    等級若低於建議等級補到建議等級（不降低已有等級），跳關也能公平挑戰強化魔王。
    不標記通關、不給星星：通關紀錄仍要自己打出來。 */
 var lastLoadout=null;
-function applySelectLoadout(lv){
+function applySelectLoadout(lv,ng){
   lv=clamp(parseInt(lv,10)||1,1,10);
   var granted=[];
   if(!PROGRESS.weapons) PROGRESS.weapons={};
   if(!PROGRESS.seenWeapons) PROGRESS.seenWeapons={};
+  if(ng){
+    /* 🔥 二周目：一開始就擁有原本打贏最終魔王的全部武器（10 組全開、自由切換），
+       等級/愛心上限/永久強化保留；第一關直接裝備最終武器亮相，之後保留玩家選擇
+       （裝備低於上一關武器時補到弱點武器）。 */
+    for(var nk=1;nk<=10;nk++){
+      if(BOSS_WEAPONS[nk]&&!weaponOwned(nk)){
+        PROGRESS.weapons[nk]=true; granted.push(nk);
+        PROGRESS.seenWeapons['sister'+nk]=true;
+        PROGRESS.seenWeapons['brother'+nk]=true;
+      }
+    }
+    if(lv===1){ equipWeapon('sister',10,false); equipWeapon('brother',10,false); }
+    else{
+      if(equippedLevel('sister')<lv-1) equipWeapon('sister',lv-1,false);
+      if(equippedLevel('brother')<lv-1) equipWeapon('brother',lv-1,false);
+    }
+    var recNg=Math.min(MAX_HERO_LEVEL,recommendedLevel(lv)+12),leveledNg=false;
+    if(heroLevel()<recNg){ PROGRESS.heroLevel=recNg; PROGRESS.heroExp=0; leveledNg=true; }
+    maxHp=totalMaxHp(); hp=Math.min(Math.max(hp,1),maxHp);
+    weaponUiSig=''; heroUiSig='';
+    updateWeaponUi(); refreshHeroLevelUi(); refreshNgPlusUi();
+    lastLoadout={level:lv,granted:granted,weaponUpTo:10,ngPlus:true,
+      heroLevel:heroLevel(),recommended:recNg,leveled:leveledNg};
+    return lastLoadout;
+  }
   for(var k=1;k<lv;k++){
     if(BOSS_WEAPONS[k]&&!weaponOwned(k)){
       PROGRESS.weapons[k]=true; granted.push(k);
@@ -4257,8 +4372,17 @@ function applySelectLoadout(lv){
     heroLevel:heroLevel(),recommended:rec,leveled:leveled};
   return lastLoadout;
 }
-function loadoutPreviewText(lv){
+function loadoutPreviewText(lv,ng){
   lv=clamp(parseInt(lv,10)||1,1,10);
+  if(ng){
+    var weakLv=lv-1;
+    return '🔥 二周目：全部 10 組武器一開始就全開（含最終武器'+BOSS_WEAPONS[10].sister.icon+BOSS_WEAPONS[10].brother.icon+
+      '）自由切換，強化★'+ngUpgradedCount()+'/10 已保留；敵人與魔王超級強化！'+
+      '<br>💥 魔王弱點武器：'+(weakLv===0?'初始武器 🫧⚔️':('第'+weakLv+'關武器 '+
+        BOSS_WEAPONS[weakLv].sister.icon+weaponDisplayName('sister',weakLv)+'／'+
+        BOSS_WEAPONS[weakLv].brother.icon+weaponDisplayName('brother',weakLv)))+
+      '（弱點傷害大增、累積破防）；打贏本關魔王，本關武器★二周目強化！';
+  }
   if(lv<=1) return '🎒 第一關：用初始武器出發，打倒魔王得新武器！';
   var rec=recommendedLevel(lv);
   return '🎒 選關補給：前面 '+(lv-1)+' 關武器全開（姐弟各 '+(lv-1)+' 把）'+
@@ -4306,7 +4430,8 @@ function importSaveCode(code){
   if(!data||data.v!==1||!data.progress) throw new Error('bad save');
   var clean={cleared:{},stars:{},bestScore:{},bestTime:{},weapons:{},secrets:{},tutorialDone:!!data.progress.tutorialDone,
     equipped:{sister:0,brother:0},weaponTutorialDone:!!data.progress.weaponTutorialDone,seenWeapons:{},
-    heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0,heartHpUp:0};
+    heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0,heartHpUp:0,
+    ngPlusUnlocked:!!data.progress.ngPlusUnlocked,ngPlusCleared:{},ngPlusWeapons:{}};
   /* 🔮⚔️❤️ 永久強化（舊存檔沒有 → 0） */
   clean.sisMagicUp=clamp(parseInt(data.progress.sisMagicUp,10)||0,0,999);
   clean.broAtkUp=clamp(parseInt(data.progress.broAtkUp,10)||0,0,999);
@@ -4329,7 +4454,14 @@ function importSaveCode(code){
     if(bt>0) clean.bestTime[lv]=clamp(bt,0,86400);
     if(data.progress.weapons&&data.progress.weapons[lv]) clean.weapons[lv]=true;
     if(data.progress.secrets&&data.progress.secrets[lv]) clean.secrets[lv]=true;
+    if(data.progress.ngPlusCleared&&data.progress.ngPlusCleared[lv]){
+      clean.ngPlusCleared[lv]=true; clean.weapons[lv]=true; clean.ngPlusUnlocked=true;
+    }
+    if(data.progress.ngPlusWeapons&&data.progress.ngPlusWeapons[lv]){
+      clean.ngPlusWeapons[lv]=true; clean.weapons[lv]=true; clean.ngPlusUnlocked=true;
+    }
   }
+  if(clean.cleared[10]||clean.weapons[10]) clean.ngPlusUnlocked=true; /* 全破紀錄直接解鎖二周目 */
   if(data.progress.equipped){
     ['sister','brother'].forEach(function(kind){
       var elv=parseInt(data.progress.equipped[kind],10)||0;
@@ -4355,6 +4487,8 @@ function applySettingsToUi(){
   var ft=$('freeSelectToggle');
   if(ft) ft.checked=SETTINGS.freeSelect;
   refreshLevelButtons();
+  refreshNgPlusUi();
+  weaponUiSig='';
   updateWeaponUi();
   maxHp=totalMaxHp(); hp=Math.min(hp,maxHp);
   heroUiSig=''; refreshHeroLevelUi();
@@ -4563,6 +4697,11 @@ var killsThisLevel=0,champKillsThisLevel=0,hurtsThisLevel=0,ambushDone=false;
 function initObjective(cfg){
   OBJ=(cfg&&cfg.objective)?{type:cfg.objective.type,target:cfg.objective.target,
     icon:cfg.objective.icon,label:cfg.objective.label}:null;
+  if(OBJ&&ngPlusMode){ /* 🔥 二周目任務也升級（敵人更多，目標跟著拉高） */
+    if(OBJ.type==='kills'){ OBJ.target=Math.ceil(OBJ.target*1.6); OBJ.label='擊倒 '+OBJ.target+' 隻二周目敵人'; }
+    else if(OBJ.type==='combo'){ OBJ.target+=8; OBJ.label='連擊達到 '+OBJ.target; }
+    else if(OBJ.type==='champion'){ OBJ.target+=1; OBJ.label='打倒 '+OBJ.target+' 隻特別強的敵人'; }
+  }
   objectiveDone=false;
   comboChain=0; comboChainT=0; comboBest=0;
   killsThisLevel=0; champKillsThisLevel=0; hurtsThisLevel=0; ambushDone=false;
@@ -4652,15 +4791,15 @@ function updateFusionSystems(dt){
   if(!ambushDone&&cfg&&!cfg.arena&&player&&goalX>20&&
      player.x>goalX*(cfg.flood?0.34:0.45)&&!(boss&&boss.active)){
     ambushDone=true;
-    var n=3+Math.floor((currentLevel-1)/3);
+    var n=3+Math.floor((currentLevel-1)/3)+(ngPlusMode?3:0); /* 🔥 二周目伏擊多 3 隻 */
     for(var i=0;i<n;i++){
       var hk=horrorFor(i+currentLevel*3,currentLevel);
       var ax=cfg.flood?(player.x+6+i*2.0):(i%2===0?(player.x+6+Math.floor(i/2)*2.0):(player.x-5-Math.floor(i/2)*2.0));
       ax=clamp(ax,2,goalX-24);
-      var ae=spawnEnemy(hk[0],ax,hk[1],i===0&&currentLevel>=5);
+      var ae=spawnEnemy(hk[0],ax,hk[1],ngPlusMode?i<2:(i===0&&currentLevel>=5));
       if(ae) burst(ae.x,ae.y+1.0,0.5,0xe63946,16,3.8,0.6,5,1.15);
     }
-    showBanner('⚠️ 伏擊！','敵人從四面八方衝過來了，姐弟並肩作戰！',true);
+    showBanner(ngPlusMode?'🔥 二周目伏擊！':'⚠️ 伏擊！',ngPlusMode?'強化敵人包抄過來了，姐弟並肩作戰！':'敵人從四面八方衝過來了，姐弟並肩作戰！',true);
     SFX.warning();
     shake=Math.max(shake,reducedMotion?0.04:0.3);
   }
@@ -5230,8 +5369,9 @@ FUSED_LEVELS.forEach(function(f){
          等級落後時略降血（最低 ×0.85）不卡關；
    攻擊：關卡倍率（第20關約 ×1.38）＋超前等級小幅加成（封頂 +30%）。
    出招速度與追擊速度原本就依關卡加快（updateBoss），一併再加速一點。 */
-function bossPowerScale(lv){
+function bossPowerScale(lv,ng){
   lv=clamp(parseInt(lv,10)||1,1,10);
+  if(ng===undefined) ng=ngPlusMode;
   var over=heroLevel()-recommendedLevel(lv);
   /* 👑 v38 魔王強化：血量約 +22%~28%、攻擊約 +12%~18%（越後面加越多），
      出招間隔縮短約 10%~14%、追擊加快 15%、非弱點攻擊裝甲減傷 10%。
@@ -5243,6 +5383,13 @@ function bossPowerScale(lv){
     dmgMul*=1+Math.min(0.3,over*0.015);
   }else if(over<0){
     hpMul*=Math.max(0.85,1+over*0.02);
+  }
+  if(ng){
+    /* 🔥 v47 二周目魔王超級強化：血量約 ×3、攻擊 ×1.45、出招間隔 ×0.68（快約五成）、
+       追擊更快、裝甲大增（非弱點只剩 38% 傷害，逼玩家換弱點武器打破防）。 */
+    hpMul*=2.9+lv*0.06; dmgMul*=1.45;
+    return {hpMul:hpMul,dmgMul:dmgMul,over:over,ngPlus:true,
+      tempoMul:(0.84-lv*0.008)*0.68,chaseMul:1.28*1.35,armor:0.38};
   }
   return {hpMul:hpMul,dmgMul:dmgMul,over:over,
     tempoMul:0.84-lv*0.008,chaseMul:1.28,armor:0.82}; /* 🌟 v45 後面魔王出招明顯更快 */
@@ -5256,7 +5403,7 @@ function createBossForLevel(cfg){
   var arenaLeft=arena?1.1:goalX-20.5;
   var arenaRight=arena?cfg.len-1.1:goalX-0.95;
   var bx=arena?cfg.len-6.2:goalX-4.6;
-  var bossScale=(cfg.phase==='finalboss'||cfg.phase==='starcore')?0.90:0.82; /* 魔王縮小約25%，戰鬥空間更寬敞 */
+  var bossScale=((cfg.phase==='finalboss'||cfg.phase==='starcore')?0.90:0.82)*(ngPlusMode?1.14:1); /* 🔥 二周目魔王更大隻 */
   bm.position.set(bx,arena?4.6:0,0);
   bm.scale.setScalar(bossScale);
   bm.visible=arena;
@@ -5264,7 +5411,7 @@ function createBossForLevel(cfg){
   var lv=cfg.level;
   var power=bossPowerScale(lv); /* 👑 魔王依關卡/武器/等級成長強化 */
   var bossHp=Math.round(def.hp*power.hpMul);
-  return {kind:def.kind,def:def,name:def.name,level:lv,mesh:bm,x:bx,y:arena?4.6:0,homeX:bx,
+  return {kind:def.kind,def:def,name:(ngPlusMode?'🔥二周目・':'')+def.name,level:lv,ngPlus:!!ngPlusMode,mesh:bm,x:bx,y:arena?4.6:0,homeX:bx,
     vx:0,vy:0,airVx:0,face:-1,hp:bossHp,maxHp:bossHp,flash:0,powerScale:power,
     atkTimer:2.4,atkIndex:0,pose:'idle',poseT:0,enraged:false,phase3:false,
     dead:false,deathT:0,unlockDone:false,crownGlow:0,crownTimer:4.2,
@@ -6008,12 +6155,14 @@ function spawnEnemy(kind,x,behavior,elite){
   if(KIND_BEHAVIOR[kind]&&(!behavior||behavior==='patrol'||behavior==='chaser'||behavior==='jumper'))
     behavior=KIND_BEHAVIOR[kind];
   var champion=elite==='champion';
+  /* 🔥 二周目精英比例大幅提升：約三成普通敵人晉升精英（金色血條＋技能＋更耐打） */
+  if(ngPlusMode&&!elite&&seeded(x*1.37+(currentLevel||1)*17.3+enemies.length*3.1+kind.length)<0.30) elite=true;
   var seg=groundSegmentAt(x);
   var ey=seg?0:enemyTopAt(x);
   var m=makeEnemy(kind,{behavior:behavior,elite:!!elite&&!champion,champion:champion});
   var KIND_SCALE={darkknight:1.22,reaper:1.25,gargoyle:1.18,skelwarrior:1.12,
     vampirebat:1.12,spider:1.05,ghost:1.05,zombiehand:1.1,robot:1.18};
-  var baseScale=(KIND_SCALE[kind]||1)*(champion?1.72:elite?1.38:1)*0.9;
+  var baseScale=(KIND_SCALE[kind]||1)*(champion?1.72:elite?1.38:1)*0.9*(ngPlusMode?1.10:1); /* 🔥 二周目敵人更大隻 */
   m.scale.setScalar(baseScale);
   m.position.set(x,ey,0);
   worldG.add(m);
@@ -6029,17 +6178,21 @@ function spawnEnemy(kind,x,behavior,elite){
   if(behavior==='shield'||behavior==='summoner'||behavior==='bomber') hp=Math.round(hp*1.3);
   if(champion) hp=Math.round(hp*4.2);
   else if(elite) hp=Math.round(hp*2.3);
+  /* 🔥 v47 二周目小怪血量大幅強化：第一關 ×4.6 → 第十關 ×3.16（後期原本就厚，倍率遞減不拖台錢）；
+     配合 damageEnemy 單擊上限，普通攻擊絕對不能一擊必殺。 */
+  if(ngPlusMode) hp=Math.round(hp*(4.6-(lv-1)*0.16));
   var e={kind:kind,x:x,y:ey,baseY:ey,behavior:behavior||'patrol',elite:!!elite,champion:champion,announced:false,
     min:seg?Math.max(seg.x+0.7,x-3.4):x-2.1,
     max:seg?Math.min(seg.x+seg.w-0.7,x+3.4):x+2.1,
     dir:seeded(x*3.7)>0.5?1:-1,
     speed:(1.35+lv*0.16)*rand(0.92,1.18) /* 🌟 v45 後面關卡小怪明顯更快 */*(champion?0.82:elite?0.88:1)*
+      (ngPlusMode?(1.30+lv*0.015):1)* /* 🔥 二周目敵人快約三成多 */
       (kind==='ghost'?0.85:kind==='darkknight'?0.82:kind==='reaper'?0.75:
        kind==='gargoyle'?0.88:kind==='spider'?1.18:kind==='zombiehand'?0:kind==='robot'?1.08:1),
     alive:true,mesh:m,squash:0,ph:rand(0,6.28),hp:hp,maxHp:hp,
     vy:0,stateT:rand(0.4,1.4),coolT:rand(1.2,2.4),flash:0,baseScale:baseScale,
     homeX:x,dashDir:1,telegraph:0,skillT:rand(2.2,3.6),burstLeft:0,burstT:0,
-    shieldHp:behavior==='shield'?(elite?6:4):0,summons:0,slam:false,
+    shieldHp:behavior==='shield'?((elite?6:4)+(ngPlusMode?4:0)):0,summons:0,slam:false,ngPlus:!!ngPlusMode,dmgMul:ngPlusMode?1.42:1,
     awake:false,riseAmt:0.25,shootPending:false};
   if(behavior==='flyer'||behavior==='vampbat'){ e.baseY=ey+1.9; e.y=e.baseY; e.min=x-3.8; e.max=x+3.8; }
   if(behavior==='ghost'){ e.baseY=ey+1.35; e.y=e.baseY; e.min=x-5.5; e.max=x+5.5; }
@@ -6060,7 +6213,7 @@ function spawnEnemy(kind,x,behavior,elite){
     {emissive:champion?0xcc0022:elite?0xcc8800:0x2e7d32,emissiveIntensity:0.65});
   barFg.castShadow=false; barG.add(barFg);
   barG.position.set(0,1.68,0.55);
-  barG.visible=!!elite;
+  barG.visible=!!elite||ngPlusMode; /* 🔥 二周目敵人血條常駐，看得出有多厚 */
   m.add(barG);
   e.barG=barG; e.barFg=barFg; e.barW=barW-0.08;
   enemies.push(e);
@@ -6531,7 +6684,7 @@ function buildScene(cfg){
   });
   if(!cfg.arena&&cfg.phase!=='tower'){
     var extraIdx=(cfg.enemies||[]).length;
-    for(var exx=12;exx<goalX-5;exx+=7.4){ /* ⚖️ v41 巡邏密度提升 */
+    for(var exx=(ngPlusMode?10:12);exx<goalX-5;exx+=(ngPlusMode?5.1:7.4)){ /* ⚖️ v41 巡邏密度提升；🔥 二周目再密約四成 */
       var jx=exx+seeded(exx*1.31+cfg.level)*3.2;
       if(!groundSegmentAt(jx)) continue;
       if(Math.abs(jx-goalX)<5) continue;
@@ -6560,6 +6713,18 @@ function buildScene(cfg){
       var champKinds=['darkknight','gargoyle','skelwarrior','reaper'];
       var ck=champKinds[cfg.level%champKinds.length];
       spawnEnemy(ck,champX,ck==='darkknight'?'knight':ck==='gargoyle'?'gargoyle':ck==='reaper'?'reaper':'bone','champion');
+    }
+  }
+  /* 🔥 二周目每關再加一隻特別強的敵人（中段守路） */
+  if(ngPlusMode&&!cfg.arena&&cfg.phase!=='tower'){
+    var ngx=goalX*0.36,ngSeg=null;
+    for(var ngo=0;ngo<14&&!ngSeg;ngo+=1.4){
+      ngSeg=groundSegmentAt(ngx+ngo)||groundSegmentAt(ngx-ngo);
+      if(ngSeg) ngx=clamp(ngx+(groundSegmentAt(ngx+ngo)?ngo:-ngo),ngSeg.x+2,ngSeg.x+ngSeg.w-2);
+    }
+    if(ngSeg&&ngx>11&&ngx<goalX-25){
+      var ngk=horrorFor(cfg.level*5+2,Math.max(4,cfg.level));
+      spawnEnemy(ngk[0],ngx,ngk[1],'champion');
     }
   }
   if(cfg.merged){
@@ -6696,8 +6861,8 @@ function buildScene(cfg){
     if(goldCands.length){
       var ge=goldCands[Math.floor(goldCands.length/2)];
       ge.golden=true;
-      ge.hp=ge.maxHp=Math.round(ge.maxHp*1.6);
-      ge.baseScale=(ge.baseScale||1)*1.18;
+      ge.hp=ge.maxHp=Math.round(ge.maxHp*(ngPlusMode?2.2:1.6)); /* 🔥 二周目黃金敵人更耐打、獎勵加倍 */
+      ge.baseScale=(ge.baseScale||1)*(ngPlusMode?1.28:1.18);
       ge.mesh.scale.setScalar(ge.baseScale);
     }
   }
@@ -6705,7 +6870,7 @@ function buildScene(cfg){
 }
 function updateMeta(cfg){
   cfg=cfg||LEVELS[phase];
-  $('levelTitle').textContent=cfg.title;
+  $('levelTitle').textContent=(ngPlusMode?'🔥二周目・':'')+cfg.title;
   $('collectIcon').textContent=cfg.icon;
   var meter=$('meterPill');
   var show=phase==='village'||phase==='christmas'; /* 第四關金平糖不擋關，不顯示收集量表 */
@@ -6867,7 +7032,7 @@ function freshStats(){
   maxHp=totalMaxHp();
   levelExpGained=0;
   score=0; bubCount=0; hp=maxHp; satiety=0; comboEnergy=20; /* ⚖️ v41 開局合體能量 20% */ comboT=0; switchCd=0;
-  secretThisLevel=false; lastWeaponGained=0; fxBatch=false;
+  secretThisLevel=false; lastWeaponGained=0; lastNgUpgrade=0; fxBatch=false;
   levelTimeSec=0; levelItemTotal=0;
   hitStop=0; shake=0; jumpBuffer=0; windT=0;
   floodX=-3.6; floodSpeed=4.3; floodDelay=0.7; coolT=0; meteorTimer=2.2;
@@ -6897,8 +7062,9 @@ function startPhase(ph,showStory){
   resize();
   if(showStory&&cfg.story){
     state='story';
-    $('storyTitle').textContent=cfg.story[0];
-    $('storyP1').innerHTML=cfg.story[1];
+    $('storyTitle').textContent=(ngPlusMode?'🔥 二周目・':'')+cfg.story[0];
+    $('storyP1').innerHTML=cfg.story[1]+(ngPlusMode?
+      '<br><b>🔥 二周目：</b>全部武器都在手上，但敵人與魔王超級強化！'+(OBJ?'本關二周目任務：'+OBJ.label+'。':'')+'用上一關武器打魔王弱點，打贏本關魔王，本關武器★二周目強化，變得更帥更強！':'');
     $('storyP2').innerHTML='';
     $('storyStartBtn').textContent='出發 ▶';
     $('storyScreen').hidden=false;
@@ -6919,40 +7085,47 @@ function beginPlay(cfg){
     slamBossDoors(); /* 競技場魔王房：開場鐵門立刻轟然砸下封場 */
     setMusicTheme('boss_'+phase,true);
   }else{
-    showBanner(cfg.banner,(cfg.title.split('・')[1]||'').replace(/^[^\u4e00-\u9fff]+/,''));
+    showBanner((ngPlusMode?'🔥 二周目・':'')+cfg.banner,(cfg.title.split('・')[1]||'').replace(/^[^\u4e00-\u9fff]+/,''));
   }
   updateMeta(cfg);
   initAudio();
   syncMusicTheme(); /* 競技場魔王戰/關卡音樂在此確定 */
   if(weaponCount()>0) showWeaponTutorial(); /* 舊存檔已有武器：第一次進關提示一次 */
 }
-function startLevel(lv,charKind){
-  if(!isLevelUnlocked(lv)) return;
+function startLevel(lv,charKind,ng){
+  if(!isLevelUnlocked(lv)) return false;
+  if(ng&&!ngPlusUnlocked()){ toast('🔒 二周目還沒解鎖：先打倒第十關魔王！'); return false; }
+  ngPlusMode=!!ng; pendingNgPlus=!!ng;
   selectedChar=charKind||'sister';
-  applySelectLoadout(lv); /* 🎒 前面關卡武器全開＋建議等級 */
+  applySelectLoadout(lv,ngPlusMode); /* 🎒 前面關卡武器全開／🔥 二周目全部武器全開 */
   freshStats();
   currentLevel=lv;
   startPhase(levelPhase(lv),true);
   startTutorial();
+  return true;
 }
-function openCharSelect(lv){
-  if(!isLevelUnlocked(lv)) return;
+function openCharSelect(lv,ng){
+  if(!isLevelUnlocked(lv)) return false;
+  if(ng&&!ngPlusUnlocked()){ toast('🔒 二周目還沒解鎖：先打倒第十關魔王！'); SFX.hurt(); return false; }
   initAudio();
-  pendingLevel=lv;
+  pendingLevel=lv; pendingNgPlus=!!ng;
   var cfg=LEVELS[levelPhase(lv)];
-  $('charTitle').textContent=cfg.title;
+  $('charTitle').textContent=(ng?'🔥 二周目・':'')+cfg.title;
   var pr=expProgress();
   $('charSub').innerHTML='選擇角色　⭐ 姐弟共享 Lv.'+pr.level+(pr.max?' MAX':'（EXP '+pr.exp+'/'+pr.need+'）')+
-    '<br><span style="font-size:.82em">'+heroStatsText()+'　建議 Lv.'+recommendedLevel(lv)+'</span>'+
-    '<br><span style="font-size:.82em">'+loadoutPreviewText(lv)+'</span>';
+    '<br><span style="font-size:.82em">'+heroStatsText()+'　建議 Lv.'+
+    (ng?Math.min(MAX_HERO_LEVEL,recommendedLevel(lv)+12):recommendedLevel(lv))+'</span>'+
+    '<br><span style="font-size:.82em">'+loadoutPreviewText(lv,ng)+'</span>';
   $('sisterAbility').textContent='光翼飛行・魔法防護罩・集氣射擊　⭐ Lv.'+pr.level;
   $('brotherAbility').textContent='近戰爆發・衝刺斬・二段跳　⭐ Lv.'+pr.level;
   $('startScreen').hidden=true;
   $('charScreen').hidden=false;
   setMusicTheme('menu',false);
+  return true;
 }
 function goMenu(){
   if(typeof ending!=='undefined'&&ending.on) stopEnding();
+  ngPlusMode=false; pendingNgPlus=false; /* 回選單背景恢復一周目第一關 */
   state='ready';
   hideOverlays();
   $('charScreen').hidden=true;
@@ -6965,6 +7138,7 @@ function goMenu(){
   initObjective(LEVELS.beach);
   if(player){ player.celebrate=true; }
   if(partner){ partner.celebrate=true; partner.x=player.x+1.7; }
+  refreshNgPlusUi(); refreshLevelButtons();
   resize();
 }
 function winLevel(){
@@ -7002,28 +7176,44 @@ function winLevel(){
   var exploreStar=levelItemTotal>0?collectRate>=0.55:(secretThisLevel||hp>=maxHp*0.85);
   var stars=1+(hp>=maxHp*0.5?1:0)+(exploreStar?1:0);
   PROGRESS.cleared[lv]=true;
+  if(ngPlusMode){
+    if(!PROGRESS.ngPlusCleared) PROGRESS.ngPlusCleared={};
+    PROGRESS.ngPlusCleared[lv]=true;
+    PROGRESS.ngPlusUnlocked=true;
+    if(!weaponUpgraded(lv)) grantNgPlusWeaponUpgrade(lv); /* 保底：走到終點也算打贏，武器照樣★強化 */
+  }
+  if(lv===10) PROGRESS.ngPlusUnlocked=true;
+  refreshNgPlusUi();
   PROGRESS.stars[lv]=Math.max(PROGRESS.stars[lv]||0,stars);
   PROGRESS.bestScore[lv]=Math.max(PROGRESS.bestScore[lv]||0,score);
   if(!PROGRESS.bestTime[lv]||levelTimeSec<PROGRESS.bestTime[lv]) PROGRESS.bestTime[lv]=Math.round(levelTimeSec);
   if(lv===1) PROGRESS.tutorialDone=true;
   refreshLevelButtons();
   tutorialStep=-1; updateTutorialTip();
-  $('winTitle').textContent=lv===10?'👑 真・大結局・精彩十關全破關啦！':lv===5?'☁️ 冒險過半，後面更精彩！':'🎉 第'+levelName(lv)+'關過關啦！';
+  $('winTitle').textContent=ngPlusMode?
+    (lv===10?(ngPlusAllClear()?'👑🔥 二周目全破！武器全★強化完成！':'🔥 二周目第十關破關啦！')
+      :'🔥 二周目第'+levelName(lv)+'關破關！武器★強化！'):
+    (lv===10?'👑 真・大結局・精彩十關全破關啦！🔥二周目解鎖！':lv===5?'☁️ 冒險過半，後面更精彩！':'🎉 第'+levelName(lv)+'關過關啦！');
   $('winStars').innerHTML=[1,2,3].map(function(i){
     return i<=stars?'<span class="star s'+i+'">⭐</span>':'<span class="star off s'+i+'">☆</span>';
   }).join('');
   $('winStars').setAttribute('aria-label','星級評價 '+stars+' / 3 星');
   var wpn=BOSS_WEAPONS[lv];
   /* 👑 新武器獲得展示：姐弟各一張卡翻入，新獲得掛 NEW! 徽章 */
+  var wpnUpgraded=weaponUpgraded(lv);
   $('winWeapons').innerHTML=wpn?
-    [{kind:'sister',who:'🫧 姊姊獲得',w:wpn.sister},{kind:'brother',who:'🦁 弟弟獲得',w:wpn.brother}]
+    [{kind:'sister',who:wpnUpgraded?'🫧 姊姊武器★二周目強化！':'🫧 姊姊獲得',w:wpn.sister},
+     {kind:'brother',who:wpnUpgraded?'🦁 弟弟武器★二周目強化！':'🦁 弟弟獲得',w:wpn.brother}]
     .map(function(c){
-      return '<div class="winWeaponCard '+c.kind+'">'+
-        (lastWeaponGained===lv?'<span class="newBadge">NEW!</span>':'')+
+      return '<div class="winWeaponCard '+c.kind+(wpnUpgraded?' upgraded':'')+'">'+
+        (lastNgUpgrade===lv?'<span class="newBadge star">★強化!</span>':
+          wpnUpgraded?'<span class="newBadge star">★強化済</span>':
+          lastWeaponGained===lv?'<span class="newBadge">NEW!</span>':'')+
         '<span class="wIco">'+c.w.icon+'</span>'+
         '<div class="wWho">'+c.who+'</div>'+
-        '<div class="wName">'+c.w.name+'</div>'+
-        '<div class="wDesc">'+c.w.desc+'</div></div>';
+        '<div class="wName">'+weaponDisplayName(c.kind,lv)+'</div>'+
+        '<div class="wDesc">'+c.w.desc+
+        (wpnUpgraded?'<br>★威力+45%（'+weaponPowerLabel(c.w)+'）・刀波/魔法更大更遠・金色星環特效':'')+'</div></div>';
     }).join(''):'';
   $('winSettle').innerHTML=
     '<span>🏆 分數</span><b>'+score+'</b>'+
@@ -7034,17 +7224,22 @@ function winLevel(){
     (OBJ?'<span>🎯 本關任務</span><b>'+OBJ.icon+' '+OBJ.label+'：'+(objectiveDone?'完成 ✓ +800':'未完成（'+Math.min(objectiveCount(),OBJ.target)+'/'+OBJ.target+'）')+'</b>':'')+
     '<span>🔥 最高連擊</span><b>×'+comboBest+'</b>'+
     '<span>⭐ 姐弟等級</span><b>Lv.'+heroLevel()+(heroLevel()>=MAX_HERO_LEVEL?' MAX':'（EXP '+heroExp()+'/'+expNeed(heroLevel())+'）')+'<br>本關 +'+levelExpGained+' EXP</b>'+
-    '<span>🗺️ 探索完成度</span><b>'+totalCompletion()+'%</b>';
+    '<span>🗺️ 探索完成度</span><b>'+totalCompletion()+'%</b>'+
+    (ngPlusMode||ngPlusUnlocked()?'<span>🔥 二周目進度</span><b>'+ngClearedCount()+' / 10 關　★強化武器 '+ngUpgradedCount()+' / 10 組'+
+      (ngPlusAllClear()?'<br>👑 武器全強化完成！':'')+'</b>':'');
   $('winStats').innerHTML=stars>=3?'🌟 完美三星！太厲害了！':stars===2?'✨ 兩星！保持血量、找隱藏房間就能三星！':'💪 通關成功！少受傷、探索隱藏房間拿更多星！';
-  $('winText').textContent=cfg.winText;
+  $('winText').textContent=cfg.winText+(ngPlusMode?
+    (lv===10&&ngPlusAllClear()?' 🔥二周目全破！十組武器全部★強化完成，姐弟是真正的汽水英雄傳說！':
+     ' 🔥二周目第'+levelName(lv)+'關突破！本關武器已經★強化，更帥更強，下一關的強化魔王在等著！'):
+    (lv===10?' 🔥二周目已經解鎖！回主選單點「二周目」，帶著全部武器再挑戰一次超強敵人，打贏魔王武器還會★強化！':''));
   var nextBtn=$('winNextBtn');
   if(lv>=10){
-    nextBtn.textContent='🏠 回到選單';
+    nextBtn.textContent=ngPlusMode?'🏠 回到選單':'🔥 開始二周目！武器全開再戰';
   }else{
     var nextCfg=LEVELS[levelPhase(lv+1)];
-    nextBtn.textContent='▶ 前往'+nextCfg.title.replace(/^[^ ]+ /,'');
+    nextBtn.textContent=(ngPlusMode?'🔥 前往二周目':'▶ 前往')+nextCfg.title.replace(/^[^ ]+ /,'');
   }
-  $('winReplayBtn').textContent='↻ 再玩一次第'+levelName(lv)+'關';
+  $('winReplayBtn').textContent='↻ 再玩一次'+(ngPlusMode?'二周目':'')+'第'+levelName(lv)+'關';
   $('winEndingBtn').hidden=lv!==10; /* 🎬 只有全破第十關才有重看結局鈕 */
   if(lv===10){
     /* 🎬 v46 全破：先看姐弟歡呼＋煙火，再自動播全破大動畫（小孩回家），看完接結算 */
@@ -7551,12 +7746,23 @@ function spawnSlashWave(a,mode,dirMode,step,opts){
     starCannon:0.72,sodaWave:0.62,puddingBounce:0.68,jellyRefract:0.58,cookieCross:0.62,
     scoopOrbit:0.78,chocoShard:0.72,ringReturn:0.82,tombWave:0.7,honeyTrap:0.8,starcoreSlash:0.74};
   var chargeMul=extreme?pendingChargeMul:1;
+  var upgraded=weaponUpgraded(tier); /* ★二周目強化刀波：形體大 38%、射程更遠、金色星環 */
   var R=(opts.R||(combo?1.7:(extreme?1.85*(0.92+wpn.range*0.08):
-    (wave?(formR[form]||0.62)*(0.92+((step||1)-1)*0.07):0.55))))*(chargeMul>1?1.28:1)*(1+tier*0.011); /* 高階武器刀波更大 */
+    (wave?(formR[form]||0.62)*(0.92+((step||1)-1)*0.07):0.55))))*(chargeMul>1?1.28:1)*(1+tier*0.011)*(upgraded?1.38:1);
   var g=new G2D.Group();
   g.userData.drawKind='slash'; g.userData.mode=mode; g.userData.radius=R;
   g.userData.weaponColor=opts.color||wpn.color; g.userData.element=element; g.userData.form=form;
-  g.userData.tier=tier; g.userData.flavor=opts.flavor||0;
+  g.userData.tier=tier; g.userData.flavor=opts.flavor||0; g.userData.upgraded=upgraded;
+  if(upgraded){
+    var goldRing=torus(R*1.12,R*0.09,0xffd23f,0,0,0.06,Math.PI*2,0.25);
+    goldRing.material=new G2D.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:0.92,
+      blending:G2D.AdditiveBlending,depthWrite:false});
+    goldRing.castShadow=false; g.add(goldRing);
+    for(var gs=0;gs<3;gs++){
+      var gStar=starMesh(R*0.34,0xfff3b0,Math.cos(gs*2.1)*R*1.05,Math.sin(gs*2.1)*R*1.05,0.1,0.3);
+      gStar.castShadow=false; g.add(gStar);
+    }
+  }
   var groundForm=(form==='flamePillar'||form==='iceSlide'||form==='tombWave');
   var sy=opts.y!=null?opts.y:(dirMode==='up'?a.y+2.0:(groundForm?Math.max(0.62,a.y+0.62):a.y+(extreme||combo?1.12:1.02)));
   g.position.set(opts.x!=null?opts.x:a.x+face*(opts.dx!=null?opts.dx:(dirMode==='up'?0.25:0.62)),sy,0.55);
@@ -7572,9 +7778,9 @@ function spawnSlashWave(a,mode,dirMode,step,opts){
     sakuraDash:0.95,iceSlide:1.0,phantomClone:0.8,rainbowCycle:0.85,firekingBurst:0.9,
     starCannon:0.95,sodaWave:0.8,puddingBounce:1.35,jellyRefract:0.95,cookieCross:0.85,
     scoopOrbit:1.25,chocoShard:1.0,ringReturn:1.35,tombWave:1.15,honeyTrap:1.4,starcoreSlash:0.95};
-  var life=(opts.life||(combo?0.8:(extreme?1.15:(wave?(formLife[form]||0.8):0.45))))*(1+tier*0.01); /* 高階武器射程更遠 */
-  var spd=(opts.speed||(combo?13:(extreme?22:(wave?(formSpeed[form]||15):15))))*(1+tier*0.006);
-  var temp={mesh:g,life:life,maxLife:life,face:face,frontR:R,
+  var life=(opts.life||(combo?0.8:(extreme?1.15:(wave?(formLife[form]||0.8):0.45))))*(1+tier*0.01)*(upgraded?1.28:1);
+  var spd=(opts.speed||(combo?13:(extreme?22:(wave?(formSpeed[form]||15):15))))*(1+tier*0.006)*(upgraded?1.12:1);
+  var temp={mesh:g,life:life,maxLife:life,face:face,frontR:R,upgraded:upgraded,
     vx:opts.vx!=null?opts.vx:(dirMode==='up'?face*1.6:face*spd),
     vy:opts.vy!=null?opts.vy:(dirMode==='up'?15:0),
     grow:extreme?0.1:0.04, /* 幾乎不膨脹，保持精緻 */
@@ -7592,6 +7798,7 @@ function spawnSlashWave(a,mode,dirMode,step,opts){
       done:false,hitEnemies:[],hitWalls:[],hitMeteors:[],hitBalls:[],hitBoss:false}};
   tempMeshes.push(temp);
   burst(a.x+face*0.8,sy,0.5,opts.color||wpn.color,extreme?24:7,3.2,0.45,1,0.95);
+  if(upgraded) burst(a.x+face*0.8,sy,0.55,0xffd23f,14,4.2,0.55,1,1.25); /* ★金色星塵 */
   if(extreme) shake=Math.max(shake,reducedMotion?0.04:0.2);
   return temp;
 }
@@ -7685,8 +7892,8 @@ function stopSlash(temp,hitX,hitY){
 }
 /* 雷之呼吸連鎖電擊：從命中點跳到附近敵人 */
 function chainLightning(x,y,exclude,jumps){
-  /* 連鎖跳躍電擊：依序跳到附近敵人（雷劍跳 3 名，電火花跳 2 名） */
-  jumps=jumps||2;
+  /* 連鎖跳躍電擊：依序跳到附近敵人（雷劍跳 3 名，電火花跳 2 名；★強化多跳 1 名） */
+  jumps=(jumps||2)+(weaponUpgraded(equippedLevel(selectedChar))?1:0);
   var hitSet=[exclude],cx=x,cy=y;
   for(var j=0;j<jumps;j++){
     var best=null,bestD=4.6;
@@ -7749,7 +7956,7 @@ function meleeSlash(a,mode,dirMode){
   var meleeHits=[],meleeHitBoss=false;
   /* 超大三連斬：一段 reach 3.2、二段 3.65、三段金色巨弧 4.35＋擊飛；衝刺斬 4.2 */
   var wpn=currentWeapon(a.kind);
-  var reach=(dash?3.4:(finisher?3.7:(step===4?3.2:(step===3?3.1:(step===2?2.9:2.55)))))*wpn.range*(1+Math.min(0.18,broAtkUp()*0.006))*(1+weaponTier(wpn)*0.006); /* 寶劍越多/武器越高階劍圍略大 */
+  var reach=(dash?3.4:(finisher?3.7:(step===4?3.2:(step===3?3.1:(step===2?2.9:2.55)))))*wpn.range*(1+Math.min(0.18,broAtkUp()*0.006))*(1+weaponTier(wpn)*0.006)*(weaponUpgraded(weaponTier(wpn))?1.28:1); /* ★強化劍圍 +28% */
   var dmg=Math.max(1,Math.round(((dash?5:(finisher?7:((step===3||step===4)?4:3)))+wpn.dmg)*broAtkMul()*weaponPower(wpn)));
   /* 迴旋斬：連段第三段站穩地面原地迴旋，左右雙側都判定；
      不升空、不翻跟斗、不改垂直速度，角色保持地面控制感 */
@@ -7767,6 +7974,7 @@ function meleeSlash(a,mode,dirMode){
   /* 刀光由角色繪製層跟著劍掃出（引擎 _drawHero），這裡只噴劍尖火花，不貼刀波圖 */
   burst(a.x+face*(reach*0.72),hy,0.5,wpn.color,dash?14:(finisher?16:10),4.2,0.46,1,1.3);
   burst(a.x+face*(reach*0.88),hy,0.5,0xffd23f,finisher?10:6,3.6,0.46,1,1.2);
+  if(weaponUpgraded(weaponTier(wpn))) burst(a.x+face*(reach*0.8),hy,0.55,0xfff3b0,16,5,0.55,1,1.35);
   var hitAny=false;
   enemies.forEach(function(e){
     var dx=(e.x-a.x)*face, ey=e.y+0.5;
@@ -8419,7 +8627,7 @@ function comboApplyStatus(e,form){
    幻＝分身齊射、虹＝火冰雷三段輪爆、泡＝包覆定身後爆破、星＝星光雨回復。 */
 function comboQueue(q,delay,fn){ q.fxQueue.push({at:q.t+delay,fn:fn,done:false}); }
 /* 合體傷害隨關卡成長：後期魔王血量大增，大招仍要一發打掉一大截才有魄力 */
-function comboPowerMul(){ return (1+(currentLevel-1)*0.06)*comboUpMul(); } /* ⚖️ v41 */
+function comboPowerMul(){ return (1+(currentLevel-1)*0.06)*comboUpMul()*(1+(weaponUpgraded(equippedLevel('sister'))?0.12:0)+(weaponUpgraded(equippedLevel('brother'))?0.12:0)); } /* ⚖️ v41＋★強化合體更痛 */
 function comboFrontEnemies(bx,face,range,back){
   return enemies.filter(function(e){
     if(!e.alive) return false;
@@ -9443,22 +9651,34 @@ function spawnMagicShot(a,big,dirMode,dir,wpn,shotIdx,shots,opts){
   var spread=(shotIdx-(shots-1)/2)*0.34;
   var sizeMul=wpn.size*(shots>1&&!opts.angle?0.8:1)*(opts.radiusMul||1);
   var chargeMul=big?pendingChargeMul:1;
-  var radius=(big?1.04:0.54)*sizeMul*(1+Math.min(0.3,sisMagicUp()*0.01))*(chargeMul>1?1.3:1)*(1+weaponTier(wpn)*0.01); /* 魔法水晶/超集氣/武器進化都讓彈體更大 */
+  var upgradedM=weaponUpgraded(weaponTier(wpn)); /* ★二周目強化魔法：彈體大 38%、爆裂更大、金色星環 */
+  var radius=(big?1.04:0.54)*sizeMul*(1+Math.min(0.3,sisMagicUp()*0.01))*(chargeMul>1?1.3:1)*(1+weaponTier(wpn)*0.01)*(upgradedM?1.38:1);
   if(wpn.pattern==='lance') radius*=0.72; /* 槍彈細長 */
   var g=new G2D.Group(); g.userData.drawKind='magic'; g.userData.big=!!big;
-  g.userData.weaponColor=wpn.color; g.userData.radius=radius;
+  g.userData.weaponColor=wpn.color; g.userData.radius=radius; g.userData.upgraded=upgradedM;
   g.userData.element=wpn.element; g.userData.pattern=wpn.pattern;
   var core=sph(radius,wpn.color,0,0,0,0.2);
-  core.material=mat(wpn.color,0.2,{emissive:wpn.color,emissiveIntensity:0.85});
+  core.material=mat(wpn.color,0.2,{emissive:wpn.color,emissiveIntensity:upgradedM?1.15:0.85});
   core.castShadow=false; g.add(core);
   var halo=sph(radius*1.4,0xffd6ec,0,0,0,0.2);
-  halo.material=mat(0xbfefff,0.2,{transparent:true,opacity:0.3,emissive:wpn.color,emissiveIntensity:0.6});
+  halo.material=mat(upgradedM?0xffd23f:0xbfefff,0.2,{transparent:true,opacity:upgradedM?0.45:0.3,
+    emissive:upgradedM?0xffd23f:wpn.color,emissiveIntensity:upgradedM?0.95:0.6});
   halo.castShadow=false; g.add(halo);
   var st=starMesh(radius*0.75,0xffffff,0,0,0.12,0.3); st.castShadow=false; g.add(st);
+  if(upgradedM){
+    var mRing=torus(radius*1.55,radius*0.13,0xffd23f,0,0,0.08,Math.PI*2,0.25);
+    mRing.material=new G2D.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:0.92,
+      blending:G2D.AdditiveBlending,depthWrite:false});
+    mRing.castShadow=false; g.add(mRing);
+    for(var ms=0;ms<3;ms++){
+      var mStar=starMesh(radius*0.42,0xfff3b0,Math.cos(ms*2.1)*radius*1.55,Math.sin(ms*2.1)*radius*1.55,0.12,0.3);
+      mStar.castShadow=false; g.add(mStar);
+    }
+  }
   var sx=opts.spawnX!=null?opts.spawnX:a.x+dir*(dirMode==='up'?0.35:1.0);
   var sy=opts.spawnY!=null?opts.spawnY:
     (dirMode==='up'?a.y+2.35:(dirMode==='down'?a.y+0.5:a.y+1.45)+spread*0.55+(opts.offsetY||0));
-  var speed=(big?11.0:12.0)*wpn.speed*(opts.rainDrop?1.15:1);
+  var speed=(big?11.0:12.0)*wpn.speed*(opts.rainDrop?1.15:1)*(upgradedM?1.1:1);
   var target=null,targetBoss=false,vx,vy;
   if(opts.angle!=null){
     vx=Math.cos(opts.angle)*speed; vy=Math.sin(opts.angle)*speed;
@@ -9497,8 +9717,8 @@ function spawnMagicShot(a,big,dirMode,dir,wpn,shotIdx,shots,opts){
     target:target,targetBoss:targetBoss,hitBoss:false,trailT:0,
     dmg:Math.max(1,Math.round((opts.dmg!=null?opts.dmg:(big?5+wpn.dmg*2:1+wpn.dmg))*magicMul()*weaponPower(wpn)*chargeMul)),
     bossDmg:Math.max(1,Math.round((opts.bossDmg!=null?opts.bossDmg:(big?16+wpn.dmg*3:4+wpn.dmg*2))*magicMul()*weaponPower(wpn)*chargeMul)),
-    splash:(opts.splash!=null?opts.splash:(big?Math.max(2.65,wpn.splash):wpn.splash))*(1+weaponTier(wpn)*0.012),
-    pierceLeft:opts.orbit?99:(opts.pierce!=null?opts.pierce:wpn.pierce),
+    splash:(opts.splash!=null?opts.splash:(big?Math.max(2.65,wpn.splash):wpn.splash))*(1+weaponTier(wpn)*0.012)*(upgradedM?1.4:1),upgraded:upgradedM,
+    pierceLeft:opts.orbit?99:((opts.pierce!=null?opts.pierce:wpn.pierce)+(upgradedM?1:0)), /* ★強化多貫穿一隻 */
     explode:opts.explode!=null?opts.explode:(big||wpn.explode||!!opts.rainDrop),
     homingMul:opts.noHoming?0:wpn.homing,weaponColor:wpn.color,
     element:wpn.element,pattern:wpn.pattern,status:statusForWeapon(wpn,1),
@@ -9509,6 +9729,7 @@ function spawnMagicShot(a,big,dirMode,dir,wpn,shotIdx,shots,opts){
     orbit:!!opts.orbit,orbitAng:opts.orbitAng||0,rehitT:0,turned:false,dir:dir,rolling:!!opts.rolling,grav:opts.grav||0});
   burst(sx,sy,0.4,wpn.color,big?30:14,3.4,0.55,1,big?1.4:1.1);
   if(big) burst(sx,sy,0.4,0xffb3d9,20,3.0,0.6,1,1.25);
+  if(upgradedM) burst(sx,sy,0.45,0xffd23f,16,4.4,0.6,1,1.3);
 }
 /* 彩虹稜鏡命中分裂：三顆小追蹤碎片 */
 function spawnPrismShards(p){
@@ -9537,9 +9758,11 @@ function damageEnemy(e,dmg,byAttack){
   if(byAttack&&dmg<90){
     dmg=Math.max(1,Math.round(dmg*atkMul()));
   }
-  /* 特別強的敵人/精英有裝甲：單擊傷害有上限，集氣大招也不能一擊必殺 */
-  if(byAttack&&dmg<90&&(e.champion||e.elite)){
-    var cap=Math.ceil((e.maxHp||1)*(e.champion?0.16:0.4));
+  /* 特別強的敵人/精英有裝甲：單擊傷害有上限，集氣大招也不能一擊必殺。
+     🔥 二周目連普通小怪也有上限（單擊最多打掉 40% 血），拿最終武器也不能秒殺。 */
+  if(byAttack&&dmg<90&&(e.champion||e.elite||ngPlusMode)){
+    var capFrac=e.champion?(ngPlusMode?0.14:0.16):e.elite?(ngPlusMode?0.25:0.4):0.4;
+    var cap=Math.ceil((e.maxHp||1)*capFrac);
     if(dmg>cap) dmg=cap;
   }
   /* 護盾怪：正面攻擊先破盾（集氣大招 dmg>=4 直接破盾、踩頭 byAttack=false 繞過） */
@@ -9582,34 +9805,34 @@ function killEnemy(e,byAttack){
   e.alive=false; e.mesh.visible=false;
   killsThisLevel++; /* 🎯 v45 任務計數 */
   if(e.champion) champKillsThisLevel++;
-  if(e.golden){ /* ✨ v45 黃金敵人：掉愛心＋寶物＋500 分 */
-    score+=500;
+  if(e.golden){ /* ✨ v45 黃金敵人：掉愛心＋寶物＋500 分（🔥 二周目 +1000） */
+    score+=ngPlusMode?1000:500;
     dropRewardItem('heart',e.x-0.7,e.y+1.4);
     dropRewardItem(sisMagicUp()<=broAtkUp()?'crystal':'power',e.x+0.7,e.y+1.4);
-    if(!fxBatch) addPopup(e.x,e.y+2.4,'+500','#ffd23f',28);
+    if(!fxBatch) addPopup(e.x,e.y+2.4,ngPlusMode?'+1000':'+500','#ffd23f',28);
     burst(e.x,e.y+0.8,0.55,0xffd23f,34,5.4,0.9,4,1.4);
     SFX.star();
   }
   checkObjective(); updateObjectiveUi();
   /* 掉落：精英怪輪流掉⚔️寶劍／🔮魔法水晶（永久強化）、一般怪小機率掉❤️ */
-  if(e.elite||Math.random()<0.06){ /* ⚖️ v41 愛心掉落率減半 */ /* 合體批次清屏也照掉寶，不吞精英掉落 */
+  if(e.elite||Math.random()<(ngPlusMode?0.09:0.06)){ /* ⚖️ v41 愛心掉落率減半；🔥 二周目敵人多、愛心稍多一點才打得下去 */ /* 合體批次清屏也照掉寶，不吞精英掉落 */
     var dropType=e.elite?((sisMagicUp()<=broAtkUp())?'crystal':'power'):'heart';
     var hm2=makeItem(dropType);
     hm2.position.set(e.x,e.y+1.1,0.15); worldG.add(hm2);
     items.push({type:dropType,x:e.x,y:e.y+1.1,baseY:e.y+1.1,mesh:hm2,taken:false,ph:rand(0,6.28),falling:true});
   }
-  score+=e.champion?600:100;
+  score+=(e.champion?600:100)*(ngPlusMode?2:1); /* 🔥 二周目分數加倍 */
   if(e.champion){
     var hm3=makeItem('heart');
     hm3.position.set(e.x+0.7,e.y+1.1,0.15); worldG.add(hm3);
     items.push({type:'heart',x:e.x+0.7,y:e.y+1.1,baseY:e.y+1.1,mesh:hm3,taken:false,ph:rand(0,6.28),falling:true});
-    if(!fxBatch) addPopup(e.x,e.y+2.6,'👑 打倒特別強的敵人！+600','#ff4fd8',27);
+    if(!fxBatch) addPopup(e.x,e.y+2.6,'👑 打倒特別強的敵人！+'+(ngPlusMode?1200:600),'#ff4fd8',27);
   }
   gainExp(enemyExpValue(e),e.x,e.y+1.95,fxBatch); /* ⭐ 依敵人強度給經驗（精英 2.5 倍、特別強 4 倍） */
   burst(e.x,e.y+0.55,0.45,0xffc61a,16,4.4,0.7,7,1.25);
   burst(e.x,e.y+0.55,0.45,0xffffff,9,3.4,0.6,6,1.05);
   if(!fxBatch){
-    addPopup(e.x,e.y+1.35,'+'+(e.champion?600:100),'#ffd23f',22);
+    addPopup(e.x,e.y+1.35,'+'+((e.champion?600:100)*(ngPlusMode?2:1)),'#ffd23f',22);
     if(byAttack){
       hitStop=Math.max(hitStop,reducedMotion?0.02:0.075);
       shake=Math.max(shake,reducedMotion?0.03:(e.elite?0.26:0.16));
@@ -9626,7 +9849,7 @@ function damageBoss(dmg,x,y,opts){
   var weaponWeak=equippedLevel(selectedChar)===boss.level-1||!!(opts&&opts.weakWeapon); /* 上一關武器裝備中＝弱點 */
   dmg=Math.round(dmg*atkMul());
   var armor=(boss.powerScale&&boss.powerScale.armor)||1;
-  var final=Math.round(dmg*(weak?2:1)*(weaponWeak?1.3:armor)); /* 👑 裝甲：非弱點攻擊減傷，弱點全額 */
+  var final=Math.round(dmg*(weak?2:1)*(weaponWeak?(ngPlusMode?2.2:1.3):armor)); /* 👑 裝甲：非弱點減傷；🔥 二周目弱點傷害大增才打得穿厚裝甲 */
   if(final<1) final=1;
   if(boss.shieldT>0&&!weak){
     /* 護盾期間普通攻擊只扣 1：等皇冠閃光打弱點，或先躲招 */
@@ -9638,15 +9861,16 @@ function damageBoss(dmg,x,y,opts){
   boss.flash=0.16;
   gainEnergy(3);
   if(!fxBatch&&final>1) addComboChain(1); /* 🔥 v45 打魔王也累積連擊 */
-  /* 💥 v45 魔王破防：弱點攻擊累積 6 次，魔王暈眩 2.6 秒任打 */
+  /* 💥 v45 魔王破防：弱點攻擊累積 6 次（🔥 二周目要 10 次、暈眩較短），魔王暈眩任打 */
   if((weak||weaponWeak)&&boss.shieldT<=0&&boss.hp>0){
     boss.stagger=(boss.stagger||0)+1;
-    if(boss.stagger>=6){
+    if(boss.stagger>=(ngPlusMode?10:6)){
       boss.stagger=0;
-      boss.slowT=Math.max(boss.slowT||0,2.6);
-      boss.atkTimer=Math.max(boss.atkTimer,2.6);
-      boss.crownGlow=Math.max(boss.crownGlow,2.6);
-      boss.crownTimer=Math.max(boss.crownTimer,2.6);
+      var stagDur=ngPlusMode?2.2:2.6;
+      boss.slowT=Math.max(boss.slowT||0,stagDur);
+      boss.atkTimer=Math.max(boss.atkTimer,stagDur);
+      boss.crownGlow=Math.max(boss.crownGlow,stagDur);
+      boss.crownTimer=Math.max(boss.crownTimer,stagDur);
       score+=300; gainEnergy(15);
       showBanner('💥 魔王破防！','弱點連擊把魔王打暈了，趁現在猛攻！+300 分');
       SFX.warning(); SFX.bossRoar();
@@ -9667,10 +9891,15 @@ function damageBoss(dmg,x,y,opts){
     if(bossDoorState==='closed'||bossDoorState==='falling'){ bossDoorState='opening'; SFX.door(); } /* 魔王倒下：鐵門升起，通路開啟 */
     hitStop=Math.max(hitStop,reducedMotion?0.03:0.22); /* 擊倒魔王慢動作停頓 */
     shake=Math.max(shake,reducedMotion?0.05:0.45);
-    score+=800+boss.level*100;
+    score+=(800+boss.level*100)*(ngPlusMode?2:1); /* 🔥 二周目魔王分數加倍 */
     SFX.bossDown();
     /* 姐弟各得一把不同武器，自動裝備 */
     grantBossWeapons(boss.level);
+    if(ngPlusMode) grantNgPlusWeaponUpgrade(boss.level); /* ★ 該關武器二周目強化 */
+    if(boss.level===10&&!ngPlusMode){
+      PROGRESS.ngPlusUnlocked=true; refreshNgPlusUi();
+      showBanner('🔥 二周目解鎖！','回主選單點「二周目」：武器全開，敵人與魔王超級強化，打贏武器★強化！');
+    }
     gainExp(bossExpValue(boss),boss.x,3.6,false); /* ⭐ 魔王大量經驗 */
     confettiBurst(boss.x,2.8);
     burst(boss.x,2.2,0.6,0xffc61a,26,6,1.1,7,1.45);
@@ -9683,15 +9912,15 @@ function damageBoss(dmg,x,y,opts){
     }
     syncMusicTheme(); /* 魔王倒下：切勝利/關卡音樂 */
     updateMeta();
-  }else if(!boss.phase3&&boss.hp<=boss.maxHp*0.45){ /* ⚖️ v41 最終階段再提早 */
+  }else if(!boss.phase3&&boss.hp<=boss.maxHp*(ngPlusMode?0.55:0.45)){ /* ⚖️ v41 最終階段再提早；🔥 二周目更早 */
     boss.phase3=true; boss.enraged=true;
-    boss.shieldT=3.2; boss.crownGlow=3.6; boss.crownTimer=3.4;
+    boss.shieldT=ngPlusMode?4.2:3.2; boss.crownGlow=3.6; boss.crownTimer=3.4;
     boss.atkTimer=Math.min(boss.atkTimer,0.7);
     showBossMove('⚠️ '+bossAI().rageLine); /* ⚖️ v41 最終階段不再送愛心 */
     SFX.warning(); SFX.bossRoar(); shake=Math.max(shake,reducedMotion?0.05:0.5);
-  }else if(!boss.enraged&&boss.hp<=boss.maxHp*0.75){ /* ⚖️ v41 狂暴再提早 */
+  }else if(!boss.enraged&&boss.hp<=boss.maxHp*(ngPlusMode?0.82:0.75)){ /* ⚖️ v41 狂暴再提早；🔥 二周目更早狂暴 */
     boss.enraged=true;
-    boss.shieldT=3.2; boss.crownGlow=3.6; boss.crownTimer=3.4;
+    boss.shieldT=ngPlusMode?4.2:3.2; boss.crownGlow=3.6; boss.crownTimer=3.4;
     boss.atkTimer=Math.min(boss.atkTimer,0.8);
     showBossMove('⚠️ '+bossAI().rageLine);
     dropBossHeart();
@@ -9979,7 +10208,7 @@ function updatePlayer(dt){
       }else if(player.dashTime>0){
         damageEnemy(e,Math.max(3,Math.round(4*atkMul())),true);
       }else{
-        hurtPlayer(e.x,false,e.champion?50:e.elite?40:((e.kind==='darkknight'||e.kind==='reaper'||e.kind==='robot')?35:(e.kind==='gargoyle'||e.kind==='skelwarrior')?31:(e.behavior==='bomber'||e.behavior==='dasher')?33:27)); /* ⚖️ v41 接觸傷害提升 */
+        hurtPlayer(e.x,false,Math.round((e.champion?50:e.elite?40:((e.kind==='darkknight'||e.kind==='reaper'||e.kind==='robot')?35:(e.kind==='gargoyle'||e.kind==='skelwarrior')?31:(e.behavior==='bomber'||e.behavior==='dasher')?33:27))*(e.dmgMul||1))); /* ⚖️ v41 接觸傷害；🔥 二周目 ×1.42 */
       }
     }
   });
@@ -10166,6 +10395,7 @@ function updateMeteors(dt){
 }
 function spawnEnemyShot(e,opts){
   opts=opts||{};
+  if(ngPlusMode){ opts.dmg=Math.round((opts.dmg||22)*1.42); if(opts.speed) opts.speed*=1.18; } /* 🔥 二周目敵彈更痛更快 */
   var g=new G2D.Group();
   var col=opts.color||0xff6b6b;
   if(opts.bone){
@@ -10254,7 +10484,7 @@ function updateEnemies(dt){
     else if(e.slowT>0){ e.slowT-=baseDt; statusScale=0.55; }
     dt=baseDt*statusScale;
     e.flash=Math.max(0,(e.flash||0)-dt);
-    e.coolT-=dt; e.stateT-=dt;
+    e.coolT-=dt*(ngPlusMode?1.35:1); e.stateT-=dt; /* 🔥 二周目敵人出招更頻繁 */
     var dx=player?player.x-e.x:99;
     var adx=Math.abs(dx);
     var dy=player?player.y-e.y:0;
@@ -10669,7 +10899,7 @@ function updateEnemies(dt){
     }
     /* 精英怪技能：定期三向散射彈；特別強的敵人五向＋更頻繁 */
     if(e.elite&&player&&adx<8.5&&Math.abs(dy)<3.4){
-      e.skillT-=dt;
+      e.skillT-=dt*(ngPlusMode?1.3:1); /* 🔥 二周目精英技能更頻繁 */
       if(e.skillT<=0){
         e.skillT=e.champion?rand(1.6,2.1):rand(2.3,3.0); /* ⚖️ v41 精英技能更頻繁 */
         e.dir=dx>0?1:-1;
@@ -10886,8 +11116,8 @@ function updateProjectiles(dt){
     if(p.trailT<=0){
       p.trailT=0.045;
       burst(p.x-p.vx*0.03,p.y-p.vy*0.03,0.35,
-        Math.random()<0.45?0xffffff:(p.weaponColor||0x9fe3ff),
-        p.big?2:1,p.big?1.6:0.9,0.5,0,p.big?1.7:1.25);
+        p.upgraded&&Math.random()<0.6?0xffd23f:(Math.random()<0.45?0xffffff:(p.weaponColor||0x9fe3ff)),
+        p.upgraded?3:(p.big?2:1),p.big?1.6:0.9,0.5,0,p.upgraded?1.6:(p.big?1.7:1.25));
     }
     var dead=p.life<=0||(!p.orbit&&!p.boomerang&&(p.x<-1||p.x>worldLen+1||p.y<-1.2));
     if(p.explode){
@@ -11137,6 +11367,7 @@ function glowMat(color,op){
 }
 function bossSummon(kind,behavior,elite,off){
   var ex=clamp(boss.x+boss.face*(off||5),boss.arenaLeft+1.2,boss.arenaRight-1.2);
+  if(ngPlusMode&&Math.random()<0.7) elite=true; /* 🔥 二周目魔王召喚多半是精英 */
   spawnEnemy(kind,ex,behavior||'chaser',!!elite);
   burst(ex,0.9,0.45,boss.def.ball,18,3.6,0.6,4,1.1);
 }
@@ -11334,11 +11565,23 @@ function bossSpecialMove(id){
 function bossAttack(){
   var ai=bossAI();
   var seq=[0,1,2,1,0,2,2,0,1];
-  var useRage=boss.enraged&&(boss.atkIndex%4===3);
-  var move=useRage?ai.rage:ai.moves[seq[boss.atkIndex%seq.length]%ai.moves.length];
+  var idx=boss.atkIndex;
+  /* 🔥 二周目狂暴大招更常出（每 3 招一次，原本每 4 招） */
+  var useRage=boss.enraged&&(ngPlusMode?idx%3===2:idx%4===3);
+  var move=useRage?ai.rage:ai.moves[seq[idx%seq.length]%ai.moves.length];
   boss.atkIndex++;
-  showBossMove((useRage?'⚠️ 狂暴・':'')+move[1]);
+  showBossMove((ngPlusMode?'🔥 ':'')+(useRage?'⚠️ 狂暴・':'')+move[1]);
   bossSpecialMove(move[0]);
+  /* 🔥 二周目連招：每 3 招追加一招不同招式（0.95 秒後），魔王不再一招一招慢慢來 */
+  if(ngPlusMode&&idx%3===1&&boss&&!boss.dead){
+    var echo=ai.moves[(seq[(idx+1)%seq.length]+1)%ai.moves.length];
+    setTimeout(function(){
+      if(boss&&boss.active&&!boss.dead&&state==='playing'){
+        showBossMove('🔥 二周目連招・'+echo[1]);
+        bossSpecialMove(echo[0]);
+      }
+    },950);
+  }
 }
 function fxHitPlayer(fromX,dmg,slow){
   if(!player||player.inv>0) return false;
@@ -11588,8 +11831,9 @@ function updateBoss(dt){
   /* 皇冠弱點時機：週期閃光，打中傷害加倍（護盾期間也能穿透） */
   boss.crownTimer-=dt;
   if(boss.crownTimer<=0){
-    boss.crownGlow=boss.crownGlow>0?0:2.4; /* ⚖️ v41 弱點窗口再縮短 */
-    boss.crownTimer=boss.crownGlow>0?2.4:rand(5.0,6.4);
+    var crownDur=ngPlusMode?1.7:2.4; /* ⚖️ v41 弱點窗口再縮短；🔥 二周目更短、間隔更久 */
+    boss.crownGlow=boss.crownGlow>0?0:crownDur;
+    boss.crownTimer=boss.crownGlow>0?crownDur:(ngPlusMode?rand(6.2,7.6):rand(5.0,6.4));
   }
   if(boss.crownGlow>0) boss.crownGlow-=dt;
   ud.crownGlowOn=boss.crownGlow>0;
@@ -12100,9 +12344,9 @@ function updateWorld(dt){
     if(t.trail&&t.life>0){
       var frontX=t.mesh.position.x+t.face*t.frontR*Math.abs(t.mesh.scale.y)*0.92;
       burst(frontX,t.mesh.position.y+rand(-0.55,0.55),0.5,
-        Math.random()<0.4?0xffd23f:(Math.random()<0.5?0xffffff:0x7fd4f7),
-        t.comboWave?4:(t.slash&&t.slash.mode==='extreme'?3:1),0.7,0.38,-0.6,
-        t.comboWave?1.3:(t.slash&&t.slash.mode==='extreme'?1.25:1.05));
+        t.upgraded?0xffd23f:(Math.random()<0.4?0xffd23f:(Math.random()<0.5?0xffffff:0x7fd4f7)),
+        t.upgraded?3:(t.comboWave?4:(t.slash&&t.slash.mode==='extreme'?3:1)),0.7,0.38,-0.6,
+        t.upgraded?1.35:(t.comboWave?1.3:(t.slash&&t.slash.mode==='extreme'?1.25:1.05)));
       /* 舊合體刀波相容：飛行途中劈開磚牆與隕石 */
       if(t.comboWave){
         walls.forEach(function(wl){
@@ -12274,7 +12518,8 @@ function togglePause(){
   if(state==='playing'){
     state='paused';
     var pr=expProgress();
-    $('pauseStats').innerHTML='⭐ 姐弟共享 <b>Lv.'+pr.level+(pr.max?' MAX':'</b>　EXP '+pr.exp+'/'+pr.need)+
+    $('pauseStats').innerHTML=(ngPlusMode?'🔥 <b>二周目</b>第'+currentLevel+'關　★強化 '+ngUpgradedCount()+'/10<br>':'')+
+      '⭐ 姐弟共享 <b>Lv.'+pr.level+(pr.max?' MAX':'</b>　EXP '+pr.exp+'/'+pr.need)+
       '<br>'+heroStatsText();
     $('pauseScreen').hidden=false;
   }else if(state==='paused'){
@@ -12349,8 +12594,7 @@ $('menuBtn').addEventListener('click',goMenu);
 $('winMenuBtn').addEventListener('click',goMenu);
 $('restartBtn').addEventListener('click',function(){
   initAudio();
-  if(currentLevel===1) startLevel(1,'sister');
-  else { freshStats(); startPhase(levelPhase(currentLevel),false); }
+  startLevel(currentLevel,selectedChar,ngPlusMode);
 });
 $('fullBtn').addEventListener('click',function(){
   initAudio();
@@ -12361,41 +12605,54 @@ $('fullBtn').addEventListener('click',function(){
   setTimeout(resize,120); setTimeout(resize,420);
 });
 document.addEventListener('fullscreenchange',function(){ setTimeout(resize,80); });
-$('startBtn').addEventListener('click',function(){ initAudio(); startLevel(1,'sister'); });
+$('startBtn').addEventListener('click',function(){ initAudio(); startLevel(1,'sister',false); });
+$('ngPlusBtn').addEventListener('click',function(){
+  initAudio();
+  if(!ngPlusUnlocked()){ toast('🔒 二周目還沒解鎖：先打倒第十關魔王！'); SFX.hurt(); return; }
+  SFX.star();
+  openCharSelect(nextNgLevel(),true); /* 🔥 從二周目下一關開始第二次破關 */
+});
 for(var lv=2;lv<=10;lv++){
   (function(level){
     $('level'+level+'Btn').addEventListener('click',function(){
-      openCharSelect(level); /* 🗺️ 自由選關：精彩 10 關全開 */
+      openCharSelect(level,false); /* 🗺️ 自由選關：精彩 10 關全開 */
     });
   })(lv);
 }
-$('chooseSister').addEventListener('click',function(){ initAudio(); startLevel(pendingLevel,'sister'); });
-$('chooseBrother').addEventListener('click',function(){ initAudio(); startLevel(pendingLevel,'brother'); });
+$('chooseSister').addEventListener('click',function(){ initAudio(); startLevel(pendingLevel,'sister',pendingNgPlus); });
+$('chooseBrother').addEventListener('click',function(){ initAudio(); startLevel(pendingLevel,'brother',pendingNgPlus); });
 $('charBackBtn').addEventListener('click',goMenu);
 $('storyStartBtn').addEventListener('click',function(){ initAudio(); beginPlay(); });
 $('winNextBtn').addEventListener('click',function(){
   initAudio();
-  if(currentLevel>=10){ goMenu(); return; }
-  var next=currentLevel+1;
-  if(next===2||next>=3) openCharSelect(next);
+  if(currentLevel>=10){
+    if(ngPlusMode){ goMenu(); }
+    else openCharSelect(1,true); /* 🔥 全破後直接開始二周目 */
+    return;
+  }
+  openCharSelect(currentLevel+1,ngPlusMode);
 });
 $('winReplayBtn').addEventListener('click',function(){
   initAudio();
-  if(currentLevel===1) startLevel(1,'sister');
-  else { freshStats(); startPhase(levelPhase(currentLevel),false); }
+  startLevel(currentLevel,selectedChar,ngPlusMode);
 });
 $('overReplayBtn').addEventListener('click',function(){
   initAudio();
-  if(currentLevel===1) startLevel(1,'sister');
-  else { freshStats(); startPhase(levelPhase(currentLevel),false); }
+  startLevel(currentLevel,selectedChar,ngPlusMode);
 });
-$('overSelectBtn').addEventListener('click',function(){ openCharSelect(currentLevel); });
+$('overSelectBtn').addEventListener('click',function(){ openCharSelect(currentLevel,ngPlusMode); });
 
 /* ================= 商業版：選關地圖 / 設定 / 存檔 ================= */
 function renderLevelMap(){
   var grid=$('mapGrid');
   grid.innerHTML='';
-  var nextLv=nextLevelToPlay();
+  var ng=(mapMode==='ngplus'&&ngPlusUnlocked());
+  if(mapMode==='ngplus'&&!ng) mapMode='normal';
+  $('mapTitle').textContent=ng?'🔥 二周目選關地圖':'🗺️ 自由選關地圖';
+  $('mapModeNormalBtn').classList.toggle('on',!ng);
+  $('mapModeNgBtn').classList.toggle('on',ng);
+  refreshNgPlusUi();
+  var nextLv=ng?nextNgLevel():nextLevelToPlay();
   var badges=[];
   if(Object.keys(PROGRESS.cleared).length>=1) badges.push('🏁 初次通關');
   if(totalStars()>=3) badges.push('⭐ 三星英雄');
@@ -12405,54 +12662,80 @@ function renderLevelMap(){
   if(heroLevel()>=20) badges.push('⭐ Lv.20 月下英雄');
   if(heroLevel()>=MAX_HERO_LEVEL) badges.push('👑 Lv.40 傳說英雄');
   if(Object.keys(PROGRESS.cleared).length>=10) badges.push('👑 十關全通關');
+  if(ngPlusUnlocked()) badges.push('🔥 二周目解鎖');
+  if(ngClearedCount()>=1) badges.push('🔥 二周目突破 '+ngClearedCount()+' 關');
+  if(ngUpgradedCount()>=1) badges.push('★ 強化武器 '+ngUpgradedCount()+' 組');
+  if(ngPlusAllClear()) badges.push('👑🔥 二周目全破・武器全強化');
   var pr=expProgress();
   $('mapSummary').innerHTML='⭐ 姐弟共享 <b>Lv.'+pr.level+(pr.max?' MAX':'</b>　EXP '+pr.exp+'/'+pr.need)+
     '　<span class="mapSummaryExp"><i style="width:'+pr.pct+'%"></i></span><br>'+heroStatsText()+'<br>'+
     '⭐ 總星級 <b>'+totalStars()+' / 30</b>　🏁 已通關 <b>'+
     Object.keys(PROGRESS.cleared).length+' / 10</b>　🗺️ 探索完成度 <b>'+totalCompletion()+'%</b>　👑 精選武器 <b>'+weaponCount()+' / 10 組</b><br>'+
     (badges.length?'🏅 '+badges.join('　')+'<br>':'')+
-    '🗺️ <b>自由選關：精彩 10 關全開，隨便選！</b>每一關都融合多種機關＋一個任務目標，選第 N 關，前面 N-1 關精選武器全部開通可用（姐弟各一把）＋自動裝備上一關武器＋等級補到建議等級。<br>'+'👑 用上一關武器打魔王弱點最有效，弱點打多了還會破防暈眩！🎯 完成任務送獎勵　🔥 連擊越高獎勵越多　✨ 黃金敵人掉寶物　🌀 小心中途伏擊！';
+    (ng
+      ?'🔥 <b>二周目：全部 10 組武器一開始就全開</b>（含最終武器）自由切換，等級/愛心/永久強化保留；敵人血量約 3～4.6 倍、更痛更快、精英與伏擊更多、普通攻擊不能一擊必殺，魔王血量約 3 倍＋連招＋更早狂暴＋厚裝甲。<br>'+
+       '💥 用上一關武器打弱點（傷害大增、累積 10 次破防）；<b>每打贏一關魔王，該關武器★二周目強化</b>（威力+45%、更大更帥）。二周目進度 <b>'+ngClearedCount()+' / 10 關</b>　★強化 <b>'+ngUpgradedCount()+' / 10 組</b>'
+      :'🗺️ <b>自由選關：精彩 10 關全開，隨便選！</b>每一關都融合多種機關＋一個任務目標，選第 N 關，前面 N-1 關精選武器全部開通可用（姐弟各一把）＋自動裝備上一關武器＋等級補到建議等級。<br>'+
+       '👑 用上一關武器打魔王弱點最有效，弱點打多了還會破防暈眩！🎯 完成任務送獎勵　🔥 連擊越高獎勵越多　✨ 黃金敵人掉寶物　🌀 小心中途伏擊！'+
+       (ngPlusUnlocked()?'<br>🔥 <b>二周目已解鎖！</b>點上方「二周目」切換，帶全部武器再挑戰超強敵人，武器還能★強化！'
+         :'<br>🔒 打倒第十關魔王解鎖🔥二周目：武器全開再戰超強敵人！'));
   for(var lv=1;lv<=10;lv++){
     (function(level){
       var cfg=LEVELS[levelPhase(level)];
       var def=bossDefFor(cfg.bossPhase||levelPhase(level));
       var stars=PROGRESS.stars[level]||0;
       var card=document.createElement('button');
-      card.className='mapCard'+(PROGRESS.cleared[level]?' cleared':'')+(level===nextLv&&!PROGRESS.cleared[level]?' next':'');
-      card.setAttribute('aria-label',cfg.title+'（自由選關，前面 '+Math.max(0,level-1)+' 關武器全可用）');
-      var meta=PROGRESS.cleared[level]
-        ?('⭐'.repeat(stars)+'<span style="opacity:.45">'+'☆'.repeat(3-stars)+'</span> ✓ 已通關'+
-          (PROGRESS.bestScore[level]?'　🏆 '+PROGRESS.bestScore[level]:'')+
-          (PROGRESS.bestTime[level]?'　⏱️ '+fmtTime(PROGRESS.bestTime[level]):''))
-        :(level===nextLv?'▶ 下一關挑戰！':'▶ 自由選關挑戰！');
+      var ngDone=!!(PROGRESS.ngPlusCleared&&PROGRESS.ngPlusCleared[level]);
+      var doneHere=ng?ngDone:!!PROGRESS.cleared[level];
+      card.className='mapCard'+(ng?' ngcard':'')+(doneHere?' cleared':'')+(level===nextLv&&!doneHere?' next':'');
+      card.setAttribute('aria-label',(ng?'二周目':'')+cfg.title+(ng?'（全部武器可用，敵人與魔王超級強化）'
+        :'（自由選關，前面 '+Math.max(0,level-1)+' 關武器全可用）'));
+      var meta=ng
+        ?(ngDone?'🔥 ✓ 二周目已突破　★武器已強化'
+          :(level===nextLv?'🔥 ▶ 二周目下一關挑戰！':'🔥 ▶ 二周目挑戰！'))
+        :(PROGRESS.cleared[level]
+          ?('⭐'.repeat(stars)+'<span style="opacity:.45">'+'☆'.repeat(3-stars)+'</span> ✓ 已通關'+
+            (PROGRESS.bestScore[level]?'　🏆 '+PROGRESS.bestScore[level]:'')+
+            (PROGRESS.bestTime[level]?'　⏱️ '+fmtTime(PROGRESS.bestTime[level]):''))
+          :(level===nextLv?'▶ 下一關挑戰！':'▶ 自由選關挑戰！'));
       var wpn=BOSS_WEAPONS[level];
-      var extra='🗺️ 完成度 '+levelCompletion(level)+'%'+
-        (PROGRESS.secrets&&PROGRESS.secrets[level]?'　🏰 隱藏房間 ✓':'　🏰 隱藏房間未發現')+'<br>'+
-        (wpn?(weaponOwned(level)
-          ?'👑 姐姐 '+wpn.sister.icon+wpn.sister.name+'／弟弟 '+wpn.brother.icon+wpn.brother.name+' ✓'
-          :'🎁 打倒魔王：姐姐得'+wpn.sister.icon+wpn.sister.name+'、弟弟得'+wpn.brother.icon+wpn.brother.name):'')+
-        (level>1
-          ?'<br>🎒 選這關：前面 '+(level-1)+' 關武器全開＋等級補到 Lv.'+recommendedLevel(level)+
-           '<br>💥 弱點：自動裝備上一關武器（姐姐'+BOSS_WEAPONS[level-1].sister.icon+'/弟弟'+BOSS_WEAPONS[level-1].brother.icon+'）':'');
-      card.innerHTML='<div class="mapLv">'+cfg.title+'</div>'+
-        '<div class="mapBoss">👑 '+(def?def.name:'魔王')+(def?'　❤️ HP '+Math.round(def.hp*bossPowerScale(level).hpMul):'')+'　⭐ 建議 Lv.'+recommendedLevel(level)+
-        '　魔王 EXP +'+Math.round((300+level*260)*(PROGRESS.cleared[level]?0.5:1)*expStageScale(level))+'</div>'+(cfg.objective?'<div class="mapMeta">🎯 任務：'+cfg.objective.icon+' '+cfg.objective.label+'</div>':'')+
+      var extra=ng
+        ?('★ 本關武器：'+(weaponUpgraded(level)
+            ?'姐姐 '+wpn.sister.icon+weaponDisplayName('sister',level)+'／弟弟 '+wpn.brother.icon+weaponDisplayName('brother',level)+' ✓已強化'
+            :'打贏魔王後★強化（姐姐 '+wpn.sister.icon+wpn.sister.name+'／弟弟 '+wpn.brother.icon+wpn.brother.name+'）')+
+          '<br>🎒 全部 10 組武器全開自由切換'+
+          '<br>💥 弱點武器：'+(level>1?('第'+(level-1)+'關 '+BOSS_WEAPONS[level-1].sister.icon+'/'+BOSS_WEAPONS[level-1].brother.icon):'初始武器 🫧/⚔️'))
+        :('🗺️ 完成度 '+levelCompletion(level)+'%'+
+          (PROGRESS.secrets&&PROGRESS.secrets[level]?'　🏰 隱藏房間 ✓':'　🏰 隱藏房間未發現')+'<br>'+
+          (wpn?(weaponOwned(level)
+            ?'👑 姐姐 '+wpn.sister.icon+weaponDisplayName('sister',level)+'／弟弟 '+wpn.brother.icon+weaponDisplayName('brother',level)+' ✓'
+            :'🎁 打倒魔王：姐姐得'+wpn.sister.icon+wpn.sister.name+'、弟弟得'+wpn.brother.icon+wpn.brother.name):'')+
+          (level>1
+            ?'<br>🎒 選這關：前面 '+(level-1)+' 關武器全開＋等級補到 Lv.'+recommendedLevel(level)+
+             '<br>💥 弱點：自動裝備上一關武器（姐姐'+BOSS_WEAPONS[level-1].sister.icon+'/弟弟'+BOSS_WEAPONS[level-1].brother.icon+'）':''));
+      card.innerHTML='<div class="mapLv">'+(ng?'🔥 二周目・':'')+cfg.title+'</div>'+
+        '<div class="mapBoss">👑 '+(ng?'🔥二周目・':'')+(def?def.name:'魔王')+(def?'　❤️ HP '+Math.round(def.hp*bossPowerScale(level,ng).hpMul):'')+
+        '　⭐ 建議 Lv.'+(ng?Math.min(MAX_HERO_LEVEL,recommendedLevel(level)+12):recommendedLevel(level))+
+        '　魔王 EXP +'+Math.round((300+level*260)*(ng?2*(ngDone?0.5:1):(PROGRESS.cleared[level]?0.5:1))*expStageScale(level))+'</div>'+
+        (cfg.objective?'<div class="mapMeta">🎯 任務：'+cfg.objective.icon+' '+cfg.objective.label+'</div>':'')+
         '<div class="mapMeta">'+meta+'<br>'+extra+'</div>';
       card.addEventListener('click',function(){
         initAudio();
-        SFX.ui(); /* 🗺️ 自由選關：精彩 10 關全開 */
+        SFX.ui();
         $('mapScreen').hidden=true; mapReturnToPause=false;
-        if(level===1) startLevel(1,'sister');
-        else openCharSelect(level);
+        if(ng) openCharSelect(level,true);
+        else if(level===1) startLevel(1,'sister',false);
+        else openCharSelect(level,false);
       });
       grid.appendChild(card);
     })(lv);
   }
 }
 var mapReturnToPause=false;
-function openLevelMap(fromPause){
+function openLevelMap(fromPause,ng){
   initAudio(); SFX.ui();
   mapReturnToPause=!!fromPause;
+  mapMode=(ng!==undefined?(ng?'ngplus':'normal'):(ngPlusMode?'ngplus':'normal'));
   renderLevelMap();
   $('mapScreen').hidden=false;
 }
@@ -12496,24 +12779,27 @@ function renderStatus(){
       (c.kind==='brother'
         ? statRowHtml('🔮','魔力',st.mag,110,'linear-gradient(90deg,#b388ff,#ff7ebc)') : '')+
       statRowHtml('💨','速度',st.spd,100,'linear-gradient(90deg,#2ec4a6,#7ed957)')+
-      '<div class="statusWeapon">裝備武器：'+wpn.icon+' '+wpn.name+(wlv?'（第'+wlv+'關魔王武器）':'（初始武器）')+
+      '<div class="statusWeapon">裝備武器：'+wpn.icon+' '+weaponDisplayName(c.kind,wlv)+(wlv?'（第'+wlv+'關魔王武器'+(weaponUpgraded(wlv)?'・★二周目強化 威力+45%':'')+'）':'（初始武器）')+
       '<small>'+wpn.desc+'</small>'+
       (c.kind==='sister'
         ? '<small>🔮 魔力就是魔法攻擊力（吃水晶永久↑）・🛡️ 護罩 3.5 秒／冷卻 8 秒・💥 集氣魔法約普攻 2~3 倍</small>'
         : '<small>⚔️ 攻擊力（吃寶劍永久↑）・💥 集氣極氣三重刃明顯更強</small>')+
       '<small>合體大招：'+form.name+'</small></div></div>';
   }).join('');
-  var collect='<h4>👑 精選武器收藏 '+weaponCount()+' / 10 組（姐弟各一把）</h4><div class="collectGrid">';
+  var collect='<h4>👑 精選武器收藏 '+weaponCount()+' / 10 組（姐弟各一把）'+
+    (ngPlusUnlocked()?'　🔥 ★二周目強化 '+ngUpgradedCount()+' / 10 組':'')+'</h4><div class="collectGrid">';
   for(var lv=0;lv<=10;lv++){
     var owned=weaponOwned(lv),d=weaponDef(selectedChar,lv);
     var on=equippedLevel('sister')===lv||equippedLevel('brother')===lv;
-    collect+='<span class="'+(owned?'':'locked')+(on?' on':'')+'" title="'+
-      (owned?d.name:'尚未獲得')+'">'+(owned?d.icon:'？')+'</span>';
+    collect+='<span class="'+(owned?'':'locked')+(on?' on':'')+(weaponUpgraded(lv)?' upgraded':'')+'" title="'+
+      (owned?weaponDisplayName(selectedChar,lv)+(weaponUpgraded(lv)?'（★二周目強化）':''):'尚未獲得')+'">'+(owned?d.icon:'？')+'</span>';
   }
   collect+='</div>';
   $('statusCollect').innerHTML=collect;
   $('statusFoot').innerHTML='⭐ 總星級 '+totalStars()+' / 30　🏁 已通關 '+Object.keys(PROGRESS.cleared).length+
-    ' / 10 關　🗺️ 探索完成度 '+totalCompletion()+'%<br>'+
+    ' / 10 關　🗺️ 探索完成度 '+totalCompletion()+'%'+
+    (ngPlusUnlocked()?'　🔥 二周目 '+ngClearedCount()+' / 10 關　★強化武器 '+ngUpgradedCount()+' / 10 組'+
+      (ngPlusAllClear()?'　👑武器全強化完成！':''):'　🔒 二周目：打倒第十關魔王解鎖')+'<br>'+
     '❤️ 愛心已吃 ×'+heartHpUp()+'（HP上限永久 +'+heartHpBonus()+'，最多 +'+(HEART_HP_PER*HEART_HP_MAX_UP)+'）　🔮 魔法水晶已吃 ×'+sisMagicUp()+'（姐姐魔力永久↑）　⚔️ 寶劍已吃 ×'+broAtkUp()+'（弟弟攻擊永久↑）<br>'+
     '🛡️ 防禦力減少受傷　💥 集氣招數約普攻 2~3 倍傷害＋更大範圍／貫穿／爆發　升級一起成長！';
 }
@@ -12539,7 +12825,13 @@ $('statusBtn').addEventListener('click',function(){ openStatus(false); });
 $('statusBtnStart').addEventListener('click',function(){ openStatus(false); });
 $('pauseStatusBtn').addEventListener('click',function(){ $('pauseScreen').hidden=true; openStatus(true); });
 $('statusBackBtn').addEventListener('click',closeStatus);
-$('mapBtn').addEventListener('click',function(){ openLevelMap(false); });
+$('mapBtn').addEventListener('click',function(){ openLevelMap(false,false); });
+$('mapModeNormalBtn').addEventListener('click',function(){ initAudio(); SFX.ui(); mapMode='normal'; renderLevelMap(); });
+$('mapModeNgBtn').addEventListener('click',function(){
+  initAudio();
+  if(!ngPlusUnlocked()){ toast('🔒 二周目還沒解鎖：先打倒第十關魔王！'); SFX.hurt(); return; }
+  SFX.star(); mapMode='ngplus'; renderLevelMap();
+});
 $('pauseMapBtn').addEventListener('click',function(){ $('pauseScreen').hidden=true; openLevelMap(true); });
 $('mapBackBtn').addEventListener('click',function(){ SFX.ui(); $('mapScreen').hidden=true; if(mapReturnToPause){ mapReturnToPause=false; $('pauseScreen').hidden=false; } });
 $('settingsBtn').addEventListener('click',openSettings);
@@ -12548,8 +12840,7 @@ $('settingsBackBtn').addEventListener('click',function(){ SFX.ui(); $('settingsS
 $('pauseRestartBtn').addEventListener('click',function(){
   initAudio(); SFX.ui();
   $('pauseScreen').hidden=true;
-  if(currentLevel===1) startLevel(1,selectedChar);
-  else { freshStats(); startPhase(levelPhase(currentLevel),false); }
+  startLevel(currentLevel,selectedChar,ngPlusMode);
 });
 $('overContinueBtn').addEventListener('click',function(){ initAudio(); SFX.ui(); continueFromCheckpoint(); });
 $('musicVol').addEventListener('input',function(){
@@ -12580,7 +12871,9 @@ $('saveImportBtn').addEventListener('click',function(){
     importSaveCode($('saveCodeText').value);
     SFX.star();
     $('saveMsg').textContent='✅ 存檔讀取成功！⭐ 姐弟 Lv.'+heroLevel()+'，總星級 '+totalStars()+' / 30，探索完成度 '+totalCompletion()+'%，已通關 '+
-      Object.keys(PROGRESS.cleared).length+' / 10 關。';
+      Object.keys(PROGRESS.cleared).length+' / 10 關'+
+      (ngPlusUnlocked()?'，🔥二周目 '+ngClearedCount()+' / 10 關、★強化武器 '+ngUpgradedCount()+' / 10 組':'')+'。';
+    refreshNgPlusUi();
     updateHud();
     renderLevelMap();
   }catch(e){
@@ -12591,10 +12884,12 @@ $('saveImportBtn').addEventListener('click',function(){
 $('saveClearBtn').addEventListener('click',function(){
   PROGRESS={cleared:{},stars:{},bestScore:{},bestTime:{},weapons:{},secrets:{},tutorialDone:false,
     equipped:{sister:0,brother:0},weaponTutorialDone:false,seenWeapons:{},
-    heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0,heartHpUp:0};
+    heroLevel:1,heroExp:0,totalExp:0,sisMagicUp:0,broAtkUp:0,heartHpUp:0,
+    ngPlusUnlocked:false,ngPlusCleared:{},ngPlusWeapons:{}};
+  ngPlusMode=false; pendingNgPlus=false; mapMode='normal';
   weaponUiSig=''; heroUiSig=''; levelExpGained=0;
   maxHp=totalMaxHp(); hp=Math.min(hp,maxHp);
-  updateWeaponUi(); refreshHeroLevelUi(); updateHud(); refreshLevelButtons();
+  updateWeaponUi(); refreshHeroLevelUi(); updateHud(); refreshLevelButtons(); refreshNgPlusUi();
   $('saveCodeText').value='';
   $('saveMsg').textContent='🗑️ 進度已清除，重新開始冒險！';
   SFX.ui(); renderLevelMap();
@@ -13788,10 +14083,15 @@ function loop(now){
 }
 /* 測試/除錯介面：供自動化驗證關卡、刀波傷害與音樂狀態 */
 window.SodaHeroGame={
-  version:'ending-home-v46',
+  version:'ngplus-v47',
   getState:function(){
     return {
       state:state,phase:phase,currentLevel:currentLevel,selectedChar:selectedChar,
+      ngPlus:{mode:ngPlusMode,pending:pendingNgPlus,unlocked:ngPlusUnlocked(),
+        clearedCount:ngClearedCount(),upgradedCount:ngUpgradedCount(),allClear:ngPlusAllClear(),
+        nextLevel:nextNgLevel(),lastUpgrade:lastNgUpgrade,
+        cleared:JSON.parse(JSON.stringify(PROGRESS.ngPlusCleared||{})),
+        upgraded:JSON.parse(JSON.stringify(PROGRESS.ngPlusWeapons||{}))},
       score:score,hp:hp,maxHp:maxHp,satiety:satiety,comboEnergy:comboEnergy,
       heroLevel:heroLevel(),heroExp:heroExp(),expNeed:expNeed(heroLevel()),
       expProgress:expProgress(),totalExp:PROGRESS.totalExp||0,levelExpGained:levelExpGained,
@@ -13808,6 +14108,7 @@ window.SodaHeroGame={
         charging:player.charging,chargeT:player.chargeT,chargeTier:chargeTierOf(player),swordCd:player.swordCd,
         vy:player.vy,vx:player.vx,onGround:player.onGround,jumps:player.jumps,flipT:player.flipT,atkDir:player.atkDir,crouching:player.crouching,flying:!!player.flying,dashTime:player.dashTime,dashUp:!!player.dashUp,swordTime:player.swordTime,slideT:player.slideT||0,diveSlash:!!player.diveSlash,inv:player.inv}:null,worldLen:worldLen,goalX:goalX,
       enemies:enemies.map(function(e){return {x:e.x,y:e.y,alive:e.alive,kind:e.kind,behavior:e.behavior,hp:e.hp,maxHp:e.maxHp,elite:!!e.elite,champion:!!e.champion,
+        golden:!!e.golden,ngPlus:!!e.ngPlus,dmgMul:e.dmgMul||1,speed:e.speed,
         burnT:e.burnT||0,freezeT:e.freezeT||0,slowT:e.slowT||0,shockT:e.shockT||0};}),
       checkpoints:checkpoints.map(function(c){return {x:c.x,active:c.active};}),
       flood:{x:floodX,front:floodX+1.8,gap:player?player.x-(floodX+1.8):null,speed:floodCurSpeed,
@@ -13820,8 +14121,8 @@ window.SodaHeroGame={
       secretWalls:walls.filter(function(w){return w.secret;}).map(function(w){return {x:w.x,broken:w.broken};}),
       gates:walls.filter(function(w){return w.gate;}).map(function(w){return {x:w.x,broken:w.broken};}),
       spikes:spikes.length,spikeList:spikes.map(function(sp){return {x:sp.x,w:sp.w};}),respawn:{x:respawnX,y:respawnY},lastSafe:{x:lastSafeX,y:lastSafeY},
-      boss:boss?{x:boss.x,y:boss.y,hp:boss.hp,maxHp:boss.maxHp,dead:boss.dead,active:boss.active,
-        dmgContact:boss.dmgContact,dmgBall:boss.dmgBall,powerScale:boss.powerScale||null,
+      boss:boss?{x:boss.x,y:boss.y,hp:boss.hp,maxHp:boss.maxHp,dead:boss.dead,active:boss.active,ngPlus:!!boss.ngPlus,
+        dmgContact:boss.dmgContact,dmgBall:boss.dmgBall,powerScale:boss.powerScale||null,stagger:boss.stagger||0,
         kind:boss.kind,name:boss.name,enraged:boss.enraged,phase3:boss.phase3,shieldT:boss.shieldT,
         arenaLeft:boss.arenaLeft,arenaRight:boss.arenaRight,triggerX:boss.triggerX,atkIndex:boss.atkIndex}:null,
       bossDefs:Object.keys(BOSS_DEFS).map(function(k){return {phase:k,kind:BOSS_DEFS[k].kind,name:BOSS_DEFS[k].name,hp:BOSS_DEFS[k].hp};}),
@@ -13832,7 +14133,7 @@ window.SodaHeroGame={
       progress:JSON.parse(JSON.stringify(PROGRESS)),settings:JSON.parse(JSON.stringify(SETTINGS)),
       levelTimeSec:levelTimeSec,levelItemTotal:levelItemTotal,tutorialStep:tutorialStep,totalStars:totalStars(),
       ending:{on:ending.on,scene:ending.scene,t:ending.t,done:ending.done,paused:ending.paused,returnTo:ending.returnTo,scenes:ENDING_SCENES.length},
-      projectiles:projectiles.map(function(pr){return {big:!!pr.big,x:pr.x,y:pr.y,vx:pr.vx,vy:pr.vy,orbit:!!pr.orbit,rolling:!!pr.rolling,life:pr.life,weaponColor:pr.weaponColor,pattern:pr.pattern,element:pr.element,dmg:pr.dmg,bossDmg:pr.bossDmg,radius:pr.radius,pierceLeft:pr.pierceLeft,splash:pr.splash};}),
+      projectiles:projectiles.map(function(pr){return {big:!!pr.big,x:pr.x,y:pr.y,vx:pr.vx,vy:pr.vy,orbit:!!pr.orbit,rolling:!!pr.rolling,life:pr.life,weaponColor:pr.weaponColor,pattern:pr.pattern,element:pr.element,dmg:pr.dmg,bossDmg:pr.bossDmg,radius:pr.radius,pierceLeft:pr.pierceLeft,splash:pr.splash,upgraded:!!pr.upgraded};}),
       buffs:{powerT:buffs.powerT},seenItems:Object.keys(seenItems),
       sisMagicUp:sisMagicUp(),broAtkUp:broAtkUp(),heartHpUp:heartHpUp(),heartHpBonus:heartHpBonus(),broAtkMul:broAtkMul(),magicMul:magicMul(),
       partner:partner?{x:partner.x,y:partner.y,kind:partner.kind,active:partnerActive,
@@ -13847,10 +14148,16 @@ window.SodaHeroGame={
         nodesWalked:renderer.stats?renderer.stats.nodesWalked:0,
         backdropRedraws:renderer.stats?renderer.stats.backdropRedraws:0},
       equipped:{sister:equippedLevel('sister'),brother:equippedLevel('brother')},
-      currentWeapon:{kind:selectedChar,level:equippedLevel(selectedChar),name:currentWeapon().name,icon:currentWeapon().icon,
-        element:currentWeapon().element,pattern:currentWeapon().pattern,desc:currentWeapon().desc},
-      sisterWeapon:{level:equippedLevel('sister'),name:currentWeapon('sister').name,pattern:currentWeapon('sister').pattern,form:currentWeapon('sister').form,element:currentWeapon('sister').element},
-      brotherWeapon:{level:equippedLevel('brother'),name:currentWeapon('brother').name,element:currentWeapon('brother').element,form:currentWeapon('brother').form,finisher:currentWeapon('brother').finisher},
+      currentWeapon:{kind:selectedChar,level:equippedLevel(selectedChar),name:currentWeapon().name,
+        displayName:weaponDisplayName(selectedChar,equippedLevel(selectedChar)),
+        upgraded:weaponUpgraded(equippedLevel(selectedChar)),power:weaponPower(currentWeapon()),
+        icon:currentWeapon().icon,element:currentWeapon().element,pattern:currentWeapon().pattern,desc:currentWeapon().desc},
+      sisterWeapon:{level:equippedLevel('sister'),name:currentWeapon('sister').name,
+        displayName:weaponDisplayName('sister',equippedLevel('sister')),upgraded:weaponUpgraded(equippedLevel('sister')),
+        power:weaponPower(currentWeapon('sister')),pattern:currentWeapon('sister').pattern,form:currentWeapon('sister').form,element:currentWeapon('sister').element},
+      brotherWeapon:{level:equippedLevel('brother'),name:currentWeapon('brother').name,
+        displayName:weaponDisplayName('brother',equippedLevel('brother')),upgraded:weaponUpgraded(equippedLevel('brother')),
+        power:weaponPower(currentWeapon('brother')),element:currentWeapon('brother').element,form:currentWeapon('brother').form,finisher:currentWeapon('brother').finisher},
       desiredMusicTheme:desiredMusicTheme(),
       musicCatalog:MUSIC_PHASES.map(function(ph){return {phase:ph,
         melody:THEMES[ph]?THEMES[ph].melody:null,bossMelody:THEMES['boss_'+ph].melody,
@@ -13870,7 +14177,7 @@ window.SodaHeroGame={
         masterGain:masterGain?masterGain.gain.value:null},
       comboFx:tempMeshes.filter(function(t){return t.comboFx;}).map(function(t){return {fx:t.fx,x:t.mesh.position.x,y:t.mesh.position.y,life:t.life};}),
       slashWaves:tempMeshes.filter(function(t){return t.slash;}).map(function(t){
-        return {mode:t.slash.mode,element:t.slash.element,form:t.slash.form,radius:t.slash.radius,x:t.mesh.position.x,y:t.mesh.position.y,vx:t.vx,vy:t.vy,life:t.life,done:t.slash.done,damage:t.slash.damage,enemyDamage:t.slash.enemyDamage};
+        return {mode:t.slash.mode,element:t.slash.element,form:t.slash.form,radius:t.slash.radius,x:t.mesh.position.x,y:t.mesh.position.y,vx:t.vx,vy:t.vy,life:t.life,done:t.slash.done,damage:t.slash.damage,enemyDamage:t.slash.enemyDamage,upgraded:!!t.upgraded};
       }),
       canvas:{w:renderer.domElement.width,h:renderer.domElement.height,
         cssW:renderer.cssW,cssH:renderer.cssH}
@@ -13913,6 +14220,8 @@ window.SodaHeroGame={
     refreshHeroLevelUi(); updateHud();
   },
   cycleWeapon:cycleWeapon,equipWeapon:equipWeapon,grantBossWeapons:grantBossWeapons,
+  ngPlusUnlocked:ngPlusUnlocked,weaponUpgraded:weaponUpgraded,grantNgPlusWeaponUpgrade:grantNgPlusWeaponUpgrade,
+  weaponPower:weaponPower,weaponDisplayName:weaponDisplayName,damageEnemy:damageEnemy,winLevel:winLevel,goMenu:goMenu,
   syncMusicTheme:syncMusicTheme,setMusicTheme:setMusicTheme,
   giveItem:function(type){ if(player) applyPowerItem({type:type,x:player.x,y:player.y+1}); },
   breakCandlesAt:breakCandlesAt,
